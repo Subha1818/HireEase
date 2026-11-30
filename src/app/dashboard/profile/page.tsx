@@ -76,7 +76,7 @@ export default function ProfilePage() {
     <Suspense
       fallback={
         <div className="mx-auto max-w-4xl px-4 py-8 sm:px-6 lg:px-8">
-          <Card className="p-8 text-sm font-medium text-ink-muted">
+          <Card className="p-8 text-sm font-medium text-muted-foreground">
             Loading your profile...
           </Card>
         </div>

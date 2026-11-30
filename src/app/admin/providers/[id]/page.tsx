@@ -29,7 +29,7 @@ async function AdminProviderDetailContent({
 
       <Card className="space-y-4 p-5">
         <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-          <div className="space-y-1 text-xs font-semibold text-ink-muted">
+          <div className="space-y-1 text-xs font-semibold text-muted-foreground">
             <p className="flex items-center gap-2 text-ink">
               <Mail className="h-4 w-4" strokeWidth={2} />
               <span>{provider.user.email}</span>
@@ -50,7 +50,7 @@ async function AdminProviderDetailContent({
 
         {provider.verificationStatus === "REJECTED" &&
           provider.rejectionReason && (
-            <div className="rounded-[10px] border-2 border-ink bg-tomato p-3.5 text-sm font-semibold text-white">
+            <div className="rounded-2xl border border-border bg-danger p-3.5 text-sm font-semibold text-white">
               Rejection reason: {provider.rejectionReason}
             </div>
           )}
@@ -72,7 +72,7 @@ export default function AdminProviderDetailPage({
     <Suspense
       fallback={
         <div className="mx-auto max-w-4xl px-4 py-8 sm:px-6 lg:px-8">
-          <Card className="p-8 text-sm font-medium text-ink-muted">
+          <Card className="p-8 text-sm font-medium text-muted-foreground">
             Loading provider profile...
           </Card>
         </div>

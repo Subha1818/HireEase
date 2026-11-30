@@ -31,21 +31,21 @@ function getVerificationBadge(status: ProviderProfile["verificationStatus"]) {
   switch (status) {
     case "VERIFIED":
       return (
-        <Badge variant="tram">
+        <Badge variant="lime">
           <ShieldCheck className="h-3.5 w-3.5" strokeWidth={2} />
           Verified
         </Badge>
       );
     case "REJECTED":
       return (
-        <Badge variant="tomato">
+        <Badge variant="danger">
           <ShieldAlert className="h-3.5 w-3.5" strokeWidth={2} />
           Needs review
         </Badge>
       );
     default:
       return (
-        <Badge variant="taxi">
+        <Badge variant="warning">
           <Clock className="h-3.5 w-3.5" strokeWidth={2} />
           Verification pending
         </Badge>
@@ -67,8 +67,8 @@ export function ProfilePreviewCard({
   return (
     <Card className="overflow-hidden">
       <div
-        className={`flex items-center justify-between border-b-2 border-ink px-6 py-3 ${
-          isDriver ? "bg-tomato text-white" : "bg-sky text-ink"
+        className={`flex items-center justify-between border-b border-border px-6 py-3 ${
+          isDriver ? "bg-danger-soft text-danger" : "bg-surface text-ink"
         }`}
       >
         <span className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wide">
@@ -79,24 +79,24 @@ export function ProfilePreviewCard({
           )}
           {isDriver ? "Driver Profile" : "Maid Profile"}
         </span>
-        <span className="rounded-[6px] border-2 border-ink bg-white px-2.5 py-0.5 text-xs font-bold text-ink">
+        <span className="rounded-full border border-border bg-white px-2.5 py-0.5 text-xs font-bold text-ink">
           {profile.isAvailable ? "Available now" : "Currently paused"}
         </span>
       </div>
 
-      <CardHeader className="gap-5 border-b-2 border-ink pb-6">
+      <CardHeader className="gap-5 border-b border-border pb-6">
         <div className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
           <div className="flex items-start gap-4">
             <Avatar src={userImage} name={userName} size="lg" />
             <div className="space-y-2">
               <div className="flex flex-wrap items-center gap-2.5">
-                <h2 className="font-heading text-2xl font-extrabold text-ink">
+                <h2 className="font-semibold text-2xl font-extrabold text-ink">
                   {userName ?? "Service Provider"}
                 </h2>
                 {getVerificationBadge(profile.verificationStatus)}
               </div>
 
-              <p className="text-base font-semibold text-ink-muted">
+              <p className="text-base font-semibold text-muted-foreground">
                 {profile.headline}
               </p>
             </div>
@@ -116,20 +116,20 @@ export function ProfilePreviewCard({
           )}
         </div>
 
-        <div className="grid grid-cols-1 gap-3 rounded-[12px] border-2 border-ink bg-paper p-4 sm:grid-cols-3">
+        <div className="grid grid-cols-1 gap-3 rounded-2xl border border-border bg-surface p-4 sm:grid-cols-3">
           <div className="space-y-0.5">
-            <p className="text-xs font-bold text-ink-muted">Expected rate</p>
-            <p className="font-heading text-lg font-extrabold text-ink">
+            <p className="text-xs font-bold text-muted-foreground">Expected rate</p>
+            <p className="font-semibold text-lg font-extrabold text-ink">
               ₹{profile.rateAmount.toLocaleString("en-IN")}{" "}
-              <span className="font-sans text-sm font-semibold text-ink-muted">
+              <span className="font-sans text-sm font-semibold text-muted-foreground">
                 {RATE_UNIT_LABELS[profile.rateUnit]}
               </span>
             </p>
           </div>
 
           <div className="space-y-0.5">
-            <p className="text-xs font-bold text-ink-muted">Experience</p>
-            <p className="flex items-center gap-1.5 font-heading text-lg font-extrabold text-ink">
+            <p className="text-xs font-bold text-muted-foreground">Experience</p>
+            <p className="flex items-center gap-1.5 font-semibold text-lg font-extrabold text-ink">
               <Briefcase className="h-4 w-4 text-ink" strokeWidth={2} />
               <span>
                 {profile.experienceYears}{" "}
@@ -139,8 +139,8 @@ export function ProfilePreviewCard({
           </div>
 
           <div className="space-y-0.5">
-            <p className="text-xs font-bold text-ink-muted">Location</p>
-            <p className="flex items-start gap-1.5 font-heading text-lg font-extrabold text-ink">
+            <p className="text-xs font-bold text-muted-foreground">Location</p>
+            <p className="flex items-start gap-1.5 font-semibold text-lg font-extrabold text-ink">
               <MapPin className="mt-1 h-4 w-4 shrink-0 text-ink" strokeWidth={2} />
               <span className="break-words">
                 {profile.locality}, {profile.city}
@@ -152,15 +152,15 @@ export function ProfilePreviewCard({
 
       <CardContent className="space-y-6 pt-6">
         <div className="space-y-2">
-          <h3 className="font-heading text-base font-bold text-ink">About</h3>
-          <p className="text-sm font-medium leading-relaxed text-ink-muted whitespace-pre-line">
+          <h3 className="font-semibold text-base font-bold text-ink">About</h3>
+          <p className="text-sm font-medium leading-relaxed text-muted-foreground whitespace-pre-line">
             {profile.bio}
           </p>
         </div>
 
-        <div className="grid grid-cols-1 gap-6 border-t-2 border-ink pt-6 md:grid-cols-2">
+        <div className="grid grid-cols-1 gap-6 border-t border-border pt-6 md:grid-cols-2">
           <div className="space-y-3">
-            <div className="flex items-center gap-2 font-heading text-sm font-bold text-ink">
+            <div className="flex items-center gap-2 font-semibold text-sm font-bold text-ink">
               <Calendar className="h-4 w-4 text-ink" strokeWidth={2} />
               <span>Schedule</span>
             </div>
@@ -168,7 +168,7 @@ export function ProfilePreviewCard({
               {profile.availableDays.map((day) => (
                 <span
                   key={day}
-                  className="rounded-[8px] border-2 border-ink bg-paper px-2.5 py-1 text-xs font-bold text-ink"
+                  className="rounded-full border border-border bg-surface px-2.5 py-1 text-xs font-bold text-ink"
                 >
                   {dayLabelMap.get(day) ?? day}
                 </span>
@@ -180,7 +180,7 @@ export function ProfilePreviewCard({
           </div>
 
           <div className="space-y-3">
-            <div className="flex items-center gap-2 font-heading text-sm font-bold text-ink">
+            <div className="flex items-center gap-2 font-semibold text-sm font-bold text-ink">
               <Languages className="h-4 w-4 text-ink" strokeWidth={2} />
               <span>Languages spoken</span>
             </div>
@@ -188,7 +188,7 @@ export function ProfilePreviewCard({
               {profile.languages.map((lang) => (
                 <span
                   key={lang}
-                  className="rounded-[8px] border-2 border-ink bg-sky px-2.5 py-1 text-xs font-bold text-ink"
+                  className="rounded-full border border-border bg-surface px-2.5 py-1 text-xs font-bold text-ink"
                 >
                   {lang}
                 </span>
@@ -197,25 +197,25 @@ export function ProfilePreviewCard({
           </div>
         </div>
 
-        <div className="border-t-2 border-ink pt-6">
+        <div className="border-t border-border pt-6">
           {isDriver ? (
             <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
               <div className="space-y-1.5">
-                <p className="text-xs font-bold text-ink-muted">License type</p>
+                <p className="text-xs font-bold text-muted-foreground">License type</p>
                 <p className="text-sm font-bold text-ink">
                   {profile.licenseType ?? "Not specified"}
                 </p>
               </div>
 
               <div className="space-y-1.5">
-                <p className="text-xs font-bold text-ink-muted">
+                <p className="text-xs font-bold text-muted-foreground">
                   Vehicle types
                 </p>
                 <div className="flex flex-wrap gap-1.5">
                   {profile.vehicleTypes.map((v) => (
                     <span
                       key={v}
-                      className="rounded-[8px] border-2 border-ink bg-taxi px-2.5 py-1 text-xs font-bold text-ink"
+                      className="rounded-full border border-border bg-lime px-2.5 py-1 text-xs font-bold text-ink"
                     >
                       {v}
                     </span>
@@ -224,12 +224,12 @@ export function ProfilePreviewCard({
               </div>
 
               <div className="space-y-1.5">
-                <p className="text-xs font-bold text-ink-muted">Transmission</p>
+                <p className="text-xs font-bold text-muted-foreground">Transmission</p>
                 <div className="flex flex-wrap gap-1.5">
                   {profile.transmission.map((t) => (
                     <span
                       key={t}
-                      className="rounded-[8px] border-2 border-ink bg-white px-2.5 py-1 text-xs font-bold text-ink"
+                      className="rounded-full border border-border bg-white px-2.5 py-1 text-xs font-bold text-ink"
                     >
                       {t}
                     </span>
@@ -240,14 +240,14 @@ export function ProfilePreviewCard({
           ) : (
             <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
               <div className="space-y-1.5">
-                <p className="text-xs font-bold text-ink-muted">
+                <p className="text-xs font-bold text-muted-foreground">
                   Services offered
                 </p>
                 <div className="flex flex-wrap gap-1.5">
                   {profile.services.map((s) => (
                     <span
                       key={s}
-                      className="rounded-[8px] border-2 border-ink bg-tram px-2.5 py-1 text-xs font-bold text-white"
+                      className="rounded-full border border-border bg-lime px-2.5 py-1 text-xs font-bold text-white"
                     >
                       {s}
                     </span>
@@ -256,7 +256,7 @@ export function ProfilePreviewCard({
               </div>
 
               <div className="space-y-1.5">
-                <p className="text-xs font-bold text-ink-muted">
+                <p className="text-xs font-bold text-muted-foreground">
                   Stay preference
                 </p>
                 <p className="text-sm font-bold text-ink">

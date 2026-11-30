@@ -80,7 +80,7 @@ export function ProviderModerationActions({
         {currentStatus !== "VERIFIED" && (
           <Button
             type="button"
-            variant="tram"
+            variant="accent"
             disabled={isPending}
             onClick={handleApprove}
           >
@@ -92,7 +92,7 @@ export function ProviderModerationActions({
         {currentStatus !== "REJECTED" && (
           <Button
             type="button"
-            variant="tomato"
+            variant="danger"
             disabled={isPending}
             onClick={() => {
               setFeedback(null);
@@ -108,10 +108,10 @@ export function ProviderModerationActions({
       {feedback && (
         <p
           role="status"
-          className={`rounded-[10px] border-2 border-ink px-4 py-2.5 text-sm font-bold shadow-poster-sm ${
+          className={`rounded-2xl border border-border px-4 py-2.5 text-sm font-bold ${
             feedback.type === "error"
-              ? "bg-tomato text-white"
-              : "bg-tram text-white"
+              ? "bg-danger-soft text-danger"
+              : "bg-lime text-ink"
           }`}
         >
           {feedback.message}
@@ -131,7 +131,7 @@ export function ProviderModerationActions({
           <div className="space-y-2">
             <div className="flex items-center justify-between">
               <Label htmlFor="reject-reason">Rejection reason</Label>
-              <span className="text-xs font-bold text-ink-muted">
+              <span className="text-xs font-bold text-muted-foreground">
                 {reason.length}/300
               </span>
             </div>
@@ -143,7 +143,7 @@ export function ProviderModerationActions({
               value={reason}
               onChange={(e) => setReason(e.target.value)}
               placeholder="e.g., Please add a clearer headline and list your local routes."
-              className="w-full rounded-[10px] border-2 border-ink bg-white px-3.5 py-2.5 text-sm font-medium text-ink placeholder:text-ink-muted/70 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-taxi"
+              className="w-full rounded-2xl border border-border bg-white px-3.5 py-2.5 text-sm font-medium text-ink placeholder:text-muted-foreground/70 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-taxi"
             />
           </div>
 
@@ -159,7 +159,7 @@ export function ProviderModerationActions({
             </Button>
             <Button
               type="submit"
-              variant="tomato"
+              variant="danger"
               size="sm"
               disabled={isPending}
             >

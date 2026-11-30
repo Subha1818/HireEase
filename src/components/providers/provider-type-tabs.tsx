@@ -49,10 +49,10 @@ export function ProviderTypeTabs({ filters }: ProviderTypeTabsProps) {
             aria-selected={active}
             onClick={() => selectType(tab.value)}
             className={cn(
-              "inline-flex items-center gap-2 rounded-[10px] border-2 border-ink px-4 py-2 text-sm font-bold transition-[transform,box-shadow,background-color] duration-150 cursor-pointer",
+              "inline-flex items-center gap-2 rounded-2xl border border-border px-4 py-2 text-sm font-bold transition-[transform,box-shadow,background-color] duration-150 cursor-pointer",
               active
-                ? "bg-taxi text-ink shadow-poster-sm"
-                : "bg-white text-ink hover:bg-sky"
+                ? "bg-lime text-ink"
+                : "bg-white text-ink hover:bg-surface"
             )}
           >
             <Icon className="h-4 w-4" strokeWidth={2} />

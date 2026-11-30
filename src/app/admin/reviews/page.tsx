@@ -53,10 +53,10 @@ async function AdminReviewsContent({
                 q ? `&q=${encodeURIComponent(q)}` : ""
               }`}
               className={cn(
-                "rounded-[10px] border-2 border-ink px-4 py-2 text-sm font-bold transition-colors",
+                "rounded-2xl border border-border px-4 py-2 text-sm font-bold transition-colors",
                 visibility === tab.key
-                  ? "bg-taxi text-ink shadow-poster-sm"
-                  : "bg-white text-ink hover:bg-sky"
+                  ? "bg-lime text-ink"
+                  : "bg-white text-ink hover:bg-surface"
               )}
             >
               {tab.label}
@@ -85,7 +85,7 @@ async function AdminReviewsContent({
       </div>
 
       {reviews.length === 0 ? (
-        <Card className="p-8 text-center text-sm font-medium text-ink-muted">
+        <Card className="p-8 text-center text-sm font-medium text-muted-foreground">
           No reviews match your filter.
         </Card>
       ) : (
@@ -96,12 +96,12 @@ async function AdminReviewsContent({
                 <div className="space-y-1">
                   <div className="flex flex-wrap items-center gap-2">
                     <StarRating value={rev.rating} size="sm" />
-                    {rev.isHidden && <Badge variant="tomato">Hidden</Badge>}
-                    <span className="text-xs font-bold text-ink-muted">
+                    {rev.isHidden && <Badge variant="danger">Hidden</Badge>}
+                    <span className="text-xs font-bold text-muted-foreground">
                       {formatDate(rev.createdAt)}
                     </span>
                   </div>
-                  <p className="text-xs font-semibold text-ink-muted">
+                  <p className="text-xs font-semibold text-muted-foreground">
                     By{" "}
                     <span className="text-ink">
                       {rev.hirer.name ?? rev.hirer.email}
@@ -109,7 +109,7 @@ async function AdminReviewsContent({
                     for{" "}
                     <Link
                       href={`/admin/providers/${rev.providerProfile.id}`}
-                      className="text-ink underline underline-offset-4 hover:text-tomato"
+                      className="text-ink underline underline-offset-4 hover:text-danger"
                     >
                       {rev.providerProfile.user.name ?? "Provider"}
                     </Link>
@@ -127,7 +127,7 @@ async function AdminReviewsContent({
               )}
 
               {rev.providerReply && (
-                <div className="rounded-[10px] border-2 border-ink bg-sky p-3 text-xs font-semibold text-ink">
+                <div className="rounded-2xl border border-border bg-surface p-3 text-xs font-semibold text-ink">
                   Provider reply: {rev.providerReply}
                 </div>
               )}
@@ -146,7 +146,7 @@ export default function AdminReviewsPage({
     <Suspense
       fallback={
         <div className="mx-auto max-w-5xl px-4 py-8 sm:px-6 lg:px-8">
-          <Card className="p-8 text-sm font-medium text-ink-muted">
+          <Card className="p-8 text-sm font-medium text-muted-foreground">
             Loading reviews...
           </Card>
         </div>

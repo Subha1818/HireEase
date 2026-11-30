@@ -28,10 +28,10 @@ export async function DashboardShell({ user, children }: DashboardShellProps) {
 
   const roleVariant =
     user.role === "PROVIDER"
-      ? "tomato"
+      ? "ink"
       : user.role === "HIRER"
-      ? "taxi"
-      : "tram";
+      ? "lime"
+      : "neutral";
 
   const roleLabel =
     user.role === "PROVIDER"
@@ -43,7 +43,7 @@ export async function DashboardShell({ user, children }: DashboardShellProps) {
   const sidebarContent = (
     <div className="flex h-full flex-col justify-between p-4">
       <div className="space-y-6">
-        <div className="border-b-2 border-ink pb-4 pt-1">
+        <div className="border-b border-border pb-4 pt-1">
           <Logo />
         </div>
 
@@ -53,23 +53,23 @@ export async function DashboardShell({ user, children }: DashboardShellProps) {
         />
       </div>
 
-      <div className="space-y-3 border-t-2 border-ink pt-4">
+      <div className="space-y-3 border-t border-border pt-4">
         <Link
           href="/"
-          className="flex items-center gap-2 rounded-[10px] px-3 py-2 text-xs font-bold text-ink-muted hover:bg-paper hover:text-ink"
+          className="flex items-center gap-2 rounded-full px-3 py-2 text-xs font-semibold text-muted-foreground hover:bg-background hover:text-ink"
         >
-          <ArrowLeft className="h-3.5 w-3.5" strokeWidth={2} />
+          <ArrowLeft className="h-3.5 w-3.5" strokeWidth={1.75} />
           <span>Back to home</span>
         </Link>
 
-        <div className="space-y-3 rounded-[12px] border-2 border-ink bg-paper p-3 shadow-poster-sm">
+        <div className="space-y-3 rounded-2xl border border-border bg-background p-3">
           <div className="flex items-center gap-2.5">
             <Avatar src={user.image} name={user.name} size="sm" />
             <div className="min-w-0 flex-1">
-              <p className="truncate text-sm font-bold text-ink">
+              <p className="truncate text-sm font-semibold text-foreground">
                 {user.name ?? "User"}
               </p>
-              <Badge variant={roleVariant} className="mt-1 rotate-0 shadow-none">
+              <Badge variant={roleVariant} className="mt-1">
                 {roleLabel}
               </Badge>
             </div>
@@ -82,7 +82,7 @@ export async function DashboardShell({ user, children }: DashboardShellProps) {
               size="sm"
               className="w-full"
             >
-              <LogOut className="h-3.5 w-3.5" strokeWidth={2} />
+              <LogOut className="h-3.5 w-3.5" strokeWidth={1.75} />
               <span>Sign out</span>
             </Button>
           </form>

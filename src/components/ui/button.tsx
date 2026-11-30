@@ -3,22 +3,23 @@ import { cva, type VariantProps } from "class-variance-authority";
 import { cn } from "@/lib/utils";
 
 const buttonVariants = cva(
-  "inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-[12px] border-2 border-ink text-sm font-semibold transition-[transform,box-shadow,background-color] duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ink focus-visible:ring-offset-2 focus-visible:ring-offset-paper disabled:pointer-events-none disabled:opacity-50 cursor-pointer shadow-[3px_3px_0_0_#1A1A1A] hover:-translate-x-0.5 hover:-translate-y-0.5 hover:shadow-[5px_5px_0_0_#1A1A1A] active:translate-x-[3px] active:translate-y-[3px] active:shadow-none",
+  "inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-full text-sm font-semibold transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ink focus-visible:ring-offset-2 focus-visible:ring-offset-background disabled:pointer-events-none disabled:opacity-50 cursor-pointer",
   {
     variants: {
       variant: {
-        default: "bg-taxi text-ink",
-        secondary: "bg-white text-ink",
-        outline: "bg-white text-ink",
-        tomato: "bg-tomato text-white",
-        tram: "bg-tram text-white",
-        ghost:
-          "border-transparent bg-transparent text-ink shadow-none hover:translate-x-0 hover:translate-y-0 hover:bg-sky/50 hover:shadow-none active:translate-x-0 active:translate-y-0",
-        link: "border-transparent bg-transparent text-ink underline underline-offset-4 shadow-none hover:translate-x-0 hover:translate-y-0 hover:shadow-none active:translate-x-0 active:translate-y-0",
+        default: "bg-ink text-white hover:bg-lime hover:text-ink",
+        secondary:
+          "border border-ink bg-white text-ink hover:bg-surface",
+        outline:
+          "border border-ink bg-white text-ink hover:bg-surface",
+        accent: "bg-lime text-ink hover:bg-lime-hover",
+        danger: "bg-danger text-white hover:bg-danger/90",
+        ghost: "text-ink hover:bg-surface",
+        link: "text-ink underline underline-offset-4 hover:text-lime-text",
       },
       size: {
         default: "h-11 px-5 py-2.5",
-        sm: "h-9 px-3.5 text-sm",
+        sm: "h-9 px-4 text-sm",
         lg: "h-12 px-6 text-base",
         icon: "h-10 w-10",
       },

@@ -56,14 +56,14 @@ async function AdminProvidersContent({
                   q ? `&q=${encodeURIComponent(q)}` : ""
                 }`}
                 className={cn(
-                  "inline-flex items-center gap-2 rounded-[10px] border-2 border-ink px-4 py-2 text-sm font-bold transition-colors",
+                  "inline-flex items-center gap-2 rounded-2xl border border-border px-4 py-2 text-sm font-bold transition-colors",
                   active
-                    ? "bg-taxi text-ink shadow-poster-sm"
-                    : "bg-white text-ink hover:bg-sky"
+                    ? "bg-lime text-ink"
+                    : "bg-white text-ink hover:bg-surface"
                 )}
               >
                 <span>{tab.label}</span>
-                <span className="rounded-[6px] border-2 border-ink bg-paper px-1.5 py-0.5 text-xs font-bold">
+                <span className="rounded-full border border-border bg-surface px-1.5 py-0.5 text-xs font-bold">
                   {counts[tab.status]}
                 </span>
               </Link>
@@ -92,7 +92,7 @@ async function AdminProvidersContent({
       </div>
 
       {items.length === 0 ? (
-        <Card className="p-8 text-center text-sm font-medium text-ink-muted">
+        <Card className="p-8 text-center text-sm font-medium text-muted-foreground">
           No {status.toLowerCase()} providers match your filter.
         </Card>
       ) : (
@@ -112,12 +112,12 @@ async function AdminProvidersContent({
                   />
                   <div className="space-y-1">
                     <div className="flex flex-wrap items-center gap-2">
-                      <p className="font-heading text-base font-bold text-ink">
+                      <p className="font-semibold text-base font-bold text-ink">
                         {prov.user.name ?? prov.user.email}
                       </p>
                       <span
-                        className={`inline-flex items-center gap-1 rounded-[6px] border-2 border-ink px-2 py-0.5 text-xs font-bold ${
-                          isDriver ? "bg-tomato text-white" : "bg-sky text-ink"
+                        className={`inline-flex items-center gap-1 rounded-full border border-border px-2 py-0.5 text-xs font-bold ${
+                          isDriver ? "bg-danger-soft text-danger" : "bg-surface text-ink"
                         }`}
                       >
                         {isDriver ? (
@@ -129,7 +129,7 @@ async function AdminProvidersContent({
                       </span>
                     </div>
 
-                    <p className="flex flex-wrap items-center gap-3 text-xs font-semibold text-ink-muted">
+                    <p className="flex flex-wrap items-center gap-3 text-xs font-semibold text-muted-foreground">
                       <span className="inline-flex items-center gap-1">
                         <MapPin className="h-3.5 w-3.5 text-ink" strokeWidth={2} />
                         {prov.locality}, {prov.city}
@@ -166,7 +166,7 @@ export default function AdminProvidersPage({
     <Suspense
       fallback={
         <div className="mx-auto max-w-5xl px-4 py-8 sm:px-6 lg:px-8">
-          <Card className="p-8 text-sm font-medium text-ink-muted">
+          <Card className="p-8 text-sm font-medium text-muted-foreground">
             Loading providers...
           </Card>
         </div>

@@ -36,10 +36,10 @@ export function BookingReviewSection({
   if (!review) {
     if (!viewerIsHirer) return null;
     return (
-      <div className="space-y-3 border-t-2 border-ink pt-6">
-        <div className="flex flex-wrap items-center justify-between gap-3 rounded-[12px] border-2 border-ink bg-sky p-4">
+      <div className="space-y-3 border-t border-border pt-6">
+        <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-border bg-surface p-4">
           <div>
-            <p className="font-heading text-base font-bold text-ink">
+            <p className="font-semibold text-base font-bold text-ink">
               How was your experience?
             </p>
             <p className="text-xs font-medium text-ink/80">
@@ -62,8 +62,8 @@ export function BookingReviewSection({
   }
 
   return (
-    <div className="space-y-3 border-t-2 border-ink pt-6">
-      <h2 className="font-heading text-lg font-bold text-ink">Your review</h2>
+    <div className="space-y-3 border-t border-border pt-6">
+      <h2 className="font-semibold text-lg font-bold text-ink">Your review</h2>
       <ReviewCard
         review={{
           ...review,

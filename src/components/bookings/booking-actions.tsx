@@ -12,7 +12,7 @@ type TargetAction = "ACCEPTED" | "REJECTED" | "CANCELLED" | "COMPLETED";
 interface ActionConfig {
   toStatus: TargetAction;
   label: string;
-  variant: "default" | "tomato" | "tram" | "secondary";
+  variant: "default" | "danger" | "accent" | "secondary";
   title: string;
   description: string;
   showNoteInput: boolean;
@@ -50,7 +50,7 @@ export function BookingActions({
     actions.push({
       toStatus: "ACCEPTED",
       label: "Accept",
-      variant: "tram",
+      variant: "accent",
       title: "Accept this hire request",
       description:
         "Accepting will share your phone number with the hirer and unlock their full address and contact details.",
@@ -60,7 +60,7 @@ export function BookingActions({
     actions.push({
       toStatus: "REJECTED",
       label: "Reject",
-      variant: "tomato",
+      variant: "danger",
       title: "Reject this hire request",
       description:
         "Let the hirer know you are unable to take this schedule.",
@@ -156,10 +156,10 @@ export function BookingActions({
       {toast && (
         <div
           role="status"
-          className={`rounded-[10px] border-2 border-ink px-3.5 py-2 text-xs font-bold shadow-poster-sm ${
+          className={`rounded-2xl border border-border px-3.5 py-2 text-xs font-bold ${
             toast.type === "error"
-              ? "bg-tomato text-white"
-              : "bg-tram text-white"
+              ? "bg-danger-soft text-danger"
+              : "bg-lime text-ink"
           }`}
         >
           {toast.message}

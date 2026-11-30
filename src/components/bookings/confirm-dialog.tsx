@@ -16,7 +16,7 @@ interface ConfirmDialogProps {
   title: string;
   description: string;
   confirmLabel: string;
-  confirmVariant?: "default" | "tomato" | "tram" | "secondary";
+  confirmVariant?: "default" | "danger" | "accent" | "secondary";
   showNoteInput?: boolean;
   noteLabel?: string;
   notePlaceholder?: string;
@@ -60,7 +60,7 @@ export function ConfirmDialog({
             value={note}
             onChange={(e) => setNote(e.target.value)}
             placeholder={notePlaceholder}
-            className="w-full rounded-[10px] border-2 border-ink bg-white px-3.5 py-2.5 text-sm font-medium text-ink placeholder:text-ink-muted/70 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-taxi"
+            className="w-full rounded-2xl border border-border bg-white px-3.5 py-2.5 text-sm font-medium text-ink placeholder:text-muted-foreground/70 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-taxi"
           />
         </div>
       )}

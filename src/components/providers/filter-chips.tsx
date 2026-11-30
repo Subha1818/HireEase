@@ -198,7 +198,7 @@ export function FilterChips({ filters }: FilterChipsProps) {
           key={chip.key}
           type="button"
           onClick={() => router.push(buildProviderHref(chip.onRemove()))}
-          className="inline-flex items-center gap-1.5 rounded-[8px] border-2 border-ink bg-white px-2.5 py-1 text-xs font-bold text-ink shadow-poster-sm transition-colors hover:bg-taxi cursor-pointer"
+          className="inline-flex items-center gap-1.5 rounded-full border border-border bg-white px-2.5 py-1 text-xs font-bold text-ink transition-colors hover:bg-lime cursor-pointer"
         >
           <span>{chip.label}</span>
           <X className="h-3.5 w-3.5" strokeWidth={2.5} />

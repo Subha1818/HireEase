@@ -18,23 +18,23 @@ function AdminStat({
 }) {
   const bg =
     tone === "taxi"
-      ? "bg-taxi text-ink"
+      ? "bg-lime text-ink"
       : tone === "sky"
-      ? "bg-sky text-ink"
+      ? "bg-surface text-ink"
       : tone === "tram"
-      ? "bg-tram text-white"
+      ? "bg-lime text-ink"
       : tone === "tomato"
-      ? "bg-tomato text-white"
+      ? "bg-danger-soft text-danger"
       : "bg-white text-ink";
 
   return (
     <div
-      className={`rounded-[14px] border-2 border-ink p-5 shadow-poster ${bg}`}
+      className={`rounded-2xl border border-border p-5 ${bg}`}
     >
       <p className="text-xs font-bold uppercase tracking-wide opacity-85">
         {label}
       </p>
-      <p className="mt-2 font-heading text-3xl font-extrabold">{value}</p>
+      <p className="mt-2 font-semibold text-3xl font-extrabold">{value}</p>
     </div>
   );
 }
@@ -45,10 +45,10 @@ async function AdminOverviewContent() {
   return (
     <div className="mx-auto w-full max-w-5xl space-y-8 px-4 py-8 sm:px-6 lg:px-8">
       <div>
-        <h2 className="font-heading text-3xl font-extrabold text-ink">
+        <h2 className="font-semibold text-3xl font-extrabold text-ink">
           Platform overview
         </h2>
-        <p className="mt-1 text-sm font-medium text-ink-muted">
+        <p className="mt-1 text-sm font-medium text-muted-foreground">
           Monitor signups, pending provider verifications, bookings, and
           ratings.
         </p>
@@ -91,19 +91,19 @@ async function AdminOverviewContent() {
 
       <section className="space-y-4">
         <div className="flex items-center justify-between">
-          <h3 className="font-heading text-xl font-extrabold text-ink">
+          <h3 className="font-semibold text-xl font-extrabold text-ink">
             Newest pending providers
           </h3>
           <Link
             href="/admin/providers?status=PENDING"
-            className="text-sm font-bold text-ink underline underline-offset-4 hover:text-tomato"
+            className="text-sm font-bold text-ink underline underline-offset-4 hover:text-danger"
           >
             View all pending
           </Link>
         </div>
 
         {stats.pendingProviders.length === 0 ? (
-          <Card className="p-6 text-sm font-medium text-ink-muted">
+          <Card className="p-6 text-sm font-medium text-muted-foreground">
             No pending provider verifications right now.
           </Card>
         ) : (
@@ -123,12 +123,12 @@ async function AdminOverviewContent() {
                     />
                     <div className="space-y-1">
                       <div className="flex flex-wrap items-center gap-2">
-                        <p className="font-heading text-base font-bold text-ink">
+                        <p className="font-semibold text-base font-bold text-ink">
                           {prov.user.name ?? prov.user.email}
                         </p>
                         <span
-                          className={`inline-flex items-center gap-1 rounded-[6px] border-2 border-ink px-2 py-0.5 text-xs font-bold ${
-                            isDriver ? "bg-tomato text-white" : "bg-sky text-ink"
+                          className={`inline-flex items-center gap-1 rounded-full border border-border px-2 py-0.5 text-xs font-bold ${
+                            isDriver ? "bg-danger-soft text-danger" : "bg-surface text-ink"
                           }`}
                         >
                           {isDriver ? (
@@ -139,7 +139,7 @@ async function AdminOverviewContent() {
                           {isDriver ? "Driver" : "Maid"}
                         </span>
                       </div>
-                      <p className="flex flex-wrap items-center gap-3 text-xs font-semibold text-ink-muted">
+                      <p className="flex flex-wrap items-center gap-3 text-xs font-semibold text-muted-foreground">
                         <span className="inline-flex items-center gap-1">
                           <MapPin className="h-3.5 w-3.5 text-ink" strokeWidth={2} />
                           {prov.locality}, {prov.city}
@@ -174,7 +174,7 @@ export default function AdminOverviewPage() {
     <Suspense
       fallback={
         <div className="mx-auto max-w-5xl px-4 py-8 sm:px-6 lg:px-8">
-          <Card className="p-8 text-sm font-medium text-ink-muted">
+          <Card className="p-8 text-sm font-medium text-muted-foreground">
             Loading admin overview...
           </Card>
         </div>

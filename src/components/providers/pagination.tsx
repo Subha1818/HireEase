@@ -25,13 +25,13 @@ export function Pagination({ page, totalPages, filters }: PaginationProps) {
       {page > 1 ? (
         <Link
           href={buildProviderHref({ ...filters, page: page - 1 })}
-          className="inline-flex h-10 items-center gap-1 rounded-[10px] border-2 border-ink bg-white px-3 text-sm font-bold text-ink shadow-poster-sm transition-colors hover:bg-taxi"
+          className="inline-flex h-10 items-center gap-1 rounded-2xl border border-border bg-white px-3 text-sm font-bold text-ink transition-colors hover:bg-lime"
         >
           <ChevronLeft className="h-4 w-4" strokeWidth={2} />
           <span>Prev</span>
         </Link>
       ) : (
-        <span className="inline-flex h-10 items-center gap-1 rounded-[10px] border-2 border-ink bg-white/60 px-3 text-sm font-bold text-ink-muted opacity-50">
+        <span className="inline-flex h-10 items-center gap-1 rounded-2xl border border-border bg-white/60 px-3 text-sm font-bold text-muted-foreground opacity-50">
           <ChevronLeft className="h-4 w-4" strokeWidth={2} />
           <span>Prev</span>
         </span>
@@ -43,10 +43,10 @@ export function Pagination({ page, totalPages, filters }: PaginationProps) {
           href={buildProviderHref({ ...filters, page: num })}
           aria-current={num === page ? "page" : undefined}
           className={cn(
-            "inline-flex h-10 w-10 items-center justify-center rounded-[10px] border-2 border-ink text-sm font-bold transition-colors",
+            "inline-flex h-10 w-10 items-center justify-center rounded-2xl border border-border text-sm font-bold transition-colors",
             num === page
-              ? "bg-taxi text-ink shadow-poster-sm"
-              : "bg-white text-ink hover:bg-sky"
+              ? "bg-lime text-ink"
+              : "bg-white text-ink hover:bg-surface"
           )}
         >
           {num}
@@ -56,13 +56,13 @@ export function Pagination({ page, totalPages, filters }: PaginationProps) {
       {page < totalPages ? (
         <Link
           href={buildProviderHref({ ...filters, page: page + 1 })}
-          className="inline-flex h-10 items-center gap-1 rounded-[10px] border-2 border-ink bg-white px-3 text-sm font-bold text-ink shadow-poster-sm transition-colors hover:bg-taxi"
+          className="inline-flex h-10 items-center gap-1 rounded-2xl border border-border bg-white px-3 text-sm font-bold text-ink transition-colors hover:bg-lime"
         >
           <span>Next</span>
           <ChevronRight className="h-4 w-4" strokeWidth={2} />
         </Link>
       ) : (
-        <span className="inline-flex h-10 items-center gap-1 rounded-[10px] border-2 border-ink bg-white/60 px-3 text-sm font-bold text-ink-muted opacity-50">
+        <span className="inline-flex h-10 items-center gap-1 rounded-2xl border border-border bg-white/60 px-3 text-sm font-bold text-muted-foreground opacity-50">
           <span>Next</span>
           <ChevronRight className="h-4 w-4" strokeWidth={2} />
         </span>

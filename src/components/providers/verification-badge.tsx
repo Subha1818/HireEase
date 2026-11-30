@@ -14,22 +14,22 @@ export function VerificationBadge({
   switch (status) {
     case "VERIFIED":
       return (
-        <Badge variant="tram" className={className}>
-          <ShieldCheck className="h-3.5 w-3.5" strokeWidth={2} />
+        <Badge variant="lime" className={className}>
+          <ShieldCheck className="h-3.5 w-3.5" strokeWidth={1.75} />
           Verified
         </Badge>
       );
     case "REJECTED":
       return (
-        <Badge variant="tomato" className={className}>
-          <ShieldAlert className="h-3.5 w-3.5" strokeWidth={2} />
+        <Badge variant="danger" className={className}>
+          <ShieldAlert className="h-3.5 w-3.5" strokeWidth={1.75} />
           Needs review
         </Badge>
       );
     default:
       return (
-        <Badge variant="taxi" className={className}>
-          <Clock className="h-3.5 w-3.5" strokeWidth={2} />
+        <Badge variant="warning" className={className}>
+          <Clock className="h-3.5 w-3.5" strokeWidth={1.75} />
           Verification pending
         </Badge>
       );

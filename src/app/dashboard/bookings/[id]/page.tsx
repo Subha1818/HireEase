@@ -73,8 +73,8 @@ async function BookingDetailContent({
 
       <Card className="overflow-hidden">
         <div
-          className={`flex items-center justify-between border-b-2 border-ink px-6 py-3 ${
-            isDriver ? "bg-tomato text-white" : "bg-sky text-ink"
+          className={`flex items-center justify-between border-b border-border px-6 py-3 ${
+            isDriver ? "bg-danger-soft text-danger" : "bg-surface text-ink"
           }`}
         >
           <span className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wide">
@@ -90,7 +90,7 @@ async function BookingDetailContent({
           <BookingStatusBadge status={booking.status} />
         </div>
 
-        <CardHeader className="gap-4 border-b-2 border-ink pb-6">
+        <CardHeader className="gap-4 border-b border-border pb-6">
           <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
             <div className="flex items-center gap-4">
               <Avatar
@@ -99,23 +99,23 @@ async function BookingDetailContent({
                 size="lg"
               />
               <div className="space-y-1">
-                <p className="text-xs font-bold text-ink-muted">
+                <p className="text-xs font-bold text-muted-foreground">
                   {booking.viewerRole === "HIRER" ? "Provider" : "Hirer"}
                 </p>
-                <CardTitle className="font-heading text-2xl font-extrabold">
+                <CardTitle className="font-semibold text-2xl font-extrabold">
                   {booking.counterparty.name ?? "User"}
                 </CardTitle>
-                <p className="text-sm font-semibold text-ink-muted">
+                <p className="text-sm font-semibold text-muted-foreground">
                   {booking.locality}, {booking.city}
                 </p>
               </div>
             </div>
 
-            <div className="rounded-[10px] border-2 border-ink bg-paper px-4 py-2.5">
-              <p className="text-xs font-bold text-ink-muted">Rate snapshot</p>
-              <p className="font-heading text-lg font-extrabold text-ink">
+            <div className="rounded-2xl border border-border bg-surface px-4 py-2.5">
+              <p className="text-xs font-bold text-muted-foreground">Rate snapshot</p>
+              <p className="font-semibold text-lg font-extrabold text-ink">
                 ₹{booking.rateAmountSnapshot.toLocaleString("en-IN")}{" "}
-                <span className="font-sans text-xs font-semibold text-ink-muted">
+                <span className="font-sans text-xs font-semibold text-muted-foreground">
                   {RATE_UNIT_LABELS[booking.rateUnitSnapshot]}
                 </span>
               </p>
@@ -131,9 +131,9 @@ async function BookingDetailContent({
         </CardHeader>
 
         <CardContent className="space-y-6 pt-6">
-          <div className="grid grid-cols-1 gap-4 rounded-[12px] border-2 border-ink bg-paper p-4 sm:grid-cols-2">
+          <div className="grid grid-cols-1 gap-4 rounded-2xl border border-border bg-surface p-4 sm:grid-cols-2">
             <div className="space-y-1">
-              <p className="flex items-center gap-1.5 text-xs font-bold text-ink-muted">
+              <p className="flex items-center gap-1.5 text-xs font-bold text-muted-foreground">
                 <Calendar className="h-3.5 w-3.5 text-ink" strokeWidth={2} />
                 Dates
               </p>
@@ -146,7 +146,7 @@ async function BookingDetailContent({
             </div>
 
             <div className="space-y-1">
-              <p className="flex items-center gap-1.5 text-xs font-bold text-ink-muted">
+              <p className="flex items-center gap-1.5 text-xs font-bold text-muted-foreground">
                 <Clock className="h-3.5 w-3.5 text-ink" strokeWidth={2} />
                 Shift hours
               </p>
@@ -157,16 +157,16 @@ async function BookingDetailContent({
           </div>
 
           <div className="space-y-2">
-            <p className="text-xs font-bold text-ink-muted">Work days</p>
+            <p className="text-xs font-bold text-muted-foreground">Work days</p>
             <AvailabilityDays availableDays={booking.workDays} />
           </div>
 
           {booking.message && (
             <div className="space-y-1.5">
-              <p className="text-xs font-bold text-ink-muted">
+              <p className="text-xs font-bold text-muted-foreground">
                 Request message
               </p>
-              <p className="rounded-[10px] border-2 border-ink bg-paper p-3.5 text-sm font-medium text-ink">
+              <p className="rounded-2xl border border-border bg-surface p-3.5 text-sm font-medium text-ink">
                 {booking.message}
               </p>
             </div>
@@ -174,17 +174,17 @@ async function BookingDetailContent({
 
           {booking.providerNote && (
             <div className="space-y-1.5">
-              <p className="text-xs font-bold text-ink-muted">Provider note</p>
-              <p className="rounded-[10px] border-2 border-ink bg-sky p-3.5 text-sm font-semibold text-ink">
+              <p className="text-xs font-bold text-muted-foreground">Provider note</p>
+              <p className="rounded-2xl border border-border bg-surface p-3.5 text-sm font-semibold text-ink">
                 {booking.providerNote}
               </p>
             </div>
           )}
 
-          <div className="border-t-2 border-ink pt-6">
+          <div className="border-t border-border pt-6">
             {booking.contactUnlocked ? (
-              <div className="space-y-3 rounded-[12px] border-2 border-ink bg-tram p-5 text-white">
-                <p className="font-heading text-base font-bold">
+              <div className="space-y-3 rounded-2xl border border-border bg-lime p-5 text-white">
+                <p className="font-semibold text-base font-bold">
                   Contact details unlocked
                 </p>
                 <div className="space-y-2 text-sm font-semibold">
@@ -213,7 +213,7 @@ async function BookingDetailContent({
                 </div>
               </div>
             ) : (
-              <div className="flex items-start gap-3 rounded-[10px] border-2 border-ink bg-paper px-4 py-3 text-sm font-medium text-ink">
+              <div className="flex items-start gap-3 rounded-2xl border border-border bg-surface px-4 py-3 text-sm font-medium text-ink">
                 <Lock
                   className="mt-0.5 h-4 w-4 shrink-0 text-ink"
                   strokeWidth={2}
@@ -250,8 +250,8 @@ async function BookingDetailContent({
           )}
 
           {booking.events && booking.events.length > 0 && (
-            <div className="space-y-3 border-t-2 border-ink pt-6">
-              <h2 className="font-heading text-lg font-bold text-ink">
+            <div className="space-y-3 border-t border-border pt-6">
+              <h2 className="font-semibold text-lg font-bold text-ink">
                 Activity timeline
               </h2>
               <BookingTimeline events={booking.events} />
@@ -268,7 +268,7 @@ export default function BookingDetailPage({ params }: BookingDetailPageProps) {
     <Suspense
       fallback={
         <div className="mx-auto max-w-4xl px-4 py-10 sm:px-6 lg:px-8">
-          <Card className="p-8 text-sm font-medium text-ink-muted">
+          <Card className="p-8 text-sm font-medium text-muted-foreground">
             Loading booking details...
           </Card>
         </div>

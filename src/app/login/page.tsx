@@ -28,24 +28,24 @@ async function LoginCardAction({
 
 export default function LoginPage({ searchParams }: LoginPageProps) {
   return (
-    <main className="flex min-h-screen flex-col items-center justify-center bg-paper px-4 py-12">
+    <main className="flex min-h-screen flex-col items-center justify-center bg-surface px-4 py-12">
       <div className="w-full max-w-md space-y-6">
         <div className="flex justify-center">
           <Logo />
         </div>
 
         <Card className="overflow-hidden">
-          <div className="border-b-2 border-ink bg-sky px-6 py-4">
-            <span className="inline-block -rotate-1 rounded-[6px] border-2 border-ink bg-taxi px-2.5 py-0.5 text-xs font-bold text-ink shadow-poster-sm">
+          <div className="border-b border-border bg-surface px-6 py-4">
+            <span className="inline-block -rotate-1 rounded-full border border-border bg-lime px-2.5 py-0.5 text-xs font-bold text-ink">
               Quick sign-in
             </span>
           </div>
 
           <CardHeader className="space-y-2 pb-4 pt-6 text-center">
-            <CardTitle className="font-heading text-3xl font-extrabold">
+            <CardTitle className="font-semibold text-3xl font-extrabold">
               Sign in to HireEase
             </CardTitle>
-            <CardDescription className="text-base font-medium text-ink-muted">
+            <CardDescription className="text-base font-medium text-muted-foreground">
               Hire trusted drivers and maids, or list your services in minutes.
             </CardDescription>
           </CardHeader>
@@ -61,9 +61,9 @@ export default function LoginPage({ searchParams }: LoginPageProps) {
               <LoginCardAction searchParams={searchParams} />
             </Suspense>
 
-            <div className="flex items-start gap-3 rounded-[10px] border-2 border-ink bg-paper px-4 py-3 text-sm font-medium text-ink">
+            <div className="flex items-start gap-3 rounded-2xl border border-border bg-surface px-4 py-3 text-sm font-medium text-ink">
               <ShieldCheck
-                className="mt-0.5 h-4 w-4 shrink-0 text-tram"
+                className="mt-0.5 h-4 w-4 shrink-0 text-lime-text"
                 strokeWidth={2}
               />
               <p className="leading-relaxed">

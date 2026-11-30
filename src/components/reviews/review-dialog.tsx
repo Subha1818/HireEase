@@ -93,7 +93,7 @@ export function ReviewDialog({
         <div className="space-y-2">
           <div className="flex items-center justify-between">
             <Label htmlFor="review-comment">Comment (optional)</Label>
-            <span className="text-xs font-bold text-ink-muted">
+            <span className="text-xs font-bold text-muted-foreground">
               {comment.length}/500
             </span>
           </div>
@@ -104,14 +104,14 @@ export function ReviewDialog({
             value={comment}
             onChange={(e) => setComment(e.target.value)}
             placeholder="What went well or what could be better?"
-            className="w-full rounded-[10px] border-2 border-ink bg-white px-3.5 py-2.5 text-sm font-medium text-ink placeholder:text-ink-muted/70 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-taxi"
+            className="w-full rounded-2xl border border-border bg-white px-3.5 py-2.5 text-sm font-medium text-ink placeholder:text-muted-foreground/70 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-taxi"
           />
         </div>
 
         {error && (
           <p
             role="alert"
-            className="rounded-[10px] border-2 border-ink bg-tomato px-3.5 py-2 text-xs font-bold text-white"
+            className="rounded-2xl border border-border bg-danger px-3.5 py-2 text-xs font-bold text-white"
           >
             {error}
           </p>

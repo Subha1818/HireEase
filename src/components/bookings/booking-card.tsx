@@ -24,7 +24,7 @@ export function BookingCard({ booking }: BookingCardProps) {
 
   return (
     <Card className="overflow-hidden">
-      <CardHeader className="gap-4 border-b-2 border-ink pb-4">
+      <CardHeader className="gap-4 border-b border-border pb-4">
         <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
           <div className="flex items-center gap-3">
             <Avatar
@@ -34,12 +34,12 @@ export function BookingCard({ booking }: BookingCardProps) {
             />
             <div className="space-y-1">
               <div className="flex flex-wrap items-center gap-2">
-                <h3 className="font-heading text-lg font-bold text-ink">
+                <h3 className="font-semibold text-lg font-bold text-ink">
                   {booking.counterparty.name ?? "User"}
                 </h3>
                 <span
-                  className={`inline-flex items-center gap-1 rounded-[6px] border-2 border-ink px-2 py-0.5 text-xs font-bold ${
-                    isDriver ? "bg-tomato text-white" : "bg-sky text-ink"
+                  className={`inline-flex items-center gap-1 rounded-full border border-border px-2 py-0.5 text-xs font-bold ${
+                    isDriver ? "bg-danger-soft text-danger" : "bg-surface text-ink"
                   }`}
                 >
                   {isDriver ? (
@@ -50,7 +50,7 @@ export function BookingCard({ booking }: BookingCardProps) {
                   {isDriver ? "Driver" : "Maid"}
                 </span>
               </div>
-              <p className="flex items-center gap-1.5 text-xs font-semibold text-ink-muted">
+              <p className="flex items-center gap-1.5 text-xs font-semibold text-muted-foreground">
                 <MapPin className="h-3.5 w-3.5 text-ink" strokeWidth={2} />
                 <span>
                   {booking.locality}, {booking.city}
@@ -64,7 +64,7 @@ export function BookingCard({ booking }: BookingCardProps) {
       </CardHeader>
 
       <CardContent className="space-y-3 pt-4">
-        <div className="grid grid-cols-1 gap-2 rounded-[10px] border-2 border-ink bg-paper p-3 text-xs font-semibold text-ink sm:grid-cols-3">
+        <div className="grid grid-cols-1 gap-2 rounded-2xl border border-border bg-surface p-3 text-xs font-semibold text-ink sm:grid-cols-3">
           <span className="inline-flex items-center gap-1.5">
             <Calendar className="h-3.5 w-3.5 shrink-0" strokeWidth={2} />
             {formatDate(booking.startDate)}
@@ -85,13 +85,13 @@ export function BookingCard({ booking }: BookingCardProps) {
         </div>
 
         {booking.message && (
-          <p className="line-clamp-2 text-sm font-medium text-ink-muted">
+          <p className="line-clamp-2 text-sm font-medium text-muted-foreground">
             &ldquo;{booking.message}&rdquo;
           </p>
         )}
       </CardContent>
 
-      <CardFooter className="flex flex-col items-start justify-between gap-3 border-t-2 border-ink bg-paper/60 pt-4 sm:flex-row sm:items-center">
+      <CardFooter className="flex flex-col items-start justify-between gap-3 border-t border-border bg-surface pt-4 sm:flex-row sm:items-center">
         <BookingActions
           bookingId={booking.id}
           status={booking.status}
@@ -102,7 +102,7 @@ export function BookingCard({ booking }: BookingCardProps) {
 
         <Link
           href={`/dashboard/bookings/${booking.id}`}
-          className="inline-flex items-center gap-1.5 text-sm font-bold text-ink underline underline-offset-4 hover:text-tomato"
+          className="inline-flex items-center gap-1.5 text-sm font-bold text-ink underline underline-offset-4 hover:text-danger"
         >
           <span>View details</span>
           <ArrowRight className="h-4 w-4" strokeWidth={2} />

@@ -10,14 +10,14 @@ const statusMeta: Record<
   BookingStatus,
   {
     label: string;
-    variant: "taxi" | "tram" | "tomato" | "neutral" | "sky";
+    variant: "warning" | "lime" | "danger" | "ink";
   }
 > = {
-  PENDING: { label: "Pending", variant: "taxi" },
-  ACCEPTED: { label: "Accepted", variant: "tram" },
-  REJECTED: { label: "Rejected", variant: "tomato" },
-  CANCELLED: { label: "Cancelled", variant: "neutral" },
-  COMPLETED: { label: "Completed", variant: "sky" },
+  PENDING: { label: "Pending", variant: "warning" },
+  ACCEPTED: { label: "Accepted", variant: "lime" },
+  REJECTED: { label: "Rejected", variant: "danger" },
+  CANCELLED: { label: "Cancelled", variant: "danger" },
+  COMPLETED: { label: "Completed", variant: "ink" },
 };
 
 export function BookingStatusBadge({

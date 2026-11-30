@@ -28,7 +28,7 @@ export function Avatar({ src, name, size = "md", className }: AvatarProps) {
     return (
       <div
         className={cn(
-          "relative shrink-0 overflow-hidden rounded-[10px] border-2 border-ink bg-sky shadow-[2px_2px_0_0_#1A1A1A]",
+          "relative shrink-0 overflow-hidden rounded-full border border-border bg-surface",
           box,
           className
         )}
@@ -47,7 +47,7 @@ export function Avatar({ src, name, size = "md", className }: AvatarProps) {
   return (
     <div
       className={cn(
-        "inline-flex shrink-0 items-center justify-center rounded-[10px] border-2 border-ink bg-taxi font-heading font-bold text-ink shadow-[2px_2px_0_0_#1A1A1A]",
+        "inline-flex shrink-0 items-center justify-center rounded-full border border-border bg-lime font-semibold text-ink",
         box,
         className
       )}

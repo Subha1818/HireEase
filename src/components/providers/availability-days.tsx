@@ -22,11 +22,11 @@ export function AvailabilityDays({
           <span
             key={day.value}
             className={cn(
-              "rounded-[8px] border-2 border-ink text-xs font-bold",
+              "rounded-full border border-border text-xs font-bold",
               compact ? "px-2 py-0.5" : "px-2.5 py-1",
               isActive
-                ? "bg-taxi text-ink"
-                : "bg-paper text-ink-muted opacity-50"
+                ? "bg-lime text-ink"
+                : "bg-surface text-muted-foreground opacity-50"
             )}
           >
             {day.label}

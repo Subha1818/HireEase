@@ -136,14 +136,14 @@ export function ProviderFilters({ filters, cities }: ProviderFiltersProps) {
         </Select>
       </div>
 
-      <div className="space-y-3 border-t-2 border-ink pt-4">
+      <div className="space-y-3 border-t border-border pt-4">
         <label className="flex cursor-pointer items-center justify-between gap-3">
           <span className="text-sm font-bold text-ink">Verified only</span>
           <input
             type="checkbox"
             checked={filters.verifiedOnly}
             onChange={(e) => apply({ verifiedOnly: e.target.checked })}
-            className="h-4 w-4 accent-tram cursor-pointer"
+            className="h-4 w-4 accent-ink cursor-pointer"
           />
         </label>
         <label className="flex cursor-pointer items-center justify-between gap-3">
@@ -152,12 +152,12 @@ export function ProviderFilters({ filters, cities }: ProviderFiltersProps) {
             type="checkbox"
             checked={filters.availableOnly}
             onChange={(e) => apply({ availableOnly: e.target.checked })}
-            className="h-4 w-4 accent-tram cursor-pointer"
+            className="h-4 w-4 accent-ink cursor-pointer"
           />
         </label>
       </div>
 
-      <div className="space-y-3 border-t-2 border-ink pt-4">
+      <div className="space-y-3 border-t border-border pt-4">
         <div className="space-y-2">
           <Label htmlFor="filter-city">City</Label>
           <Select
@@ -185,7 +185,7 @@ export function ProviderFilters({ filters, cities }: ProviderFiltersProps) {
         </div>
       </div>
 
-      <div className="space-y-3 border-t-2 border-ink pt-4">
+      <div className="space-y-3 border-t border-border pt-4">
         <div className="space-y-2">
           <Label htmlFor="filter-rate-unit">Rate unit</Label>
           <Select
@@ -247,7 +247,7 @@ export function ProviderFilters({ filters, cities }: ProviderFiltersProps) {
         )}
       </div>
 
-      <div className="space-y-2 border-t-2 border-ink pt-4">
+      <div className="space-y-2 border-t border-border pt-4">
         <Label htmlFor="filter-min-exp">Minimum experience (years)</Label>
         <Select
           id="filter-min-exp"
@@ -265,7 +265,7 @@ export function ProviderFilters({ filters, cities }: ProviderFiltersProps) {
         </Select>
       </div>
 
-      <div className="space-y-2 border-t-2 border-ink pt-4">
+      <div className="space-y-2 border-t border-border pt-4">
         <Label htmlFor="filter-rating-min">Minimum rating</Label>
         <Select
           id="filter-rating-min"
@@ -282,7 +282,7 @@ export function ProviderFilters({ filters, cities }: ProviderFiltersProps) {
         </Select>
       </div>
 
-      <div className="space-y-2 border-t-2 border-ink pt-4">
+      <div className="space-y-2 border-t border-border pt-4">
         <Label>Languages</Label>
         <div className="flex flex-wrap gap-1.5">
           {LANGUAGE_OPTIONS.map((lang) => {
@@ -296,8 +296,8 @@ export function ProviderFilters({ filters, cities }: ProviderFiltersProps) {
                   apply({ languages: toggleItem(filters.languages, lang) })
                 }
                 className={cn(
-                  "rounded-[8px] border-2 border-ink px-2.5 py-1 text-xs font-bold transition-colors cursor-pointer",
-                  active ? "bg-taxi text-ink" : "bg-white text-ink hover:bg-paper"
+                  "rounded-full border border-border px-2.5 py-1 text-xs font-bold transition-colors cursor-pointer",
+                  active ? "bg-lime text-ink" : "bg-white text-ink hover:bg-surface"
                 )}
               >
                 {lang}
@@ -307,7 +307,7 @@ export function ProviderFilters({ filters, cities }: ProviderFiltersProps) {
         </div>
       </div>
 
-      <div className="space-y-2 border-t-2 border-ink pt-4">
+      <div className="space-y-2 border-t border-border pt-4">
         <Label>Available on day</Label>
         <div className="flex flex-wrap gap-1.5">
           {DAY_OPTIONS.map((day) => {
@@ -321,8 +321,8 @@ export function ProviderFilters({ filters, cities }: ProviderFiltersProps) {
                   apply({ days: toggleItem(filters.days, day.value) })
                 }
                 className={cn(
-                  "rounded-[8px] border-2 border-ink px-2.5 py-1 text-xs font-bold transition-colors cursor-pointer",
-                  active ? "bg-taxi text-ink" : "bg-white text-ink hover:bg-paper"
+                  "rounded-full border border-border px-2.5 py-1 text-xs font-bold transition-colors cursor-pointer",
+                  active ? "bg-lime text-ink" : "bg-white text-ink hover:bg-surface"
                 )}
               >
                 {day.label}
@@ -333,7 +333,7 @@ export function ProviderFilters({ filters, cities }: ProviderFiltersProps) {
       </div>
 
       {filters.type === "DRIVER" && (
-        <div className="space-y-4 border-t-2 border-ink pt-4">
+        <div className="space-y-4 border-t border-border pt-4">
           <div className="space-y-2">
             <Label>Transmission</Label>
             <div className="flex flex-wrap gap-1.5">
@@ -350,8 +350,8 @@ export function ProviderFilters({ filters, cities }: ProviderFiltersProps) {
                       })
                     }
                     className={cn(
-                      "rounded-[8px] border-2 border-ink px-2.5 py-1 text-xs font-bold transition-colors cursor-pointer",
-                      active ? "bg-sky text-ink" : "bg-white text-ink hover:bg-paper"
+                      "rounded-full border border-border px-2.5 py-1 text-xs font-bold transition-colors cursor-pointer",
+                      active ? "bg-surface text-ink" : "bg-white text-ink hover:bg-surface"
                     )}
                   >
                     {t}
@@ -377,10 +377,10 @@ export function ProviderFilters({ filters, cities }: ProviderFiltersProps) {
                       })
                     }
                     className={cn(
-                      "rounded-[8px] border-2 border-ink px-2.5 py-1 text-xs font-bold transition-colors cursor-pointer",
+                      "rounded-full border border-border px-2.5 py-1 text-xs font-bold transition-colors cursor-pointer",
                       active
-                        ? "bg-tomato text-white"
-                        : "bg-white text-ink hover:bg-paper"
+                        ? "bg-danger-soft text-danger"
+                        : "bg-white text-ink hover:bg-surface"
                     )}
                   >
                     {v}
@@ -393,7 +393,7 @@ export function ProviderFilters({ filters, cities }: ProviderFiltersProps) {
       )}
 
       {filters.type === "MAID" && (
-        <div className="space-y-4 border-t-2 border-ink pt-4">
+        <div className="space-y-4 border-t border-border pt-4">
           <div className="space-y-2">
             <Label>Services</Label>
             <div className="flex flex-wrap gap-1.5">
@@ -408,10 +408,10 @@ export function ProviderFilters({ filters, cities }: ProviderFiltersProps) {
                       apply({ services: toggleItem(filters.services, svc) })
                     }
                     className={cn(
-                      "rounded-[8px] border-2 border-ink px-2.5 py-1 text-xs font-bold transition-colors cursor-pointer",
+                      "rounded-full border border-border px-2.5 py-1 text-xs font-bold transition-colors cursor-pointer",
                       active
-                        ? "bg-tram text-white"
-                        : "bg-white text-ink hover:bg-paper"
+                        ? "bg-lime text-ink"
+                        : "bg-white text-ink hover:bg-surface"
                     )}
                   >
                     {svc}
@@ -440,7 +440,7 @@ export function ProviderFilters({ filters, cities }: ProviderFiltersProps) {
         </div>
       )}
 
-      <div className="border-t-2 border-ink pt-4">
+      <div className="border-t border-border pt-4">
         <Button
           type="button"
           variant="secondary"
@@ -482,18 +482,18 @@ export function ProviderFilters({ filters, cities }: ProviderFiltersProps) {
           onClick={() => setMobileOpen(false)}
         >
           <div
-            className="h-full w-full max-w-sm overflow-y-auto border-l-2 border-ink bg-paper p-5 shadow-poster-lg"
+            className="h-full w-full max-w-sm overflow-y-auto border-l border-border bg-surface p-5"
             onClick={(e) => e.stopPropagation()}
           >
-            <div className="mb-5 flex items-center justify-between border-b-2 border-ink pb-3">
-              <h2 className="font-heading text-lg font-extrabold text-ink">
+            <div className="mb-5 flex items-center justify-between border-b border-border pb-3">
+              <h2 className="font-semibold text-lg font-extrabold text-ink">
                 Filters
               </h2>
               <button
                 type="button"
                 onClick={() => setMobileOpen(false)}
                 aria-label="Close filters"
-                className="inline-flex h-8 w-8 items-center justify-center rounded-[8px] border-2 border-ink bg-white text-ink cursor-pointer"
+                className="inline-flex h-8 w-8 items-center justify-center rounded-full border border-border bg-white text-ink cursor-pointer"
               >
                 <X className="h-4 w-4" strokeWidth={2} />
               </button>
@@ -505,8 +505,8 @@ export function ProviderFilters({ filters, cities }: ProviderFiltersProps) {
 
       {/* Desktop sidebar */}
       <aside className="hidden lg:block">
-        <div className="rounded-[14px] border-2 border-ink bg-white p-5 shadow-poster">
-          <h2 className="mb-4 border-b-2 border-ink pb-3 font-heading text-lg font-extrabold text-ink">
+        <div className="rounded-2xl border border-border bg-white p-5">
+          <h2 className="mb-4 border-b border-border pb-3 font-semibold text-lg font-extrabold text-ink">
             Filters
           </h2>
           {filterFormContent}

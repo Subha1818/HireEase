@@ -12,17 +12,17 @@ export function RatingBreakdown({
   breakdown,
 }: RatingBreakdownProps) {
   return (
-    <div className="grid grid-cols-1 gap-6 rounded-[12px] border-2 border-ink bg-paper p-5 sm:grid-cols-12">
+    <div className="grid grid-cols-1 gap-6 rounded-2xl border border-border bg-surface p-5 sm:grid-cols-12">
       <div className="flex flex-col justify-center sm:col-span-4">
         <div className="flex items-baseline gap-2">
-          <span className="font-heading text-4xl font-extrabold text-ink">
+          <span className="font-semibold text-4xl font-extrabold text-ink">
             {ratingCount > 0 ? ratingAvg.toFixed(1) : "New"}
           </span>
           {ratingCount > 0 && (
             <Star className="h-6 w-6 fill-taxi text-ink" strokeWidth={2} />
           )}
         </div>
-        <p className="mt-1 text-xs font-bold text-ink-muted">
+        <p className="mt-1 text-xs font-bold text-muted-foreground">
           {ratingCount === 0
             ? "No reviews yet"
             : `Based on ${ratingCount} ${
@@ -38,13 +38,13 @@ export function RatingBreakdown({
           return (
             <div key={star} className="flex items-center gap-3 text-xs font-bold">
               <span className="w-8 shrink-0 text-ink">{star} ★</span>
-              <div className="h-3 flex-1 overflow-hidden rounded-[6px] border-2 border-ink bg-white">
+              <div className="h-3 flex-1 overflow-hidden rounded-full border border-border bg-white">
                 <div
-                  className="h-full bg-taxi"
+                  className="h-full bg-lime"
                   style={{ width: `${pct}%` }}
                 />
               </div>
-              <span className="w-8 shrink-0 text-right text-ink-muted">
+              <span className="w-8 shrink-0 text-right text-muted-foreground">
                 {count}
               </span>
             </div>

@@ -18,15 +18,15 @@ export default function ProvidersError({
   }, [error]);
 
   return (
-    <main className="flex min-h-screen items-center justify-center bg-paper px-4 py-12">
+    <main className="flex min-h-screen items-center justify-center bg-surface px-4 py-12">
       <Card className="max-w-md space-y-4 p-8 text-center">
-        <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-[10px] border-2 border-ink bg-tomato text-white shadow-poster-sm">
+        <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-2xl border border-border bg-danger-soft text-danger">
           <AlertTriangle className="h-6 w-6" strokeWidth={2} />
         </div>
-        <h1 className="font-heading text-2xl font-extrabold text-ink">
+        <h1 className="font-semibold text-2xl font-extrabold text-ink">
           Could not load providers
         </h1>
-        <p className="text-sm font-medium text-ink-muted">
+        <p className="text-sm font-medium text-muted-foreground">
           Something went wrong while fetching provider listings. Please try
           again.
         </p>

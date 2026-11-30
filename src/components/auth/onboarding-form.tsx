@@ -36,14 +36,14 @@ export function OnboardingForm() {
             onClick={() => setRole("HIRER")}
             aria-pressed={role === "HIRER"}
             className={cn(
-              "group relative flex flex-col items-start gap-4 rounded-[12px] border-2 border-ink p-5 text-left transition-[transform,box-shadow,background-color] duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-taxi cursor-pointer",
+              "group relative flex flex-col items-start gap-4 rounded-2xl border border-border p-5 text-left transition-[transform,box-shadow,background-color] duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-taxi cursor-pointer",
               role === "HIRER"
-                ? "bg-taxi shadow-[4px_4px_0_0_#1A1A1A]"
-                : "bg-white hover:bg-paper"
+                ? "bg-lime shadow-[4px_4px_0_0_#1A1A1A]"
+                : "bg-white hover:bg-surface"
             )}
           >
             <div className="flex w-full items-start justify-between">
-              <div className="flex h-12 w-12 items-center justify-center rounded-[10px] border-2 border-ink bg-white">
+              <div className="flex h-12 w-12 items-center justify-center rounded-2xl border border-border bg-white">
                 <svg
                   width="26"
                   height="26"
@@ -53,14 +53,14 @@ export function OnboardingForm() {
                 >
                   <path
                     d="M5 14.5 16 5l11 9.5"
-                    stroke="#1A1A1A"
+                    stroke="var(--ink)"
                     strokeWidth="2.5"
                     strokeLinecap="round"
                     strokeLinejoin="round"
                   />
                   <path
                     d="M8 12.5V26h16V12.5"
-                    stroke="#1A1A1A"
+                    stroke="var(--ink)"
                     strokeWidth="2.5"
                     strokeLinecap="round"
                     strokeLinejoin="round"
@@ -71,13 +71,13 @@ export function OnboardingForm() {
                     width="6"
                     height="8"
                     rx="1"
-                    fill="#F2542D"
+                    fill="var(--lime)"
                   />
                 </svg>
               </div>
               <span
                 className={cn(
-                  "flex h-6 w-6 items-center justify-center rounded-[6px] border-2 border-ink transition-colors",
+                  "flex h-6 w-6 items-center justify-center rounded-full border border-border transition-colors",
                   role === "HIRER"
                     ? "bg-ink text-white"
                     : "bg-white text-transparent"
@@ -88,7 +88,7 @@ export function OnboardingForm() {
             </div>
 
             <div className="space-y-1">
-              <p className="font-heading text-lg font-bold text-ink">
+              <p className="font-semibold text-lg font-bold text-ink">
                 I want to hire
               </p>
               <p className="text-sm font-medium text-ink/80 leading-relaxed">
@@ -102,14 +102,14 @@ export function OnboardingForm() {
             onClick={() => setRole("PROVIDER")}
             aria-pressed={role === "PROVIDER"}
             className={cn(
-              "group relative flex flex-col items-start gap-4 rounded-[12px] border-2 border-ink p-5 text-left transition-[transform,box-shadow,background-color] duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-taxi cursor-pointer",
+              "group relative flex flex-col items-start gap-4 rounded-2xl border border-border p-5 text-left transition-[transform,box-shadow,background-color] duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-taxi cursor-pointer",
               role === "PROVIDER"
-                ? "bg-sky shadow-[4px_4px_0_0_#1A1A1A]"
-                : "bg-white hover:bg-paper"
+                ? "bg-surface shadow-[4px_4px_0_0_#1A1A1A]"
+                : "bg-white hover:bg-surface"
             )}
           >
             <div className="flex w-full items-start justify-between">
-              <div className="flex h-12 w-12 items-center justify-center rounded-[10px] border-2 border-ink bg-white">
+              <div className="flex h-12 w-12 items-center justify-center rounded-2xl border border-border bg-white">
                 <svg
                   width="26"
                   height="26"
@@ -121,13 +121,13 @@ export function OnboardingForm() {
                     cx="16"
                     cy="16"
                     r="10"
-                    stroke="#1A1A1A"
+                    stroke="var(--ink)"
                     strokeWidth="2.5"
                   />
-                  <circle cx="16" cy="16" r="2.5" fill="#1F8A70" />
+                  <circle cx="16" cy="16" r="2.5" fill="var(--lime-text)" />
                   <path
                     d="M6.5 14h19M16 18.5V26"
-                    stroke="#1A1A1A"
+                    stroke="var(--ink)"
                     strokeWidth="2.5"
                     strokeLinecap="round"
                   />
@@ -135,7 +135,7 @@ export function OnboardingForm() {
               </div>
               <span
                 className={cn(
-                  "flex h-6 w-6 items-center justify-center rounded-[6px] border-2 border-ink transition-colors",
+                  "flex h-6 w-6 items-center justify-center rounded-full border border-border transition-colors",
                   role === "PROVIDER"
                     ? "bg-ink text-white"
                     : "bg-white text-transparent"
@@ -146,7 +146,7 @@ export function OnboardingForm() {
             </div>
 
             <div className="space-y-1">
-              <p className="font-heading text-lg font-bold text-ink">
+              <p className="font-semibold text-lg font-bold text-ink">
                 I want to work
               </p>
               <p className="text-sm font-medium text-ink/80 leading-relaxed">
@@ -198,7 +198,7 @@ export function OnboardingForm() {
       {state.error && (
         <p
           role="alert"
-          className="rounded-[10px] border-2 border-ink bg-tomato px-4 py-3 text-sm font-semibold text-white"
+          className="rounded-2xl border border-border bg-danger px-4 py-3 text-sm font-semibold text-white"
         >
           {state.error}
         </p>

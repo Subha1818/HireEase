@@ -32,7 +32,7 @@ export function ReviewModerationButton({
     <Button
       type="button"
       size="sm"
-      variant={isHidden ? "tram" : "tomato"}
+      variant={isHidden ? "accent" : "danger"}
       disabled={isPending}
       onClick={handleToggle}
     >

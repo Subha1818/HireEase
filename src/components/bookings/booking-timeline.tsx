@@ -20,7 +20,7 @@ export function BookingTimeline({ events }: BookingTimelineProps) {
       {events.map((ev) => (
         <li
           key={ev.id}
-          className="flex flex-col gap-2 rounded-[10px] border-2 border-ink bg-paper p-4 sm:flex-row sm:items-start sm:justify-between"
+          className="flex flex-col gap-2 rounded-2xl border border-border bg-surface p-4 sm:flex-row sm:items-start sm:justify-between"
         >
           <div className="space-y-1.5">
             <div className="flex flex-wrap items-center gap-2">
@@ -30,12 +30,12 @@ export function BookingTimeline({ events }: BookingTimelineProps) {
               </span>
             </div>
             {ev.note && (
-              <p className="text-sm font-medium text-ink-muted">
+              <p className="text-sm font-medium text-muted-foreground">
                 &ldquo;{ev.note}&rdquo;
               </p>
             )}
           </div>
-          <span className="shrink-0 text-xs font-semibold text-ink-muted">
+          <span className="shrink-0 text-xs font-semibold text-muted-foreground">
             {formatTimestamp(ev.createdAt)}
           </span>
         </li>

@@ -45,12 +45,12 @@ export function AvailabilityToggle({
 
   return (
     <div className="space-y-2">
-      <div className="flex items-center justify-between gap-4 rounded-[12px] border-2 border-ink bg-white p-4 shadow-poster-sm">
+      <div className="flex items-center justify-between gap-4 rounded-2xl border border-border bg-white p-4">
         <div className="space-y-0.5">
-          <p className="font-heading text-sm font-bold text-ink">
+          <p className="font-semibold text-sm font-bold text-ink">
             {available ? "Available for new requests" : "Profile paused"}
           </p>
-          <p className="text-xs font-medium text-ink-muted">
+          <p className="text-xs font-medium text-muted-foreground">
             Switch this off whenever you are booked or away.
           </p>
         </div>
@@ -62,13 +62,13 @@ export function AvailabilityToggle({
           disabled={isPending}
           onClick={handleToggle}
           className={cn(
-            "relative inline-flex h-7 w-12 shrink-0 cursor-pointer items-center rounded-full border-2 border-ink transition-colors disabled:opacity-60",
-            available ? "bg-tram" : "bg-paper"
+            "relative inline-flex h-7 w-12 shrink-0 cursor-pointer items-center rounded-full border border-border transition-colors disabled:opacity-60",
+            available ? "bg-lime" : "bg-surface"
           )}
         >
           <span
             className={cn(
-              "inline-block h-5 w-5 rounded-full border-2 border-ink bg-white transition-transform",
+              "inline-block h-5 w-5 rounded-full border border-border bg-white transition-transform",
               available ? "translate-x-5" : "translate-x-0.5"
             )}
           />
@@ -79,10 +79,10 @@ export function AvailabilityToggle({
         <div
           role="status"
           className={cn(
-            "rounded-[10px] border-2 border-ink px-3.5 py-2 text-xs font-bold shadow-poster-sm",
+            "rounded-2xl border border-border px-3.5 py-2 text-xs font-bold",
             toast.type === "error"
-              ? "bg-tomato text-white"
-              : "bg-tram text-white"
+              ? "bg-danger-soft text-danger"
+              : "bg-lime text-ink"
           )}
         >
           {toast.message}

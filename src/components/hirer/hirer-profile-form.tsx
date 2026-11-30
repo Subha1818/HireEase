@@ -73,7 +73,7 @@ export function HirerProfileForm({ initialData }: HirerProfileFormProps) {
 
   return (
     <Card className="overflow-hidden">
-      <CardHeader className="border-b-2 border-ink bg-sky">
+      <CardHeader className="border-b border-border bg-surface">
         <div className="flex items-center gap-4">
           <Avatar
             src={initialData.image}
@@ -81,10 +81,10 @@ export function HirerProfileForm({ initialData }: HirerProfileFormProps) {
             size="lg"
           />
           <div>
-            <CardTitle className="font-heading text-2xl font-extrabold">
+            <CardTitle className="font-semibold text-2xl font-extrabold">
               Account profile
             </CardTitle>
-            <p className="text-sm font-medium text-ink-muted">
+            <p className="text-sm font-medium text-muted-foreground">
               {initialData.email}
             </p>
           </div>
@@ -138,7 +138,7 @@ export function HirerProfileForm({ initialData }: HirerProfileFormProps) {
               onChange={(e) => setDefaultAddress(e.target.value)}
               placeholder="House/Flat no., building name, street"
             />
-            <p className="text-xs font-medium text-ink-muted">
+            <p className="text-xs font-medium text-muted-foreground">
               Used to prefill hire requests. Kept private until a provider
               accepts.
             </p>
@@ -147,10 +147,10 @@ export function HirerProfileForm({ initialData }: HirerProfileFormProps) {
           {toast && (
             <div
               role="status"
-              className={`rounded-[10px] border-2 border-ink px-4 py-3 text-sm font-bold shadow-poster-sm ${
+              className={`rounded-2xl border border-border px-4 py-3 text-sm font-bold ${
                 toast.type === "error"
-                  ? "bg-tomato text-white"
-                  : "bg-tram text-white"
+                  ? "bg-danger-soft text-danger"
+                  : "bg-lime text-ink"
               }`}
             >
               {toast.message}

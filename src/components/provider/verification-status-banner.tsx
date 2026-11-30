@@ -16,10 +16,10 @@ export function VerificationStatusBanner({
 }: VerificationStatusBannerProps) {
   if (status === "VERIFIED") {
     return (
-      <div className="flex items-start gap-3 rounded-[12px] border-2 border-ink bg-tram p-4 text-white shadow-poster-sm">
+      <div className="flex items-start gap-3 rounded-2xl border border-border bg-lime p-4 text-white">
         <ShieldCheck className="mt-0.5 h-5 w-5 shrink-0" strokeWidth={2} />
         <div>
-          <p className="font-heading text-sm font-extrabold">
+          <p className="font-semibold text-sm font-extrabold">
             Profile verified
           </p>
           <p className="text-xs font-medium text-white/90">
@@ -33,11 +33,11 @@ export function VerificationStatusBanner({
 
   if (status === "REJECTED") {
     return (
-      <div className="flex flex-col gap-3 rounded-[12px] border-2 border-ink bg-tomato p-4 text-white shadow-poster-sm sm:flex-row sm:items-center sm:justify-between">
+      <div className="flex flex-col gap-3 rounded-2xl border border-border bg-danger p-4 text-white sm:flex-row sm:items-center sm:justify-between">
         <div className="flex items-start gap-3">
           <AlertCircle className="mt-0.5 h-5 w-5 shrink-0" strokeWidth={2} />
           <div>
-            <p className="font-heading text-sm font-extrabold">
+            <p className="font-semibold text-sm font-extrabold">
               Profile needs changes
             </p>
             <p className="text-xs font-medium text-white/95">
@@ -60,10 +60,10 @@ export function VerificationStatusBanner({
   }
 
   return (
-    <div className="flex items-start gap-3 rounded-[12px] border-2 border-ink bg-taxi p-4 text-ink shadow-poster-sm">
+    <div className="flex items-start gap-3 rounded-2xl border border-border bg-lime p-4 text-ink">
       <Clock className="mt-0.5 h-5 w-5 shrink-0" strokeWidth={2} />
       <div>
-        <p className="font-heading text-sm font-extrabold">Under review</p>
+        <p className="font-semibold text-sm font-extrabold">Under review</p>
         <p className="text-xs font-semibold text-ink/85">
           An admin will review your profile shortly. Once approved, it will
           appear in public search.

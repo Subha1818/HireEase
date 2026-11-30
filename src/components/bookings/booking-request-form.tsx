@@ -173,8 +173,8 @@ export function BookingRequestForm({
 
   return (
     <Card className="overflow-hidden">
-      <CardHeader className="border-b-2 border-ink bg-sky">
-        <CardTitle className="font-heading text-2xl font-extrabold">
+      <CardHeader className="border-b border-border bg-surface">
+        <CardTitle className="font-semibold text-2xl font-extrabold">
           Send a hire request
         </CardTitle>
       </CardHeader>
@@ -198,10 +198,10 @@ export function BookingRequestForm({
                     setValue("engagement", opt.value, { shouldValidate: true })
                   }
                   className={cn(
-                    "h-11 rounded-[10px] border-2 border-ink text-sm font-bold transition-colors cursor-pointer",
+                    "h-11 rounded-2xl border border-border text-sm font-bold transition-colors cursor-pointer",
                     engagement === opt.value
-                      ? "bg-taxi text-ink shadow-poster-sm"
-                      : "bg-white text-ink hover:bg-paper"
+                      ? "bg-lime text-ink"
+                      : "bg-white text-ink hover:bg-surface"
                   )}
                 >
                   {opt.label}
@@ -215,7 +215,7 @@ export function BookingRequestForm({
               <Label htmlFor="startDate">Start date</Label>
               <Input id="startDate" type="date" {...register("startDate")} />
               {errors.startDate && (
-                <p className="text-xs font-semibold text-tomato">
+                <p className="text-xs font-semibold text-danger">
                   {errors.startDate.message}
                 </p>
               )}
@@ -228,7 +228,7 @@ export function BookingRequestForm({
               </Label>
               <Input id="endDate" type="date" {...register("endDate")} />
               {errors.endDate && (
-                <p className="text-xs font-semibold text-tomato">
+                <p className="text-xs font-semibold text-danger">
                   {errors.endDate.message}
                 </p>
               )}
@@ -249,12 +249,12 @@ export function BookingRequestForm({
                     aria-pressed={active}
                     onClick={() => toggleWorkDay(day.value)}
                     className={cn(
-                      "rounded-[8px] border-2 border-ink px-3.5 py-2 text-xs font-bold transition-colors",
+                      "rounded-full border border-border px-3.5 py-2 text-xs font-bold transition-colors",
                       !isProviderAvailable
-                        ? "cursor-not-allowed bg-paper text-ink-muted opacity-40"
+                        ? "cursor-not-allowed bg-surface text-muted-foreground opacity-40"
                         : active
-                        ? "cursor-pointer bg-taxi text-ink shadow-poster-sm"
-                        : "cursor-pointer bg-white text-ink hover:bg-paper"
+                        ? "cursor-pointer bg-lime text-ink"
+                        : "cursor-pointer bg-white text-ink hover:bg-surface"
                     )}
                   >
                     {day.label}
@@ -263,7 +263,7 @@ export function BookingRequestForm({
               })}
             </div>
             {errors.workDays && (
-              <p className="text-xs font-semibold text-tomato">
+              <p className="text-xs font-semibold text-danger">
                 {errors.workDays.message}
               </p>
             )}
@@ -276,7 +276,7 @@ export function BookingRequestForm({
               </Label>
               <Input id="startTime" type="time" {...register("startTime")} />
               {errors.startTime && (
-                <p className="text-xs font-semibold text-tomato">
+                <p className="text-xs font-semibold text-danger">
                   {errors.startTime.message}
                 </p>
               )}
@@ -286,14 +286,14 @@ export function BookingRequestForm({
               <Label htmlFor="endTime">End time (until {providerTo})</Label>
               <Input id="endTime" type="time" {...register("endTime")} />
               {errors.endTime && (
-                <p className="text-xs font-semibold text-tomato">
+                <p className="text-xs font-semibold text-danger">
                   {errors.endTime.message}
                 </p>
               )}
             </div>
           </div>
 
-          <div className="space-y-4 border-t-2 border-ink pt-5">
+          <div className="space-y-4 border-t border-border pt-5">
             <div className="space-y-2">
               <Label htmlFor="address">
                 Full service address (shared only after acceptance)
@@ -304,7 +304,7 @@ export function BookingRequestForm({
                 {...register("address")}
               />
               {errors.address && (
-                <p className="text-xs font-semibold text-tomato">
+                <p className="text-xs font-semibold text-danger">
                   {errors.address.message}
                 </p>
               )}
@@ -319,7 +319,7 @@ export function BookingRequestForm({
                   {...register("locality")}
                 />
                 {errors.locality && (
-                  <p className="text-xs font-semibold text-tomato">
+                  <p className="text-xs font-semibold text-danger">
                     {errors.locality.message}
                   </p>
                 )}
@@ -329,7 +329,7 @@ export function BookingRequestForm({
                 <Label htmlFor="city">City</Label>
                 <Input id="city" placeholder="Bengaluru" {...register("city")} />
                 {errors.city && (
-                  <p className="text-xs font-semibold text-tomato">
+                  <p className="text-xs font-semibold text-danger">
                     {errors.city.message}
                   </p>
                 )}
@@ -340,7 +340,7 @@ export function BookingRequestForm({
           <div className="space-y-2">
             <div className="flex items-center justify-between">
               <Label htmlFor="message">Message for provider (optional)</Label>
-              <span className="text-xs font-bold text-ink-muted">
+              <span className="text-xs font-bold text-muted-foreground">
                 {message.length}/500
               </span>
             </div>
@@ -349,24 +349,24 @@ export function BookingRequestForm({
               rows={3}
               maxLength={500}
               placeholder="Share household details, car model, or specific tasks..."
-              className="w-full rounded-[10px] border-2 border-ink bg-white px-3.5 py-2.5 text-sm font-medium text-ink placeholder:text-ink-muted/70 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-taxi"
+              className="w-full rounded-2xl border border-border bg-white px-3.5 py-2.5 text-sm font-medium text-ink placeholder:text-muted-foreground/70 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-taxi"
               {...register("message")}
             />
             {errors.message && (
-              <p className="text-xs font-semibold text-tomato">
+              <p className="text-xs font-semibold text-danger">
                 {errors.message.message}
               </p>
             )}
           </div>
 
-          <div className="rounded-[10px] border-2 border-ink bg-paper p-4">
-            <p className="text-xs font-bold text-ink-muted">
+          <div className="rounded-2xl border border-border bg-surface p-4">
+            <p className="text-xs font-bold text-muted-foreground">
               Estimated cost (informational only, no online payment)
             </p>
-            <p className="mt-1 font-heading text-lg font-extrabold text-ink">
+            <p className="mt-1 font-semibold text-lg font-extrabold text-ink">
               {estimateText}
             </p>
-            <p className="mt-0.5 text-xs font-medium text-ink-muted">
+            <p className="mt-0.5 text-xs font-medium text-muted-foreground">
               Listed rate: ₹{rateAmount.toLocaleString("en-IN")}{" "}
               {RATE_UNIT_LABELS[rateUnit]}
             </p>
@@ -375,7 +375,7 @@ export function BookingRequestForm({
           {serverError && (
             <p
               role="alert"
-              className="rounded-[10px] border-2 border-ink bg-tomato px-4 py-3 text-sm font-semibold text-white"
+              className="rounded-2xl border border-border bg-danger px-4 py-3 text-sm font-semibold text-white"
             >
               {serverError}
             </p>

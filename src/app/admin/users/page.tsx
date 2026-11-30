@@ -87,7 +87,7 @@ async function AdminUsersContent({
 
       <Card className="overflow-x-auto">
         <table className="w-full text-left text-sm">
-          <thead className="border-b-2 border-ink bg-sky text-xs font-bold uppercase text-ink">
+          <thead className="border-b border-border bg-surface text-xs font-bold uppercase text-ink">
             <tr>
               <th className="px-4 py-3">Name</th>
               <th className="px-4 py-3">Email</th>
@@ -96,12 +96,12 @@ async function AdminUsersContent({
               <th className="px-4 py-3">Joined</th>
             </tr>
           </thead>
-          <tbody className="divide-y-2 divide-ink/15">
+          <tbody className="divide-y divide-border">
             {data.items.length === 0 ? (
               <tr>
                 <td
                   colSpan={5}
-                  className="px-4 py-8 text-center font-medium text-ink-muted"
+                  className="px-4 py-8 text-center font-medium text-muted-foreground"
                 >
                   No users match your filter.
                 </td>
@@ -112,19 +112,18 @@ async function AdminUsersContent({
                   <td className="px-4 py-3 font-bold text-ink">
                     {u.name ?? "Unnamed"}
                   </td>
-                  <td className="px-4 py-3 font-medium text-ink-muted">
+                  <td className="px-4 py-3 font-medium text-muted-foreground">
                     {u.email}
                   </td>
                   <td className="px-4 py-3">
                     <Badge
                       variant={
                         u.role === "ADMIN"
-                          ? "tram"
+                          ? "lime"
                           : u.role === "PROVIDER"
-                          ? "tomato"
-                          : "taxi"
+                          ? "ink"
+                          : "neutral"
                       }
-                      className="rotate-0 shadow-none"
                     >
                       {u.role ?? "Unassigned"}
                     </Badge>
@@ -132,7 +131,7 @@ async function AdminUsersContent({
                   <td className="px-4 py-3 font-medium text-ink">
                     {u.city ?? "N/A"}
                   </td>
-                  <td className="px-4 py-3 font-medium text-ink-muted">
+                  <td className="px-4 py-3 font-medium text-muted-foreground">
                     {formatDate(u.createdAt)}
                   </td>
                 </tr>
@@ -147,19 +146,19 @@ async function AdminUsersContent({
           {data.page > 1 && (
             <Link
               href={buildUsersHref(data.page - 1, q, roleFilter)}
-              className="inline-flex h-9 items-center gap-1 rounded-[10px] border-2 border-ink bg-white px-3 text-xs font-bold text-ink shadow-poster-sm hover:bg-taxi"
+              className="inline-flex h-9 items-center gap-1 rounded-2xl border border-border bg-white px-3 text-xs font-bold text-ink hover:bg-lime"
             >
               <ChevronLeft className="h-4 w-4" strokeWidth={2} />
               <span>Prev</span>
             </Link>
           )}
-          <span className="text-xs font-bold text-ink-muted">
+          <span className="text-xs font-bold text-muted-foreground">
             Page {data.page} of {data.totalPages}
           </span>
           {data.page < data.totalPages && (
             <Link
               href={buildUsersHref(data.page + 1, q, roleFilter)}
-              className="inline-flex h-9 items-center gap-1 rounded-[10px] border-2 border-ink bg-white px-3 text-xs font-bold text-ink shadow-poster-sm hover:bg-taxi"
+              className="inline-flex h-9 items-center gap-1 rounded-2xl border border-border bg-white px-3 text-xs font-bold text-ink hover:bg-lime"
             >
               <span>Next</span>
               <ChevronRight className="h-4 w-4" strokeWidth={2} />
@@ -176,7 +175,7 @@ export default function AdminUsersPage({ searchParams }: AdminUsersPageProps) {
     <Suspense
       fallback={
         <div className="mx-auto max-w-5xl px-4 py-8 sm:px-6 lg:px-8">
-          <Card className="p-8 text-sm font-medium text-ink-muted">
+          <Card className="p-8 text-sm font-medium text-muted-foreground">
             Loading users...
           </Card>
         </div>

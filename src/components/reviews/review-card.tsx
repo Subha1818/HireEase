@@ -81,7 +81,7 @@ export function ReviewCard({
             <p className="text-sm font-bold text-ink">
               {review.hirerName ?? "Hirer"}
             </p>
-            <p className="text-xs font-medium text-ink-muted">
+            <p className="text-xs font-medium text-muted-foreground">
               {formatDate(review.createdAt)}
             </p>
           </div>
@@ -105,7 +105,7 @@ export function ReviewCard({
       )}
 
       {review.providerReply && (
-        <div className="rounded-[10px] border-2 border-ink bg-sky p-3.5">
+        <div className="rounded-2xl border border-border bg-surface p-3.5">
           <p className="text-xs font-bold text-ink">
             Provider reply
             {review.repliedAt ? ` · ${formatDate(review.repliedAt)}` : ""}
@@ -131,7 +131,7 @@ export function ReviewCard({
       )}
 
       {canReply && replyOpen && !review.providerReply && (
-        <form onSubmit={handleReplySubmit} className="space-y-3 border-t-2 border-ink pt-3">
+        <form onSubmit={handleReplySubmit} className="space-y-3 border-t border-border pt-3">
           <textarea
             rows={2}
             maxLength={300}
@@ -139,9 +139,9 @@ export function ReviewCard({
             value={replyText}
             onChange={(e) => setReplyText(e.target.value)}
             placeholder="Write a polite reply (max 300 characters)..."
-            className="w-full rounded-[10px] border-2 border-ink bg-white px-3 py-2 text-sm font-medium text-ink placeholder:text-ink-muted/70 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-taxi"
+            className="w-full rounded-2xl border border-border bg-white px-3 py-2 text-sm font-medium text-ink placeholder:text-muted-foreground/70 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-taxi"
           />
-          {error && <p className="text-xs font-semibold text-tomato">{error}</p>}
+          {error && <p className="text-xs font-semibold text-danger">{error}</p>}
           <div className="flex items-center gap-2">
             <Button type="submit" size="sm" disabled={isSubmitting}>
               {isSubmitting ? "Posting..." : "Post reply"}

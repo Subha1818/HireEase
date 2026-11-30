@@ -34,7 +34,7 @@ export function StarRating({
               key={star}
               className={cn(
                 iconSize,
-                filled ? "fill-taxi text-ink" : "fill-paper text-ink-muted"
+                filled ? "fill-taxi text-ink" : "fill-paper text-muted-foreground"
               )}
               strokeWidth={2}
             />
@@ -49,14 +49,14 @@ export function StarRating({
             aria-checked={star === value}
             aria-label={`${star} ${star === 1 ? "star" : "stars"}`}
             onClick={() => onChange(star)}
-            className="rounded-[6px] p-0.5 transition-transform hover:scale-110 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ink cursor-pointer"
+            className="rounded-full p-0.5 transition-transform hover:scale-110 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ink cursor-pointer"
           >
             <Star
               className={cn(
                 iconSize,
                 star <= value
                   ? "fill-taxi text-ink"
-                  : "fill-white text-ink-muted"
+                  : "fill-white text-muted-foreground"
               )}
               strokeWidth={2}
             />

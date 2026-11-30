@@ -88,14 +88,14 @@ export function BookingsTabs({ bookings, viewerRole }: BookingsTabsProps) {
               aria-selected={isActive}
               onClick={() => setActiveTab(tab.key)}
               className={cn(
-                "inline-flex items-center gap-2 rounded-[10px] border-2 border-ink px-3.5 py-2 text-sm font-bold transition-colors cursor-pointer",
+                "inline-flex items-center gap-2 rounded-2xl border border-border px-3.5 py-2 text-sm font-bold transition-colors cursor-pointer",
                 isActive
-                  ? "bg-taxi text-ink shadow-poster-sm"
-                  : "bg-white text-ink hover:bg-sky"
+                  ? "bg-lime text-ink"
+                  : "bg-white text-ink hover:bg-surface"
               )}
             >
               <span>{tab.label}</span>
-              <span className="rounded-[6px] border-2 border-ink bg-paper px-1.5 py-0.5 text-xs font-bold text-ink">
+              <span className="rounded-full border border-border bg-surface px-1.5 py-0.5 text-xs font-bold text-ink">
                 {tab.count}
               </span>
             </button>
@@ -105,10 +105,10 @@ export function BookingsTabs({ bookings, viewerRole }: BookingsTabsProps) {
 
       {currentTab.items.length === 0 ? (
         <Card className="p-8 text-center">
-          <h2 className="font-heading text-xl font-bold text-ink">
+          <h2 className="font-semibold text-xl font-bold text-ink">
             {currentTab.emptyTitle}
           </h2>
-          <p className="mt-1.5 text-sm font-medium text-ink-muted">
+          <p className="mt-1.5 text-sm font-medium text-muted-foreground">
             {viewerRole === "HIRER"
               ? "Browse verified drivers and maids to send your first hire request."
               : "Requests from families in your city will appear here."}

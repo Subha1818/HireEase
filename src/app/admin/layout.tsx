@@ -51,8 +51,8 @@ export default function AdminLayout({
   return (
     <Suspense
       fallback={
-        <div className="min-h-screen bg-paper p-6">
-          <Card className="mx-auto max-w-4xl p-8 text-sm font-medium text-ink-muted">
+        <div className="min-h-screen bg-surface p-6">
+          <Card className="mx-auto max-w-4xl p-8 text-sm font-medium text-muted-foreground">
             Loading admin workspace...
           </Card>
         </div>

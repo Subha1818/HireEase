@@ -119,19 +119,19 @@ export function SidebarNav({
             href={item.href}
             onClick={onNavigate}
             className={cn(
-              "flex items-center justify-between rounded-[10px] border-2 px-3.5 py-2.5 text-sm font-bold transition-[transform,box-shadow,background-color] duration-150",
+              "flex items-center justify-between rounded-full px-4 py-2.5 text-sm font-semibold transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ink focus-visible:ring-offset-2",
               isActive
-                ? "border-ink bg-taxi text-ink shadow-poster-sm"
-                : "border-transparent text-ink hover:border-ink hover:bg-paper"
+                ? "bg-lime text-ink"
+                : "text-muted-foreground hover:bg-background hover:text-ink"
             )}
           >
             <span className="flex items-center gap-2.5">
-              <Icon className="h-4 w-4 shrink-0" strokeWidth={2} />
+              <Icon className="h-4 w-4 shrink-0" strokeWidth={1.75} />
               <span>{item.label}</span>
             </span>
 
             {item.badgeCount !== undefined && item.badgeCount > 0 && (
-              <span className="inline-flex h-5 min-w-5 items-center justify-center rounded-[6px] border-2 border-ink bg-tomato px-1.5 text-xs font-bold text-white">
+              <span className="inline-flex h-5 min-w-5 items-center justify-center rounded-full bg-ink px-1.5 text-xs font-semibold text-white">
                 {item.badgeCount}
               </span>
             )}

@@ -11,14 +11,14 @@ export function Logo({ className, inverted = false }: LogoProps) {
     <Link
       href="/"
       className={cn(
-        "group relative inline-flex flex-col items-start focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-taxi rounded-[6px]",
+        "group relative inline-flex flex-col items-start rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-lime focus-visible:ring-offset-2",
         className
       )}
     >
       <span
         className={cn(
-          "font-heading text-2xl font-extrabold tracking-tight leading-none",
-          inverted ? "text-paper" : "text-ink"
+          "font-display text-xl font-extrabold tracking-tight leading-none",
+          inverted ? "text-white" : "text-ink"
         )}
       >
         HireEase
@@ -33,7 +33,7 @@ export function Logo({ className, inverted = false }: LogoProps) {
       >
         <path
           d="M2 5.5C22 1.5 58 1.5 86 4.5"
-          stroke="#FFB400"
+          stroke="var(--lime)"
           strokeWidth="3.5"
           strokeLinecap="round"
         />
