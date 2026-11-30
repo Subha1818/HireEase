@@ -140,9 +140,9 @@ export function ProfilePreviewCard({
 
           <div className="space-y-0.5">
             <p className="text-xs font-bold text-ink-muted">Location</p>
-            <p className="flex items-center gap-1.5 font-heading text-lg font-extrabold text-ink">
-              <MapPin className="h-4 w-4 shrink-0 text-ink" strokeWidth={2} />
-              <span className="truncate">
+            <p className="flex items-start gap-1.5 font-heading text-lg font-extrabold text-ink">
+              <MapPin className="mt-1 h-4 w-4 shrink-0 text-ink" strokeWidth={2} />
+              <span className="break-words">
                 {profile.locality}, {profile.city}
               </span>
             </p>

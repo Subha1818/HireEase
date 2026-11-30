@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useTransition } from "react";
+import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { useForm, useWatch } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
@@ -44,7 +44,7 @@ export function ProfileWizard({
   const router = useRouter();
   const [step, setStep] = useState<1 | 2 | 3>(1);
   const [serverError, setServerError] = useState<string | null>(null);
-  const [isPending, startTransition] = useTransition();
+  const [isSubmitting, setIsSubmitting] = useState(false);
 
   const isEditing = Boolean(existingProfile);
 
@@ -158,9 +158,10 @@ export function ProfileWizard({
     }
   }
 
-  function onSubmit(values: ProviderProfileInput) {
+  async function onSubmit(values: ProviderProfileInput) {
     setServerError(null);
-    startTransition(async () => {
+    setIsSubmitting(true);
+    try {
       const result = isEditing
         ? await updateProviderProfile(values)
         : await createProviderProfile(values);
@@ -170,9 +171,13 @@ export function ProfileWizard({
         return;
       }
 
-      router.refresh();
       onSaved?.();
-    });
+      router.refresh();
+    } catch {
+      setServerError("Could not save profile. Please try again.");
+    } finally {
+      setIsSubmitting(false);
+    }
   }
 
   return (
@@ -193,7 +198,7 @@ export function ProfileWizard({
               size="sm"
               onClick={onCancel}
             >
-              Cancel
+              Back to profile
             </Button>
           )}
         </div>
@@ -802,8 +807,8 @@ export function ProfileWizard({
                 <ArrowRight className="h-4 w-4" strokeWidth={2} />
               </Button>
             ) : (
-              <Button type="submit" disabled={isPending}>
-                {isPending
+              <Button type="submit" disabled={isSubmitting}>
+                {isSubmitting
                   ? "Saving profile..."
                   : isEditing
                   ? "Save changes"

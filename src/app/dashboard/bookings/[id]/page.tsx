@@ -2,7 +2,6 @@ import { Suspense } from "react";
 import Link from "next/link";
 import { notFound, redirect } from "next/navigation";
 import {
-  ArrowLeft,
   Calendar,
   Car,
   Clock,
@@ -17,9 +16,9 @@ import { RATE_UNIT_LABELS } from "@/lib/validations/provider-profile";
 import { BookingActions } from "@/components/bookings/booking-actions";
 import { BookingStatusBadge } from "@/components/bookings/booking-status-badge";
 import { BookingTimeline } from "@/components/bookings/booking-timeline";
-import { DashboardHeader } from "@/components/layout/dashboard-header";
 import { AvailabilityDays } from "@/components/providers/availability-days";
 import { Avatar } from "@/components/ui/avatar";
+import { BackButton } from "@/components/ui/back-button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 
 interface BookingDetailPageProps {
@@ -58,13 +57,7 @@ async function BookingDetailContent({
   return (
     <div className="mx-auto w-full max-w-4xl space-y-6 px-4 py-10 sm:px-6 lg:px-8">
       <div className="flex flex-wrap items-center justify-between gap-4">
-        <Link
-          href="/dashboard/bookings"
-          className="inline-flex items-center gap-2 text-sm font-semibold text-ink underline-offset-4 hover:underline"
-        >
-          <ArrowLeft className="h-4 w-4" strokeWidth={2} />
-          <span>Back to bookings</span>
-        </Link>
+        <BackButton fallbackHref="/dashboard/bookings" label="Back to bookings" />
 
         {booking.viewerRole === "HIRER" && (
           <Link
@@ -247,21 +240,16 @@ async function BookingDetailContent({
 
 export default function BookingDetailPage({ params }: BookingDetailPageProps) {
   return (
-    <div className="min-h-screen bg-paper">
-      <DashboardHeader />
-      <main>
-        <Suspense
-          fallback={
-            <div className="mx-auto max-w-4xl px-4 py-10 sm:px-6 lg:px-8">
-              <Card className="p-8 text-sm font-medium text-ink-muted">
-                Loading booking details...
-              </Card>
-            </div>
-          }
-        >
-          <BookingDetailContent params={params} />
-        </Suspense>
-      </main>
-    </div>
+    <Suspense
+      fallback={
+        <div className="mx-auto max-w-4xl px-4 py-10 sm:px-6 lg:px-8">
+          <Card className="p-8 text-sm font-medium text-ink-muted">
+            Loading booking details...
+          </Card>
+        </div>
+      }
+    >
+      <BookingDetailContent params={params} />
+    </Suspense>
   );
 }

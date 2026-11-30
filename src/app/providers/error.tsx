@@ -1,8 +1,8 @@
 "use client";
 
 import { useEffect } from "react";
-import Link from "next/link";
 import { AlertTriangle } from "lucide-react";
+import { BackButton } from "@/components/ui/back-button";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 
@@ -34,9 +34,7 @@ export default function ProvidersError({
           <Button type="button" onClick={reset}>
             Try again
           </Button>
-          <Link href="/">
-            <Button variant="secondary">Back to home</Button>
-          </Link>
+          <BackButton fallbackHref="/" label="Back to home" size="default" />
         </div>
       </Card>
     </main>

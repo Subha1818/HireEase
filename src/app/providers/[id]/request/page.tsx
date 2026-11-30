@@ -1,17 +1,15 @@
 import { Suspense } from "react";
-import Link from "next/link";
 import { notFound, redirect } from "next/navigation";
-import { ArrowLeft, Car, Home, MapPin } from "lucide-react";
+import { Car, Home, MapPin } from "lucide-react";
 import { auth } from "@/auth";
 import { getActiveBookingForHirerAndProvider } from "@/lib/bookings";
 import { prisma } from "@/lib/prisma";
 import { getProviderById } from "@/lib/providers";
 import { RATE_UNIT_LABELS } from "@/lib/validations/provider-profile";
 import { BookingRequestForm } from "@/components/bookings/booking-request-form";
-import { Footer } from "@/components/layout/footer";
-import { Navbar } from "@/components/layout/navbar";
 import { VerificationBadge } from "@/components/providers/verification-badge";
 import { Avatar } from "@/components/ui/avatar";
+import { BackButton } from "@/components/ui/back-button";
 import { Card } from "@/components/ui/card";
 
 interface RequestPageProps {
@@ -32,7 +30,13 @@ async function RequestPageContent({
 
   const user = await prisma.user.findUnique({
     where: { id: session.user.id },
-    select: { id: true, role: true, onboardingComplete: true, city: true },
+    select: {
+      id: true,
+      role: true,
+      onboardingComplete: true,
+      city: true,
+      defaultAddress: true,
+    },
   });
 
   if (!user || !user.onboardingComplete) {
@@ -65,13 +69,10 @@ async function RequestPageContent({
 
   return (
     <div className="mx-auto w-full max-w-3xl space-y-6 px-4 py-10 sm:px-6 lg:px-8">
-      <Link
-        href={`/providers/${provider.id}`}
-        className="inline-flex items-center gap-2 text-sm font-semibold text-ink underline-offset-4 hover:underline"
-      >
-        <ArrowLeft className="h-4 w-4" strokeWidth={2} />
-        <span>Back to provider profile</span>
-      </Link>
+      <BackButton
+        fallbackHref={`/providers/${provider.id}`}
+        label="Back to provider profile"
+      />
 
       <Card className="p-5">
         <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
@@ -122,6 +123,7 @@ async function RequestPageContent({
         rateAmount={provider.rateAmount}
         rateUnit={provider.rateUnit}
         defaultCity={user.city ?? provider.city}
+        defaultAddress={user.defaultAddress ?? ""}
       />
     </div>
   );
@@ -129,22 +131,16 @@ async function RequestPageContent({
 
 export default function RequestHirePage({ params }: RequestPageProps) {
   return (
-    <div className="flex min-h-screen flex-col bg-paper">
-      <Navbar />
-      <main className="flex-1">
-        <Suspense
-          fallback={
-            <div className="mx-auto max-w-3xl px-4 py-10 sm:px-6 lg:px-8">
-              <Card className="p-8 text-sm font-medium text-ink-muted">
-                Loading hire request form...
-              </Card>
-            </div>
-          }
-        >
-          <RequestPageContent params={params} />
-        </Suspense>
-      </main>
-      <Footer />
-    </div>
+    <Suspense
+      fallback={
+        <div className="mx-auto max-w-3xl px-4 py-10 sm:px-6 lg:px-8">
+          <Card className="p-8 text-sm font-medium text-ink-muted">
+            Loading hire request form...
+          </Card>
+        </div>
+      }
+    >
+      <RequestPageContent params={params} />
+    </Suspense>
   );
 }

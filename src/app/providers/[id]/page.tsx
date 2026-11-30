@@ -3,7 +3,6 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import {
-  ArrowLeft,
   Briefcase,
   Calendar,
   Car,
@@ -17,11 +16,10 @@ import { auth } from "@/auth";
 import { getActiveBookingForHirerAndProvider } from "@/lib/bookings";
 import { getProviderById } from "@/lib/providers";
 import { RATE_UNIT_LABELS } from "@/lib/validations/provider-profile";
-import { Footer } from "@/components/layout/footer";
-import { Navbar } from "@/components/layout/navbar";
 import { AvailabilityDays } from "@/components/providers/availability-days";
 import { VerificationBadge } from "@/components/providers/verification-badge";
 import { Avatar } from "@/components/ui/avatar";
+import { BackButton } from "@/components/ui/back-button";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader } from "@/components/ui/card";
 
@@ -130,13 +128,7 @@ async function ProviderDetailContent({
   return (
     <div className="mx-auto w-full max-w-4xl space-y-6 px-4 py-10 sm:px-6 lg:px-8">
       <div>
-        <Link
-          href="/providers"
-          className="inline-flex items-center gap-2 text-sm font-semibold text-ink underline-offset-4 hover:underline"
-        >
-          <ArrowLeft className="h-4 w-4" strokeWidth={2} />
-          <span>Back to all providers</span>
-        </Link>
+        <BackButton fallbackHref="/providers" label="Back to providers" />
       </div>
 
       <Card className="overflow-hidden">
@@ -214,9 +206,9 @@ async function ProviderDetailContent({
 
             <div className="space-y-0.5">
               <p className="text-xs font-bold text-ink-muted">Location</p>
-              <p className="flex items-center gap-1.5 font-heading text-xl font-extrabold text-ink">
-                <MapPin className="h-4 w-4 shrink-0 text-ink" strokeWidth={2} />
-                <span className="truncate">
+              <p className="flex items-start gap-1.5 font-heading text-xl font-extrabold text-ink">
+                <MapPin className="mt-1 h-4 w-4 shrink-0 text-ink" strokeWidth={2} />
+                <span className="break-words">
                   {provider.locality}, {provider.city}
                 </span>
               </p>
@@ -358,22 +350,16 @@ export default function ProviderDetailPage({
   params,
 }: ProviderDetailPageProps) {
   return (
-    <div className="flex min-h-screen flex-col bg-paper">
-      <Navbar />
-      <main className="flex-1">
-        <Suspense
-          fallback={
-            <div className="mx-auto max-w-4xl px-4 py-10 sm:px-6 lg:px-8">
-              <Card className="p-8 text-sm font-medium text-ink-muted">
-                Loading provider profile...
-              </Card>
-            </div>
-          }
-        >
-          <ProviderDetailContent params={params} />
-        </Suspense>
-      </main>
-      <Footer />
-    </div>
+    <Suspense
+      fallback={
+        <div className="mx-auto max-w-4xl px-4 py-10 sm:px-6 lg:px-8">
+          <Card className="p-8 text-sm font-medium text-ink-muted">
+            Loading provider profile...
+          </Card>
+        </div>
+      }
+    >
+      <ProviderDetailContent params={params} />
+    </Suspense>
   );
 }

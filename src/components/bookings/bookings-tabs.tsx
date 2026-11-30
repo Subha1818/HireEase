@@ -28,31 +28,42 @@ export function BookingsTabs({ bookings, viewerRole }: BookingsTabsProps) {
   const tabs: Array<{
     key: TabKey;
     label: string;
+    emptyTitle: string;
     count: number;
     items: SafeBookingView[];
   }> = [
-    { key: "ALL", label: "All", count: bookings.length, items: bookings },
+    {
+      key: "ALL",
+      label: "All",
+      emptyTitle: "No bookings yet",
+      count: bookings.length,
+      items: bookings,
+    },
     {
       key: "PENDING",
       label: "Pending",
+      emptyTitle: "No pending requests",
       count: pendingList.length,
       items: pendingList,
     },
     {
       key: "ACCEPTED",
       label: "Accepted",
+      emptyTitle: "No accepted bookings",
       count: acceptedList.length,
       items: acceptedList,
     },
     {
       key: "COMPLETED",
       label: "Completed",
+      emptyTitle: "No completed bookings",
       count: completedList.length,
       items: completedList,
     },
     {
       key: "CLOSED",
       label: "Closed",
+      emptyTitle: "No closed bookings",
       count: closedList.length,
       items: closedList,
     },
@@ -95,7 +106,7 @@ export function BookingsTabs({ bookings, viewerRole }: BookingsTabsProps) {
       {currentTab.items.length === 0 ? (
         <Card className="p-8 text-center">
           <h2 className="font-heading text-xl font-bold text-ink">
-            No {currentTab.label.toLowerCase()} bookings
+            {currentTab.emptyTitle}
           </h2>
           <p className="mt-1.5 text-sm font-medium text-ink-muted">
             {viewerRole === "HIRER"

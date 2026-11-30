@@ -1,12 +1,8 @@
-import { Footer } from "@/components/layout/footer";
-import { Navbar } from "@/components/layout/navbar";
 import { Card } from "@/components/ui/card";
 
 export default function ProvidersLoading() {
   return (
-    <div className="flex min-h-screen flex-col bg-paper">
-      <Navbar />
-
+    <div className="flex flex-col bg-paper">
       <section className="border-b-2 border-ink bg-sky">
         <div className="mx-auto w-full max-w-6xl px-4 py-10 sm:px-6 lg:px-8">
           <div className="h-9 w-72 rounded-[8px] border-2 border-ink bg-white" />
@@ -14,7 +10,7 @@ export default function ProvidersLoading() {
         </div>
       </section>
 
-      <main className="mx-auto w-full max-w-6xl flex-1 px-4 py-8 sm:px-6 lg:px-8">
+      <div className="mx-auto w-full max-w-6xl flex-1 px-4 py-8 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 gap-8 lg:grid-cols-12">
           <div className="hidden lg:col-span-3 lg:block">
             <Card className="h-96 p-5">
@@ -35,9 +31,7 @@ export default function ProvidersLoading() {
             ))}
           </div>
         </div>
-      </main>
-
-      <Footer />
+      </div>
     </div>
   );
 }

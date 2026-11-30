@@ -3,6 +3,7 @@ import { redirect } from "next/navigation";
 import { auth } from "@/auth";
 import { OnboardingForm } from "@/components/auth/onboarding-form";
 import { Logo } from "@/components/layout/logo";
+import { BackButton } from "@/components/ui/back-button";
 import {
   Card,
   CardContent,
@@ -59,6 +60,10 @@ export default function OnboardingPage() {
         >
           <OnboardingContent />
         </Suspense>
+
+        <div className="flex justify-center">
+          <BackButton fallbackHref="/" label="Back to home" variant="ghost" />
+        </div>
       </div>
     </main>
   );

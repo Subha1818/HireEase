@@ -1,7 +1,5 @@
 import { Suspense } from "react";
 import { getFilterOptions, getProviders } from "@/lib/providers";
-import { Footer } from "@/components/layout/footer";
-import { Navbar } from "@/components/layout/navbar";
 import { FilterChips } from "@/components/providers/filter-chips";
 import { Pagination } from "@/components/providers/pagination";
 import { ProviderCard } from "@/components/providers/provider-card";
@@ -82,9 +80,7 @@ function ProvidersLoadingGrid() {
 
 export default function ProvidersPage({ searchParams }: ProvidersPageProps) {
   return (
-    <div className="flex min-h-screen flex-col bg-paper">
-      <Navbar />
-
+    <div className="flex flex-col bg-paper">
       <section className="border-b-2 border-ink bg-sky">
         <div className="mx-auto w-full max-w-6xl px-4 py-10 sm:px-6 lg:px-8">
           <h1 className="font-heading text-3xl font-extrabold text-ink sm:text-4xl">
@@ -97,13 +93,9 @@ export default function ProvidersPage({ searchParams }: ProvidersPageProps) {
         </div>
       </section>
 
-      <main className="flex-1">
-        <Suspense fallback={<ProvidersLoadingGrid />}>
-          <ProvidersCatalog searchParams={searchParams} />
-        </Suspense>
-      </main>
-
-      <Footer />
+      <Suspense fallback={<ProvidersLoadingGrid />}>
+        <ProvidersCatalog searchParams={searchParams} />
+      </Suspense>
     </div>
   );
 }

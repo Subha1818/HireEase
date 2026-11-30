@@ -4,7 +4,6 @@ import { auth } from "@/auth";
 import { getBookingsForUser } from "@/lib/bookings";
 import { prisma } from "@/lib/prisma";
 import { BookingsTabs } from "@/components/bookings/bookings-tabs";
-import { DashboardHeader } from "@/components/layout/dashboard-header";
 import { Card } from "@/components/ui/card";
 
 async function BookingsContent() {
@@ -48,21 +47,16 @@ async function BookingsContent() {
 
 export default function BookingsPage() {
   return (
-    <div className="min-h-screen bg-paper">
-      <DashboardHeader />
-      <main>
-        <Suspense
-          fallback={
-            <div className="mx-auto max-w-4xl px-4 py-10 sm:px-6 lg:px-8">
-              <Card className="p-8 text-sm font-medium text-ink-muted">
-                Loading bookings...
-              </Card>
-            </div>
-          }
-        >
-          <BookingsContent />
-        </Suspense>
-      </main>
-    </div>
+    <Suspense
+      fallback={
+        <div className="mx-auto max-w-4xl px-4 py-10 sm:px-6 lg:px-8">
+          <Card className="p-8 text-sm font-medium text-ink-muted">
+            Loading bookings...
+          </Card>
+        </div>
+      }
+    >
+      <BookingsContent />
+    </Suspense>
   );
 }

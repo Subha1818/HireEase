@@ -90,15 +90,49 @@ export async function createProviderProfile(
     };
   }
 
+  const autoVerify = process.env.AUTO_VERIFY_PROVIDERS !== "false";
+
   await prisma.providerProfile.create({
     data: {
       userId: authResult.userId,
       ...normalizeProfileData(parsed.data),
+      verificationStatus: autoVerify ? "VERIFIED" : "PENDING",
     },
   });
 
   revalidatePath("/dashboard");
+  revalidatePath("/dashboard/overview");
   revalidatePath("/dashboard/profile");
+  revalidatePath("/providers");
+
+  return { success: true };
+}
+
+export async function toggleProviderAvailability(
+  nextAvailable: boolean
+): Promise<ProviderActionResult> {
+  const authResult = await requireProviderUser();
+  if (!authResult.ok) {
+    return { success: false, error: authResult.error };
+  }
+
+  const existing = await prisma.providerProfile.findUnique({
+    where: { userId: authResult.userId },
+    select: { id: true },
+  });
+
+  if (!existing) {
+    return { success: false, error: "Create your provider profile first." };
+  }
+
+  await prisma.providerProfile.update({
+    where: { userId: authResult.userId },
+    data: { isAvailable: Boolean(nextAvailable) },
+  });
+
+  revalidatePath("/dashboard/overview");
+  revalidatePath("/dashboard/profile");
+  revalidatePath("/providers");
 
   return { success: true };
 }
@@ -137,7 +171,9 @@ export async function updateProviderProfile(
   });
 
   revalidatePath("/dashboard");
+  revalidatePath("/dashboard/overview");
   revalidatePath("/dashboard/profile");
+  revalidatePath("/providers");
 
   return { success: true };
 }

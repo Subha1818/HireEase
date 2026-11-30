@@ -1,9 +1,9 @@
 import { Suspense } from "react";
-import Link from "next/link";
 import { ShieldCheck } from "lucide-react";
 import { signInWithGoogle } from "@/actions/auth";
 import { GoogleSignInButton } from "@/components/auth/google-sign-in-button";
 import { Logo } from "@/components/layout/logo";
+import { BackButton } from "@/components/ui/back-button";
 import {
   Card,
   CardContent,
@@ -74,11 +74,9 @@ export default function LoginPage({ searchParams }: LoginPageProps) {
           </CardContent>
         </Card>
 
-        <p className="text-center text-sm font-semibold text-ink">
-          <Link href="/" className="underline underline-offset-4 hover:text-tomato">
-            Back to home
-          </Link>
-        </p>
+        <div className="flex justify-center">
+          <BackButton fallbackHref="/" label="Back to home" variant="ghost" />
+        </div>
       </div>
     </main>
   );

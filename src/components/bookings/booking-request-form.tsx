@@ -28,6 +28,7 @@ interface BookingRequestFormProps {
   rateAmount: number;
   rateUnit: RateUnit;
   defaultCity: string;
+  defaultAddress?: string;
 }
 
 function getTomorrowIso(): string {
@@ -90,6 +91,7 @@ export function BookingRequestForm({
   rateAmount,
   rateUnit,
   defaultCity,
+  defaultAddress = "",
 }: BookingRequestFormProps) {
   const router = useRouter();
   const [serverError, setServerError] = useState<string | null>(null);
@@ -107,7 +109,7 @@ export function BookingRequestForm({
       workDays: providerAvailableDays,
       startTime: providerFrom,
       endTime: providerTo,
-      address: "",
+      address: defaultAddress,
       locality: "",
       city: defaultCity,
       message: "",
