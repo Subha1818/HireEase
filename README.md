@@ -54,13 +54,14 @@ Required variables:
 - `AUTH_GOOGLE_ID` — Google OAuth Client ID
 - `AUTH_GOOGLE_SECRET` — Google OAuth Client Secret
 
-### 5. Run Prisma Migrations
+### 5. Run Prisma Migrations & Seed Data
 
-Generate the Prisma client and apply the initial migration to Neon:
+Generate the Prisma client, apply migrations to Neon, and optionally seed 10 sample provider profiles:
 
 ```bash
 npx prisma generate
 npx prisma migrate deploy
+npx prisma db seed
 ```
 
 *(If you modify `prisma/schema.prisma` later during development, run `npx prisma migrate dev --name <change>`.)*

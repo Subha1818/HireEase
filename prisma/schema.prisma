@@ -14,6 +14,23 @@ enum Role {
   ADMIN
 }
 
+enum ProviderType {
+  DRIVER
+  MAID
+}
+
+enum RateUnit {
+  HOUR
+  DAY
+  MONTH
+}
+
+enum VerificationStatus {
+  PENDING
+  VERIFIED
+  REJECTED
+}
+
 model User {
   id                 String    @id @default(cuid())
   name               String?
@@ -25,11 +42,44 @@ model User {
   city               String?
   onboardingComplete Boolean   @default(false)
 
-  accounts Account[]
-  sessions Session[]
+  accounts        Account[]
+  sessions        Session[]
+  providerProfile ProviderProfile?
 
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
+}
+
+model ProviderProfile {
+  id                 String             @id @default(cuid())
+  userId             String             @unique
+  type               ProviderType
+  headline           String
+  bio                String
+  experienceYears    Int
+  rateAmount         Int
+  rateUnit           RateUnit
+  city               String
+  locality           String
+  languages          String[]
+  availableDays      String[]
+  availableFrom      String
+  availableTo        String
+  isAvailable        Boolean            @default(true)
+  licenseType        String?
+  vehicleTypes       String[]
+  transmission       String[]
+  services           String[]
+  liveIn             Boolean?
+  verificationStatus VerificationStatus @default(PENDING)
+  idDocumentUrl      String?
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([type, city])
 }
 
 model Account {
