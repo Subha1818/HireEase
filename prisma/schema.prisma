@@ -31,6 +31,19 @@ enum VerificationStatus {
   REJECTED
 }
 
+enum BookingStatus {
+  PENDING
+  ACCEPTED
+  REJECTED
+  CANCELLED
+  COMPLETED
+}
+
+enum Engagement {
+  ONE_TIME
+  ONGOING
+}
+
 model User {
   id                 String    @id @default(cuid())
   name               String?
@@ -45,6 +58,8 @@ model User {
   accounts        Account[]
   sessions        Session[]
   providerProfile ProviderProfile?
+  hirerBookings   Booking[]        @relation("HirerBookings")
+  bookingEvents   BookingEvent[]
 
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
@@ -74,7 +89,8 @@ model ProviderProfile {
   verificationStatus VerificationStatus @default(PENDING)
   idDocumentUrl      String?
 
-  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+  user     User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  bookings Booking[]
 
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
@@ -83,6 +99,56 @@ model ProviderProfile {
   @@index([verificationStatus])
   @@index([isAvailable])
   @@index([rateUnit, rateAmount])
+}
+
+model Booking {
+  id                 String        @id @default(cuid())
+  hirerId            String
+  providerProfileId  String
+  status             BookingStatus @default(PENDING)
+  engagement         Engagement
+  startDate          DateTime
+  endDate            DateTime?
+  workDays           String[]
+  startTime          String
+  endTime            String
+  address            String
+  locality           String
+  city               String
+  message            String?
+  rateAmountSnapshot Int
+  rateUnitSnapshot   RateUnit
+  providerNote       String?
+  respondedAt        DateTime?
+  completedAt        DateTime?
+  cancelledAt        DateTime?
+  cancelledByRole    Role?
+
+  hirer           User            @relation("HirerBookings", fields: [hirerId], references: [id], onDelete: Cascade)
+  providerProfile ProviderProfile @relation(fields: [providerProfileId], references: [id], onDelete: Cascade)
+  events          BookingEvent[]
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([hirerId, status])
+  @@index([providerProfileId, status])
+}
+
+model BookingEvent {
+  id         String         @id @default(cuid())
+  bookingId  String
+  actorId    String
+  fromStatus BookingStatus?
+  toStatus   BookingStatus
+  note       String?
+
+  booking Booking @relation(fields: [bookingId], references: [id], onDelete: Cascade)
+  actor   User    @relation(fields: [actorId], references: [id], onDelete: Cascade)
+
+  createdAt DateTime @default(now())
+
+  @@index([bookingId])
 }
 
 model Account {

@@ -4,7 +4,7 @@ import { redirect } from "next/navigation";
 import { ArrowLeft } from "lucide-react";
 import { auth } from "@/auth";
 import { prisma } from "@/lib/prisma";
-import { Logo } from "@/components/layout/logo";
+import { DashboardHeader } from "@/components/layout/dashboard-header";
 import { ProfileView } from "@/components/provider/profile-view";
 import { Card } from "@/components/ui/card";
 
@@ -59,17 +59,7 @@ async function ProviderProfileContent() {
 export default function ProviderProfilePage() {
   return (
     <div className="min-h-screen bg-paper">
-      <header className="border-b-2 border-ink bg-paper">
-        <div className="mx-auto flex h-[70px] max-w-4xl items-center justify-between px-4 sm:px-6 lg:px-8">
-          <Logo />
-          <Link
-            href="/dashboard"
-            className="text-sm font-semibold text-ink underline-offset-4 hover:underline"
-          >
-            Dashboard
-          </Link>
-        </div>
-      </header>
+      <DashboardHeader />
 
       <main>
         <Suspense

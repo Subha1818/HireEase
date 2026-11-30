@@ -14,6 +14,7 @@ import {
   MapPin,
 } from "lucide-react";
 import { auth } from "@/auth";
+import { getActiveBookingForHirerAndProvider } from "@/lib/bookings";
 import { getProviderById } from "@/lib/providers";
 import { RATE_UNIT_LABELS } from "@/lib/validations/provider-profile";
 import { Footer } from "@/components/layout/footer";
@@ -50,23 +51,61 @@ export async function generateMetadata({
   };
 }
 
-async function RequestToHireButton({ providerId }: { providerId: string }) {
+async function RequestToHireButton({
+  providerId,
+  isAvailable,
+}: {
+  providerId: string;
+  isAvailable: boolean;
+}) {
   const session = await auth();
   const user = session?.user;
 
   if (!user) {
+    if (!isAvailable) {
+      return (
+        <span className="inline-block rounded-[10px] border-2 border-ink bg-paper px-4 py-2.5 text-sm font-bold text-ink-muted">
+          Currently unavailable
+        </span>
+      );
+    }
     return (
-      <Link href={`/login?callbackUrl=${encodeURIComponent(`/providers/${providerId}`)}`}>
+      <Link
+        href={`/login?callbackUrl=${encodeURIComponent(`/providers/${providerId}`)}`}
+      >
         <Button size="lg">Request to hire</Button>
       </Link>
     );
   }
 
   if (user.role === "HIRER") {
+    const activeBooking = await getActiveBookingForHirerAndProvider(
+      user.id,
+      providerId
+    );
+
+    if (activeBooking) {
+      return (
+        <Link href={`/dashboard/bookings/${activeBooking.id}`}>
+          <Button variant="secondary" size="lg">
+            View active request ({activeBooking.status.toLowerCase()})
+          </Button>
+        </Link>
+      );
+    }
+
+    if (!isAvailable) {
+      return (
+        <span className="inline-block rounded-[10px] border-2 border-ink bg-paper px-4 py-2.5 text-sm font-bold text-ink-muted">
+          Currently unavailable
+        </span>
+      );
+    }
+
     return (
-      <Button type="button" size="lg" disabled title="Bookings arrive in Stage 4">
-        Coming soon
-      </Button>
+      <Link href={`/providers/${providerId}/request`}>
+        <Button size="lg">Request to hire</Button>
+      </Link>
     );
   }
 
@@ -143,7 +182,10 @@ async function ProviderDetailContent({
 
             <div className="shrink-0">
               <Suspense fallback={null}>
-                <RequestToHireButton providerId={provider.id} />
+                <RequestToHireButton
+                  providerId={provider.id}
+                  isAvailable={provider.isAvailable}
+                />
               </Suspense>
             </div>
           </div>

@@ -1,4 +1,6 @@
 import {
+  BookingStatus,
+  Engagement,
   PrismaClient,
   ProviderType,
   RateUnit,
@@ -801,6 +803,195 @@ async function main() {
   }
 
   console.log(`Seeded ${sampleProviders.length} sample provider profiles.`);
+
+  const hirer = await prisma.user.upsert({
+    where: { email: "priya.menon@example.hireease.in" },
+    update: {
+      name: "Priya Menon",
+      phone: "9845099887",
+      city: "Bengaluru",
+      role: Role.HIRER,
+      onboardingComplete: true,
+    },
+    create: {
+      email: "priya.menon@example.hireease.in",
+      name: "Priya Menon",
+      phone: "9845099887",
+      city: "Bengaluru",
+      role: Role.HIRER,
+      onboardingComplete: true,
+    },
+  });
+
+  const existingSampleBookings = await prisma.booking.count({
+    where: { hirerId: hirer.id },
+  });
+
+  if (existingSampleBookings === 0) {
+    const ramesh = await prisma.providerProfile.findFirst({
+      where: { user: { email: "ramesh.nair@example.hireease.in" } },
+      select: { id: true, userId: true, rateAmount: true, rateUnit: true },
+    });
+    const kavita = await prisma.providerProfile.findFirst({
+      where: { user: { email: "kavita.devi@example.hireease.in" } },
+      select: { id: true, userId: true, rateAmount: true, rateUnit: true },
+    });
+    const rekha = await prisma.providerProfile.findFirst({
+      where: { user: { email: "rekha.kumari@example.hireease.in" } },
+      select: { id: true, userId: true, rateAmount: true, rateUnit: true },
+    });
+    const santosh = await prisma.providerProfile.findFirst({
+      where: { user: { email: "santosh.gowda@example.hireease.in" } },
+      select: { id: true, userId: true, rateAmount: true, rateUnit: true },
+    });
+
+    const now = new Date();
+    const daysFromNow = (d: number) =>
+      new Date(now.getTime() + d * 24 * 60 * 60 * 1000);
+
+    if (ramesh) {
+      await prisma.booking.create({
+        data: {
+          hirerId: hirer.id,
+          providerProfileId: ramesh.id,
+          status: BookingStatus.ACCEPTED,
+          engagement: Engagement.ONGOING,
+          startDate: daysFromNow(3),
+          workDays: ["MON", "TUE", "WED", "THU", "FRI"],
+          startTime: "08:30",
+          endTime: "18:30",
+          address: "42, 12th Main Road, HAL 2nd Stage, Indiranagar",
+          locality: "Indiranagar",
+          city: "Bengaluru",
+          message: "Daily office commute to Embassy Golf Links and school drop.",
+          rateAmountSnapshot: ramesh.rateAmount,
+          rateUnitSnapshot: ramesh.rateUnit,
+          respondedAt: daysFromNow(-1),
+          events: {
+            create: [
+              {
+                actorId: hirer.id,
+                toStatus: BookingStatus.PENDING,
+                note: "Daily office commute to Embassy Golf Links and school drop.",
+              },
+              {
+                actorId: ramesh.userId,
+                fromStatus: BookingStatus.PENDING,
+                toStatus: BookingStatus.ACCEPTED,
+                note: "Happy to take this schedule.",
+              },
+            ],
+          },
+        },
+      });
+    }
+
+    if (kavita) {
+      await prisma.booking.create({
+        data: {
+          hirerId: hirer.id,
+          providerProfileId: kavita.id,
+          status: BookingStatus.PENDING,
+          engagement: Engagement.ONGOING,
+          startDate: daysFromNow(5),
+          workDays: ["MON", "TUE", "WED", "THU", "FRI", "SAT"],
+          startTime: "07:00",
+          endTime: "10:00",
+          address: "18, 4th Block, Koramangala",
+          locality: "Koramangala",
+          city: "Bengaluru",
+          message: "Morning breakfast prep and sweeping/mopping for 3BHK.",
+          rateAmountSnapshot: kavita.rateAmount,
+          rateUnitSnapshot: kavita.rateUnit,
+          events: {
+            create: [
+              {
+                actorId: hirer.id,
+                toStatus: BookingStatus.PENDING,
+                note: "Morning breakfast prep and sweeping/mopping for 3BHK.",
+              },
+            ],
+          },
+        },
+      });
+    }
+
+    if (santosh) {
+      await prisma.booking.create({
+        data: {
+          hirerId: hirer.id,
+          providerProfileId: santosh.id,
+          status: BookingStatus.COMPLETED,
+          engagement: Engagement.ONE_TIME,
+          startDate: daysFromNow(-10),
+          endDate: daysFromNow(-8),
+          workDays: ["SAT", "SUN"],
+          startTime: "10:00",
+          endTime: "18:00",
+          address: "110, Palm Meadows, Whitefield",
+          locality: "Whitefield",
+          city: "Bengaluru",
+          message: "Weekend airport pickup and family errands.",
+          rateAmountSnapshot: santosh.rateAmount,
+          rateUnitSnapshot: santosh.rateUnit,
+          respondedAt: daysFromNow(-12),
+          completedAt: daysFromNow(-8),
+          events: {
+            create: [
+              { actorId: hirer.id, toStatus: BookingStatus.PENDING },
+              {
+                actorId: santosh.userId,
+                fromStatus: BookingStatus.PENDING,
+                toStatus: BookingStatus.ACCEPTED,
+              },
+              {
+                actorId: hirer.id,
+                fromStatus: BookingStatus.ACCEPTED,
+                toStatus: BookingStatus.COMPLETED,
+              },
+            ],
+          },
+        },
+      });
+    }
+
+    if (rekha) {
+      await prisma.booking.create({
+        data: {
+          hirerId: hirer.id,
+          providerProfileId: rekha.id,
+          status: BookingStatus.CANCELLED,
+          engagement: Engagement.ONE_TIME,
+          startDate: daysFromNow(7),
+          endDate: daysFromNow(14),
+          workDays: ["MON", "TUE", "WED", "THU", "FRI"],
+          startTime: "09:00",
+          endTime: "17:00",
+          address: "24, Sector 2, HSR Layout",
+          locality: "HSR Layout",
+          city: "Bengaluru",
+          message: "Temporary babysitting for one week.",
+          rateAmountSnapshot: rekha.rateAmount,
+          rateUnitSnapshot: rekha.rateUnit,
+          cancelledAt: daysFromNow(-1),
+          cancelledByRole: Role.HIRER,
+          events: {
+            create: [
+              { actorId: hirer.id, toStatus: BookingStatus.PENDING },
+              {
+                actorId: hirer.id,
+                fromStatus: BookingStatus.PENDING,
+                toStatus: BookingStatus.CANCELLED,
+                note: "Travel plans changed.",
+              },
+            ],
+          },
+        },
+      });
+    }
+
+    console.log("Seeded sample hirer and bookings.");
+  }
 }
 
 main()
