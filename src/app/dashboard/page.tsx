@@ -14,7 +14,15 @@ async function DashboardRedirect(): Promise<React.ReactNode> {
     select: { role: true, onboardingComplete: true },
   });
 
-  if (!user || !user.onboardingComplete || !user.role) {
+  if (!user || !user.role) {
+    redirect("/onboarding");
+  }
+
+  if (user.role === "ADMIN") {
+    redirect("/admin/overview");
+  }
+
+  if (!user.onboardingComplete) {
     redirect("/onboarding");
   }
 

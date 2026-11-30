@@ -62,6 +62,15 @@ export interface SafeBookingView {
     headline: string;
   };
   events?: BookingTimelineEvent[];
+  review?: {
+    id: string;
+    rating: number;
+    comment: string | null;
+    providerReply: string | null;
+    repliedAt: Date | null;
+    createdAt: Date;
+    isHidden: boolean;
+  } | null;
 }
 
 function formatDateLabel(d: Date): string {
@@ -98,6 +107,7 @@ export async function createBookingRequest(
       id: true,
       userId: true,
       isAvailable: true,
+      verificationStatus: true,
       availableDays: true,
       availableFrom: true,
       availableTo: true,
@@ -108,6 +118,12 @@ export async function createBookingRequest(
 
   if (!provider) {
     throw new BookingRuleError("Provider profile not found.");
+  }
+
+  if (provider.verificationStatus !== "VERIFIED") {
+    throw new BookingRuleError(
+      "This provider is not verified yet and cannot accept new requests."
+    );
   }
 
   if (!provider.isAvailable) {
@@ -436,6 +452,15 @@ function mapBookingToSafeView(
       note: string | null;
       createdAt: Date;
     }>;
+    review?: {
+      id: string;
+      rating: number;
+      comment: string | null;
+      providerReply: string | null;
+      repliedAt: Date | null;
+      createdAt: Date;
+      isHidden: boolean;
+    } | null;
   },
   viewerUserId: string
 ): SafeBookingView {
@@ -498,6 +523,7 @@ function mapBookingToSafeView(
           })),
         }
       : {}),
+    ...(row.review !== undefined ? { review: row.review } : {}),
   };
 }
 
@@ -604,6 +630,17 @@ export async function getBookingByIdForUser(
           toStatus: true,
           note: true,
           createdAt: true,
+        },
+      },
+      review: {
+        select: {
+          id: true,
+          rating: true,
+          comment: true,
+          providerReply: true,
+          repliedAt: true,
+          createdAt: true,
+          isHidden: true,
         },
       },
     },

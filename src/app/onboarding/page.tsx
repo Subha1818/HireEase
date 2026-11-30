@@ -17,6 +17,9 @@ async function OnboardingContent() {
   if (!session?.user) {
     redirect("/login");
   }
+  if (session.user.role === "ADMIN") {
+    redirect("/admin/overview");
+  }
   if (session.user.onboardingComplete) {
     redirect("/dashboard");
   }

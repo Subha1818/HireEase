@@ -12,8 +12,10 @@ import {
 } from "lucide-react";
 import { auth } from "@/auth";
 import { getBookingByIdForUser } from "@/lib/bookings";
+import { isReviewEditable } from "@/lib/reviews";
 import { RATE_UNIT_LABELS } from "@/lib/validations/provider-profile";
 import { BookingActions } from "@/components/bookings/booking-actions";
+import { BookingReviewSection } from "@/components/bookings/booking-review-section";
 import { BookingStatusBadge } from "@/components/bookings/booking-status-badge";
 import { BookingTimeline } from "@/components/bookings/booking-timeline";
 import { AvailabilityDays } from "@/components/providers/availability-days";
@@ -223,6 +225,29 @@ async function BookingDetailContent({
               </div>
             )}
           </div>
+
+          {booking.status === "COMPLETED" && (
+            <BookingReviewSection
+              bookingId={booking.id}
+              hirerName={
+                booking.viewerRole === "HIRER"
+                  ? session.user.name ?? "You"
+                  : booking.counterparty.name
+              }
+              hirerImage={
+                booking.viewerRole === "HIRER"
+                  ? session.user.image ?? null
+                  : booking.counterparty.image
+              }
+              review={booking.review ?? null}
+              editable={
+                booking.review
+                  ? isReviewEditable(booking.review.createdAt)
+                  : false
+              }
+              viewerIsHirer={booking.viewerRole === "HIRER"}
+            />
+          )}
 
           {booking.events && booking.events.length > 0 && (
             <div className="space-y-3 border-t-2 border-ink pt-6">

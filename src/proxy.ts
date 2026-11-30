@@ -8,6 +8,7 @@ export const proxy = auth((req) => {
   const { pathname } = req.nextUrl;
   const session = req.auth;
   const isLoggedIn = Boolean(session?.user);
+  const role = session?.user?.role ?? null;
   const onboardingComplete = Boolean(session?.user?.onboardingComplete);
 
   const isAuthRoute = pathname.startsWith("/api/auth");
@@ -18,20 +19,34 @@ export const proxy = auth((req) => {
   const isLoginPage = pathname === "/login";
   const isOnboardingPage = pathname === "/onboarding";
   const isDashboardPage = pathname.startsWith("/dashboard");
+  const isAdminPage = pathname.startsWith("/admin");
 
-  // Unauthenticated users hitting /dashboard or /onboarding -> /login
-  if (!isLoggedIn && (isDashboardPage || isOnboardingPage)) {
+  // Unauthenticated users hitting /dashboard, /onboarding, or /admin -> /login
+  if (!isLoggedIn && (isDashboardPage || isOnboardingPage || isAdminPage)) {
     return NextResponse.redirect(new URL("/login", req.url));
   }
 
-  // Logged-in users visiting /login -> /dashboard (or /onboarding if incomplete)
+  // Non-admin users hitting /admin -> /dashboard
+  if (isLoggedIn && isAdminPage && role !== "ADMIN") {
+    return NextResponse.redirect(new URL("/dashboard", req.url));
+  }
+
+  // Logged-in users visiting /login -> /admin/overview, /dashboard, or /onboarding
   if (isLoggedIn && isLoginPage) {
+    if (role === "ADMIN") {
+      return NextResponse.redirect(new URL("/admin/overview", req.url));
+    }
     const target = onboardingComplete ? "/dashboard" : "/onboarding";
     return NextResponse.redirect(new URL(target, req.url));
   }
 
-  // Logged-in users with onboardingComplete = false -> /onboarding
-  if (isLoggedIn && !onboardingComplete && !isOnboardingPage) {
+  // ADMIN users bypass onboarding
+  if (isLoggedIn && role === "ADMIN" && isOnboardingPage) {
+    return NextResponse.redirect(new URL("/admin/overview", req.url));
+  }
+
+  // Logged-in non-admin users with onboardingComplete = false -> /onboarding
+  if (isLoggedIn && role !== "ADMIN" && !onboardingComplete && !isOnboardingPage) {
     return NextResponse.redirect(new URL("/onboarding", req.url));
   }
 

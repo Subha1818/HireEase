@@ -7,6 +7,7 @@ import { getHirerOverview, getProviderOverview } from "@/lib/dashboard";
 import { prisma } from "@/lib/prisma";
 import { BookingCard } from "@/components/bookings/booking-card";
 import { AvailabilityToggle } from "@/components/dashboard/availability-toggle";
+import { VerificationStatusBanner } from "@/components/provider/verification-status-banner";
 import { VerificationBadge } from "@/components/providers/verification-badge";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
@@ -98,10 +99,19 @@ async function OverviewContent() {
             </Link>
           </div>
         ) : (
-          <AvailabilityToggle initialAvailable={data.isAvailable} />
+          <div className="space-y-4">
+            {data.verificationStatus && (
+              <VerificationStatusBanner
+                status={data.verificationStatus}
+                rejectionReason={data.rejectionReason}
+                showEditButton
+              />
+            )}
+            <AvailabilityToggle initialAvailable={data.isAvailable} />
+          </div>
         )}
 
-        <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
+        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
           <StatCard
             label="Pending requests"
             value={data.stats.pending}
@@ -117,6 +127,18 @@ async function OverviewContent() {
             value={data.stats.completed}
             accent="tram"
           />
+          <div className="rounded-[14px] border-2 border-ink bg-white p-5 shadow-poster">
+            <p className="text-xs font-bold uppercase tracking-wide text-ink-muted">
+              Rating
+            </p>
+            <p className="mt-2 font-heading text-4xl font-extrabold text-ink">
+              {data.ratingCount > 0 ? `${data.ratingAvg.toFixed(1)} ★` : "New"}
+            </p>
+            <p className="mt-1 text-xs font-bold text-ink-muted">
+              {data.ratingCount}{" "}
+              {data.ratingCount === 1 ? "review" : "reviews"}
+            </p>
+          </div>
         </div>
 
         <section className="space-y-4">

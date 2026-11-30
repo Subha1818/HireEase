@@ -90,7 +90,7 @@ export async function createProviderProfile(
     };
   }
 
-  const autoVerify = process.env.AUTO_VERIFY_PROVIDERS !== "false";
+  const autoVerify = process.env.AUTO_VERIFY_PROVIDERS === "true";
 
   await prisma.providerProfile.create({
     data: {
@@ -155,7 +155,7 @@ export async function updateProviderProfile(
 
   const existing = await prisma.providerProfile.findUnique({
     where: { userId: authResult.userId },
-    select: { id: true },
+    select: { id: true, verificationStatus: true },
   });
 
   if (!existing) {
@@ -167,7 +167,12 @@ export async function updateProviderProfile(
 
   await prisma.providerProfile.update({
     where: { userId: authResult.userId },
-    data: normalizeProfileData(parsed.data),
+    data: {
+      ...normalizeProfileData(parsed.data),
+      ...(existing.verificationStatus === "REJECTED"
+        ? { verificationStatus: "PENDING", rejectionReason: null }
+        : {}),
+    },
   });
 
   revalidatePath("/dashboard");

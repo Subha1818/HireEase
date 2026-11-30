@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ArrowRight, Briefcase, Car, Clock, Home, MapPin } from "lucide-react";
+import { ArrowRight, Briefcase, Car, Clock, Home, MapPin, Star } from "lucide-react";
 import type { PublicProvider } from "@/lib/providers";
 import { RATE_UNIT_LABELS } from "@/lib/validations/provider-profile";
 import { Avatar } from "@/components/ui/avatar";
@@ -83,12 +83,26 @@ export function ProviderCard({ provider }: ProviderCardProps) {
           </span>
         </div>
 
-        <div className="flex flex-wrap gap-1.5">
-          {highlights.map((item) => (
-            <Badge key={item} variant="white" className="rotate-0 shadow-none">
-              {item}
-            </Badge>
-          ))}
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <div className="flex flex-wrap gap-1.5">
+            {highlights.map((item) => (
+              <Badge key={item} variant="white" className="rotate-0 shadow-none">
+                {item}
+              </Badge>
+            ))}
+          </div>
+
+          {provider.ratingCount > 0 ? (
+            <span className="inline-flex items-center gap-1 rounded-[6px] border-2 border-ink bg-taxi px-2 py-0.5 text-xs font-bold text-ink">
+              <Star className="h-3 w-3 fill-white text-ink" strokeWidth={2} />
+              <span>{provider.ratingAvg.toFixed(1)}</span>
+              <span className="text-ink/75">({provider.ratingCount})</span>
+            </span>
+          ) : (
+            <span className="rounded-[6px] border-2 border-ink bg-sky px-2 py-0.5 text-xs font-bold text-ink">
+              New
+            </span>
+          )}
         </div>
       </CardContent>
 

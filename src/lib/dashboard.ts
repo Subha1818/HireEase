@@ -17,6 +17,9 @@ export interface ProviderOverviewData {
   hasProfile: boolean;
   isAvailable: boolean;
   verificationStatus: VerificationStatus | null;
+  rejectionReason: string | null;
+  ratingAvg: number;
+  ratingCount: number;
   stats: {
     pending: number;
     active: number;
@@ -60,6 +63,9 @@ export async function getProviderOverview(
             id: true,
             isAvailable: true,
             verificationStatus: true,
+            rejectionReason: true,
+            ratingAvg: true,
+            ratingCount: true,
           },
         },
       },
@@ -83,6 +89,9 @@ export async function getProviderOverview(
     hasProfile: Boolean(user?.providerProfile),
     isAvailable: user?.providerProfile?.isAvailable ?? false,
     verificationStatus: user?.providerProfile?.verificationStatus ?? null,
+    rejectionReason: user?.providerProfile?.rejectionReason ?? null,
+    ratingAvg: user?.providerProfile?.ratingAvg ?? 0,
+    ratingCount: user?.providerProfile?.ratingCount ?? 0,
     stats: {
       pending,
       active: accepted.length,

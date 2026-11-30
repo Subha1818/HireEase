@@ -5,7 +5,8 @@ import { prisma } from "@/lib/prisma";
 export const PAGE_SIZE = 9;
 
 export const SORT_OPTIONS = [
-  { value: "verified", label: "Verified first" },
+  { value: "verified", label: "Recommended" },
+  { value: "top_rated", label: "Top rated" },
   { value: "exp_desc", label: "Experience: high to low" },
   { value: "price_asc", label: "Price: low to high" },
   { value: "price_desc", label: "Price: high to low" },
@@ -50,10 +51,18 @@ const rawFilterSchema = z.object({
   vehicleTypes: z.array(z.string().trim().min(1)).catch([]),
   services: z.array(z.string().trim().min(1)).catch([]),
   liveIn: z.enum(["ALL", "YES", "NO"]).catch("ALL"),
+  ratingMin: z.enum(["ALL", "3", "4"]).catch("ALL"),
   verifiedOnly: z.boolean().catch(false),
   availableOnly: z.boolean().catch(false),
   sort: z
-    .enum(["verified", "exp_desc", "price_asc", "price_desc", "newest"])
+    .enum([
+      "verified",
+      "top_rated",
+      "exp_desc",
+      "price_asc",
+      "price_desc",
+      "newest",
+    ])
     .catch("verified"),
   page: z.coerce.number().int().min(1).catch(1),
 });
@@ -82,6 +91,7 @@ export function parseProviderSearchParams(
     vehicleTypes: toStringArray(raw.vehicleTypes),
     services: toStringArray(raw.services),
     liveIn: firstString(raw.liveIn) ?? "ALL",
+    ratingMin: firstString(raw.ratingMin) ?? "ALL",
     verifiedOnly: firstString(raw.verifiedOnly) === "true",
     availableOnly: firstString(raw.availableOnly) === "true",
     sort: firstString(raw.sort) ?? "verified",
@@ -110,6 +120,8 @@ const publicProviderSelect = {
   services: true,
   liveIn: true,
   verificationStatus: true,
+  ratingAvg: true,
+  ratingCount: true,
   createdAt: true,
   user: {
     select: {
@@ -141,6 +153,8 @@ export type PublicProvider = {
   services: string[];
   liveIn: boolean | null;
   verificationStatus: VerificationStatus;
+  ratingAvg: number;
+  ratingCount: number;
   createdAt: Date;
   user: {
     id: string;
@@ -162,15 +176,14 @@ export async function getProviders(
 ): Promise<GetProvidersResult> {
   const filters = parseProviderSearchParams(rawParams);
 
-  const andConditions: Prisma.ProviderProfileWhereInput[] = [];
+  const andConditions: Prisma.ProviderProfileWhereInput[] = [
+    { verificationStatus: "VERIFIED" },
+  ];
 
-  // Never show rejected profiles in public search
-  if (filters.verifiedOnly) {
-    andConditions.push({ verificationStatus: "VERIFIED" });
-  } else {
-    andConditions.push({
-      verificationStatus: { in: ["VERIFIED", "PENDING"] },
-    });
+  if (filters.ratingMin === "3") {
+    andConditions.push({ ratingAvg: { gte: 3 }, ratingCount: { gt: 0 } });
+  } else if (filters.ratingMin === "4") {
+    andConditions.push({ ratingAvg: { gte: 4 }, ratingCount: { gt: 0 } });
   }
 
   if (filters.type !== "ALL") {
@@ -254,6 +267,13 @@ export async function getProviders(
 
   let orderBy: Prisma.ProviderProfileOrderByWithRelationInput[];
   switch (filters.sort) {
+    case "top_rated":
+      orderBy = [
+        { ratingAvg: "desc" },
+        { ratingCount: "desc" },
+        { createdAt: "desc" },
+      ];
+      break;
     case "exp_desc":
       orderBy = [{ experienceYears: "desc" }, { createdAt: "desc" }];
       break;
@@ -308,7 +328,7 @@ export async function getProviderById(
 export async function getFilterOptions(): Promise<{ cities: string[] }> {
   const rows = await prisma.providerProfile.findMany({
     where: {
-      verificationStatus: { in: ["VERIFIED", "PENDING"] },
+      verificationStatus: "VERIFIED",
     },
     distinct: ["city"],
     select: { city: true },

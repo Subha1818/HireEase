@@ -7,7 +7,8 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
-    "verify:all": "tsx prisma/verify-all.ts"
+    "verify:all": "tsx prisma/verify-all.ts",
+    "make-admin": "tsx prisma/make-admin.ts"
   },
   "prisma": {
     "seed": "tsx prisma/seed.ts"

@@ -3,9 +3,12 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import {
+  AlertCircle,
   Briefcase,
   Calendar,
   Car,
+  ChevronLeft,
+  ChevronRight,
   Clock,
   Home,
   Languages,
@@ -15,9 +18,12 @@ import {
 import { auth } from "@/auth";
 import { getActiveBookingForHirerAndProvider } from "@/lib/bookings";
 import { getProviderById } from "@/lib/providers";
+import { getProviderReviews } from "@/lib/reviews";
 import { RATE_UNIT_LABELS } from "@/lib/validations/provider-profile";
 import { AvailabilityDays } from "@/components/providers/availability-days";
 import { VerificationBadge } from "@/components/providers/verification-badge";
+import { RatingBreakdown } from "@/components/reviews/rating-breakdown";
+import { ReviewCard } from "@/components/reviews/review-card";
 import { Avatar } from "@/components/ui/avatar";
 import { BackButton } from "@/components/ui/back-button";
 import { Button } from "@/components/ui/button";
@@ -25,6 +31,7 @@ import { Card, CardContent, CardHeader } from "@/components/ui/card";
 
 interface ProviderDetailPageProps {
   params: Promise<{ id: string }>;
+  searchParams: Promise<{ reviewsPage?: string }>;
 }
 
 export async function generateMetadata({
@@ -33,7 +40,7 @@ export async function generateMetadata({
   const { id } = await params;
   const provider = await getProviderById(id);
 
-  if (!provider) {
+  if (!provider || provider.verificationStatus !== "VERIFIED") {
     return {
       title: "Provider not found | HireEase",
       description: "The requested provider profile could not be found.",
@@ -52,15 +59,17 @@ export async function generateMetadata({
 async function RequestToHireButton({
   providerId,
   isAvailable,
+  isVerified,
 }: {
   providerId: string;
   isAvailable: boolean;
+  isVerified: boolean;
 }) {
   const session = await auth();
   const user = session?.user;
 
   if (!user) {
-    if (!isAvailable) {
+    if (!isAvailable || !isVerified) {
       return (
         <span className="inline-block rounded-[10px] border-2 border-ink bg-paper px-4 py-2.5 text-sm font-bold text-ink-muted">
           Currently unavailable
@@ -92,7 +101,7 @@ async function RequestToHireButton({
       );
     }
 
-    if (!isAvailable) {
+    if (!isAvailable || !isVerified) {
       return (
         <span className="inline-block rounded-[10px] border-2 border-ink bg-paper px-4 py-2.5 text-sm font-bold text-ink-muted">
           Currently unavailable
@@ -112,15 +121,32 @@ async function RequestToHireButton({
 
 async function ProviderDetailContent({
   params,
+  searchParams,
 }: {
   params: Promise<{ id: string }>;
+  searchParams: Promise<{ reviewsPage?: string }>;
 }) {
-  const { id } = await params;
-  const provider = await getProviderById(id);
+  const [{ id }, { reviewsPage }, session] = await Promise.all([
+    params,
+    searchParams,
+    auth(),
+  ]);
 
-  if (!provider || provider.verificationStatus === "REJECTED") {
+  const provider = await getProviderById(id);
+  if (!provider) {
     notFound();
   }
+
+  const isOwner = session?.user?.id === provider.user.id;
+  const isAdmin = session?.user?.role === "ADMIN";
+  const isVerified = provider.verificationStatus === "VERIFIED";
+
+  if (!isVerified && !isOwner && !isAdmin) {
+    notFound();
+  }
+
+  const rawReviewsPage = Number(reviewsPage ?? "1") || 1;
+  const reviewsData = await getProviderReviews(provider.id, rawReviewsPage);
 
   const isDriver = provider.type === "DRIVER";
   const displayName = provider.user.name ?? "Service Provider";
@@ -130,6 +156,20 @@ async function ProviderDetailContent({
       <div>
         <BackButton fallbackHref="/providers" label="Back to providers" />
       </div>
+
+      {!isVerified && (isOwner || isAdmin) && (
+        <div className="flex items-start gap-3 rounded-[12px] border-2 border-ink bg-taxi p-4 shadow-poster-sm">
+          <AlertCircle className="mt-0.5 h-5 w-5 shrink-0 text-ink" strokeWidth={2} />
+          <div>
+            <p className="font-heading text-sm font-extrabold text-ink">
+              Not public yet
+            </p>
+            <p className="text-xs font-semibold text-ink/85">
+              This profile is currently {provider.verificationStatus.toLowerCase()} and is only visible to you and administrators.
+            </p>
+          </div>
+        </div>
+      )}
 
       <Card className="overflow-hidden">
         <div
@@ -173,12 +213,11 @@ async function ProviderDetailContent({
             </div>
 
             <div className="shrink-0">
-              <Suspense fallback={null}>
-                <RequestToHireButton
-                  providerId={provider.id}
-                  isAvailable={provider.isAvailable}
-                />
-              </Suspense>
+              <RequestToHireButton
+                providerId={provider.id}
+                isAvailable={provider.isAvailable}
+                isVerified={isVerified}
+              />
             </div>
           </div>
 
@@ -342,12 +381,68 @@ async function ProviderDetailContent({
           </div>
         </CardContent>
       </Card>
+
+      {/* Ratings & Reviews */}
+      <section className="space-y-5">
+        <h2 className="font-heading text-2xl font-extrabold text-ink">
+          Reviews &amp; ratings
+        </h2>
+
+        <RatingBreakdown
+          ratingAvg={provider.ratingAvg}
+          ratingCount={provider.ratingCount}
+          breakdown={reviewsData.breakdown}
+        />
+
+        {reviewsData.items.length === 0 ? (
+          <Card className="p-6 text-sm font-medium text-ink-muted">
+            No reviews posted yet for this provider.
+          </Card>
+        ) : (
+          <div className="space-y-4">
+            {reviewsData.items.map((review) => (
+              <ReviewCard key={review.id} review={review} />
+            ))}
+
+            {reviewsData.totalPages > 1 && (
+              <div className="flex items-center justify-center gap-3 pt-2">
+                {reviewsData.page > 1 && (
+                  <Link
+                    href={`/providers/${provider.id}?reviewsPage=${
+                      reviewsData.page - 1
+                    }`}
+                    className="inline-flex h-9 items-center gap-1 rounded-[10px] border-2 border-ink bg-white px-3 text-xs font-bold text-ink shadow-poster-sm hover:bg-taxi"
+                  >
+                    <ChevronLeft className="h-4 w-4" strokeWidth={2} />
+                    <span>Prev</span>
+                  </Link>
+                )}
+                <span className="text-xs font-bold text-ink-muted">
+                  Page {reviewsData.page} of {reviewsData.totalPages}
+                </span>
+                {reviewsData.page < reviewsData.totalPages && (
+                  <Link
+                    href={`/providers/${provider.id}?reviewsPage=${
+                      reviewsData.page + 1
+                    }`}
+                    className="inline-flex h-9 items-center gap-1 rounded-[10px] border-2 border-ink bg-white px-3 text-xs font-bold text-ink shadow-poster-sm hover:bg-taxi"
+                  >
+                    <span>Next</span>
+                    <ChevronRight className="h-4 w-4" strokeWidth={2} />
+                  </Link>
+                )}
+              </div>
+            )}
+          </div>
+        )}
+      </section>
     </div>
   );
 }
 
 export default function ProviderDetailPage({
   params,
+  searchParams,
 }: ProviderDetailPageProps) {
   return (
     <Suspense
@@ -359,7 +454,7 @@ export default function ProviderDetailPage({
         </div>
       }
     >
-      <ProviderDetailContent params={params} />
+      <ProviderDetailContent params={params} searchParams={searchParams} />
     </Suspense>
   );
 }

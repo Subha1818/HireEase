@@ -6,8 +6,12 @@ import type { Role } from "@prisma/client";
 import {
   CalendarCheck,
   LayoutDashboard,
+  MessageSquareWarning,
   Search,
+  ShieldCheck,
+  Star,
   UserCircle,
+  Users,
 } from "lucide-react";
 import { cn } from "@/lib/utils";
 
@@ -46,6 +50,11 @@ export function SidebarNav({
             icon: LayoutDashboard,
           },
           {
+            href: "/dashboard/reviews",
+            label: "Reviews",
+            icon: Star,
+          },
+          {
             href: "/dashboard/profile",
             label: "My Profile",
             icon: UserCircle,
@@ -76,14 +85,24 @@ export function SidebarNav({
         ]
       : [
           {
-            href: "/dashboard/overview",
+            href: "/admin/overview",
             label: "Overview",
             icon: LayoutDashboard,
           },
           {
-            href: "/providers",
-            label: "Drivers & Maids",
-            icon: Search,
+            href: "/admin/providers",
+            label: "Providers",
+            icon: ShieldCheck,
+          },
+          {
+            href: "/admin/reviews",
+            label: "Reviews",
+            icon: MessageSquareWarning,
+          },
+          {
+            href: "/admin/users",
+            label: "Users",
+            icon: Users,
           },
         ];
 

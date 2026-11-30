@@ -53,17 +53,17 @@ Required variables:
 - `AUTH_SECRET` — Random secret (generate with `npx auth secret`)
 - `AUTH_GOOGLE_ID` — Google OAuth Client ID
 - `AUTH_GOOGLE_SECRET` — Google OAuth Client Secret
-- `AUTO_VERIFY_PROVIDERS` — `"true"` (default) to auto-verify new provider profiles, or `"false"` to keep them `PENDING`
+- `AUTO_VERIFY_PROVIDERS` — `"false"` (default) so new provider profiles require admin approval, or `"true"` to auto-verify
 
-### 5. Run Prisma Migrations & Seed Data
+### 5. Run Prisma Migrations, Seed Data & Admin Setup
 
-Generate the Prisma client, apply migrations to Neon, and optionally seed sample data or auto-verify existing providers:
+Generate the Prisma client, apply migrations to Neon, and optionally seed sample data or promote an admin user:
 
 ```bash
 npx prisma generate
 npx prisma migrate deploy
 npx prisma db seed
-npm run verify:all
+npm run make-admin -- you@example.com
 ```
 
 *(If you modify `prisma/schema.prisma` later during development, run `npx prisma migrate dev --name <change>`.)*

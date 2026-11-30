@@ -734,7 +734,28 @@ const sampleProviders = [
 ];
 
 async function main() {
+  // Set ~25 VERIFIED, 4 PENDING, 1 REJECTED so admin tabs have data
+  const rejectedEmail = "imran.shaikh@example.hireease.in";
+  const pendingEmails = new Set([
+    "arjun.deshmukh@example.hireease.in",
+    "prakash.menon@example.hireease.in",
+    "pooja.jadhav@example.hireease.in",
+    "bhavna.solanki@example.hireease.in",
+  ]);
+
   for (const item of sampleProviders) {
+    const verificationStatus =
+      item.email === rejectedEmail
+        ? VerificationStatus.REJECTED
+        : pendingEmails.has(item.email)
+        ? VerificationStatus.PENDING
+        : VerificationStatus.VERIFIED;
+
+    const rejectionReason =
+      item.email === rejectedEmail
+        ? "Please add more detail about your routes and commercial driving experience."
+        : null;
+
     const user = await prisma.user.upsert({
       where: { email: item.email },
       update: {
@@ -775,7 +796,12 @@ async function main() {
         transmission: item.transmission,
         services: item.services,
         liveIn: item.liveIn,
-        verificationStatus: item.verificationStatus,
+        verificationStatus,
+        rejectionReason,
+        verifiedAt:
+          verificationStatus === VerificationStatus.VERIFIED
+            ? new Date()
+            : null,
       },
       create: {
         userId: user.id,
@@ -797,7 +823,12 @@ async function main() {
         transmission: item.transmission,
         services: item.services,
         liveIn: item.liveIn,
-        verificationStatus: item.verificationStatus,
+        verificationStatus,
+        rejectionReason,
+        verifiedAt:
+          verificationStatus === VerificationStatus.VERIFIED
+            ? new Date()
+            : null,
       },
     });
   }
@@ -991,6 +1022,175 @@ async function main() {
     }
 
     console.log("Seeded sample hirer and bookings.");
+  }
+
+  // Seed additional hirers, completed bookings, and 45+ varied reviews
+  const extraHirersData = [
+    {
+      email: "rahul.kapoor@example.hireease.in",
+      name: "Rahul Kapoor",
+      phone: "9811088776",
+      city: "Delhi",
+    },
+    {
+      email: "neha.joshi@example.hireease.in",
+      name: "Neha Joshi",
+      phone: "9820077665",
+      city: "Mumbai",
+    },
+    {
+      email: "vikram.bose@example.hireease.in",
+      name: "Vikram Bose",
+      phone: "9831066554",
+      city: "Kolkata",
+    },
+    {
+      email: "divya.iyer@example.hireease.in",
+      name: "Divya Iyer",
+      phone: "9840055443",
+      city: "Chennai",
+    },
+  ];
+
+  const hirers = [hirer];
+  for (const h of extraHirersData) {
+    const u = await prisma.user.upsert({
+      where: { email: h.email },
+      update: {
+        name: h.name,
+        phone: h.phone,
+        city: h.city,
+        role: Role.HIRER,
+        onboardingComplete: true,
+      },
+      create: {
+        email: h.email,
+        name: h.name,
+        phone: h.phone,
+        city: h.city,
+        role: Role.HIRER,
+        onboardingComplete: true,
+      },
+    });
+    hirers.push(u);
+  }
+
+  const existingReviewsCount = await prisma.review.count();
+  if (existingReviewsCount === 0) {
+    const verifiedProviders = await prisma.providerProfile.findMany({
+      where: { verificationStatus: VerificationStatus.VERIFIED },
+      select: {
+        id: true,
+        userId: true,
+        city: true,
+        locality: true,
+        rateAmount: true,
+        rateUnit: true,
+        availableDays: true,
+        availableFrom: true,
+        availableTo: true,
+      },
+    });
+
+    const reviewTemplates = [
+      { rating: 5, comment: "Always on time and very polite with everyone at home.", reply: "Thank you so much for your kind words!" },
+      { rating: 5, comment: "Very dependable and careful. Would happily hire again.", reply: "Glad to help your family." },
+      { rating: 4, comment: "Good experience overall, handles daily routine smoothly.", reply: null },
+      { rating: 5, comment: "Punctual, calm, and knows all the local routes well.", reply: "Appreciate the feedback!" },
+      { rating: 4, comment: "Reliable and neat work, communicates schedule changes early.", reply: null },
+      { rating: 3, comment: "Decent work, took a couple of days to settle into our timings.", reply: "Thanks for the feedback, always improving." },
+      { rating: 2, comment: "Was late twice in the first week without prior notice.", reply: "Apologies for the delay that week." },
+      { rating: 1, comment: "Cancelled last minute on an important morning.", reply: null },
+    ];
+
+    const now = new Date();
+    let createdReviews = 0;
+
+    for (let pIdx = 0; pIdx < verifiedProviders.length; pIdx++) {
+      const prov = verifiedProviders[pIdx];
+      const reviewsForThis = pIdx < 20 ? 2 : 1; // ~45 reviews across 25 providers
+
+      for (let rIdx = 0; rIdx < reviewsForThis; rIdx++) {
+        const hirerUser = hirers[(pIdx + rIdx) % hirers.length];
+        const tplIdx =
+          (pIdx * 3 + rIdx) % 10 === 9
+            ? 6
+            : (pIdx * 3 + rIdx) % 15 === 14
+            ? 7
+            : (pIdx + rIdx) % 6;
+        const tpl = reviewTemplates[tplIdx];
+        const daysAgo = 5 + pIdx + rIdx * 3;
+        const pastDate = new Date(now.getTime() - daysAgo * 24 * 60 * 60 * 1000);
+
+        const booking = await prisma.booking.create({
+          data: {
+            hirerId: hirerUser.id,
+            providerProfileId: prov.id,
+            status: BookingStatus.COMPLETED,
+            engagement: Engagement.ONE_TIME,
+            startDate: new Date(pastDate.getTime() - 3 * 24 * 60 * 60 * 1000),
+            endDate: pastDate,
+            workDays: prov.availableDays.slice(0, 3),
+            startTime: prov.availableFrom,
+            endTime: prov.availableTo,
+            address: `12, Main Road, ${prov.locality}`,
+            locality: prov.locality,
+            city: prov.city,
+            rateAmountSnapshot: prov.rateAmount,
+            rateUnitSnapshot: prov.rateUnit,
+            respondedAt: new Date(pastDate.getTime() - 4 * 24 * 60 * 60 * 1000),
+            completedAt: pastDate,
+            events: {
+              create: [
+                { actorId: hirerUser.id, toStatus: BookingStatus.PENDING },
+                {
+                  actorId: prov.userId,
+                  fromStatus: BookingStatus.PENDING,
+                  toStatus: BookingStatus.ACCEPTED,
+                },
+                {
+                  actorId: hirerUser.id,
+                  fromStatus: BookingStatus.ACCEPTED,
+                  toStatus: BookingStatus.COMPLETED,
+                },
+              ],
+            },
+          },
+          select: { id: true },
+        });
+
+        await prisma.review.create({
+          data: {
+            bookingId: booking.id,
+            hirerId: hirerUser.id,
+            providerProfileId: prov.id,
+            rating: tpl.rating,
+            comment: tpl.comment,
+            providerReply: tpl.reply,
+            repliedAt: tpl.reply ? pastDate : null,
+            createdAt: pastDate,
+          },
+        });
+        createdReviews++;
+      }
+
+      // Recompute ratingAvg and ratingCount
+      const agg = await prisma.review.aggregate({
+        where: { providerProfileId: prov.id, isHidden: false },
+        _avg: { rating: true },
+        _count: { rating: true },
+      });
+
+      await prisma.providerProfile.update({
+        where: { id: prov.id },
+        data: {
+          ratingAvg: agg._avg.rating ? Number(agg._avg.rating.toFixed(2)) : 0,
+          ratingCount: agg._count.rating,
+        },
+      });
+    }
+
+    console.log(`Seeded ${createdReviews} sample reviews and updated ratings.`);
   }
 }
 

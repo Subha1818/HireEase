@@ -39,6 +39,7 @@ export function buildProviderSearchParams(
       params.set("liveIn", state.liveIn);
     }
   }
+  if (state.ratingMin !== "ALL") params.set("ratingMin", state.ratingMin);
   if (state.verifiedOnly) params.set("verifiedOnly", "true");
   if (state.availableOnly) params.set("availableOnly", "true");
   if (state.sort !== "verified") params.set("sort", state.sort);

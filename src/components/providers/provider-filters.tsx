@@ -266,6 +266,23 @@ export function ProviderFilters({ filters, cities }: ProviderFiltersProps) {
       </div>
 
       <div className="space-y-2 border-t-2 border-ink pt-4">
+        <Label htmlFor="filter-rating-min">Minimum rating</Label>
+        <Select
+          id="filter-rating-min"
+          value={filters.ratingMin}
+          onChange={(e) =>
+            apply({
+              ratingMin: e.target.value as ProviderFiltersState["ratingMin"],
+            })
+          }
+        >
+          <option value="ALL">Any rating</option>
+          <option value="3">3+ stars</option>
+          <option value="4">4+ stars</option>
+        </Select>
+      </div>
+
+      <div className="space-y-2 border-t-2 border-ink pt-4">
         <Label>Languages</Label>
         <div className="flex flex-wrap gap-1.5">
           {LANGUAGE_OPTIONS.map((lang) => {

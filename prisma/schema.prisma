@@ -61,6 +61,7 @@ model User {
   providerProfile ProviderProfile?
   hirerBookings   Booking[]        @relation("HirerBookings")
   bookingEvents   BookingEvent[]
+  reviewsGiven    Review[]
 
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
@@ -89,15 +90,22 @@ model ProviderProfile {
   liveIn             Boolean?
   verificationStatus VerificationStatus @default(PENDING)
   idDocumentUrl      String?
+  ratingAvg          Float              @default(0)
+  ratingCount        Int                @default(0)
+  rejectionReason    String?
+  verifiedAt         DateTime?
+  verifiedById       String?
 
   user     User      @relation(fields: [userId], references: [id], onDelete: Cascade)
   bookings Booking[]
+  reviews  Review[]
 
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
 
   @@index([type, city])
   @@index([verificationStatus])
+  @@index([verificationStatus, ratingAvg])
   @@index([isAvailable])
   @@index([rateUnit, rateAmount])
 }
@@ -128,12 +136,34 @@ model Booking {
   hirer           User            @relation("HirerBookings", fields: [hirerId], references: [id], onDelete: Cascade)
   providerProfile ProviderProfile @relation(fields: [providerProfileId], references: [id], onDelete: Cascade)
   events          BookingEvent[]
+  review          Review?
 
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
 
   @@index([hirerId, status])
   @@index([providerProfileId, status])
+}
+
+model Review {
+  id                String    @id @default(cuid())
+  bookingId         String    @unique
+  hirerId           String
+  providerProfileId String
+  rating            Int
+  comment           String?
+  providerReply     String?
+  repliedAt         DateTime?
+  isHidden          Boolean   @default(false)
+
+  booking         Booking         @relation(fields: [bookingId], references: [id], onDelete: Cascade)
+  hirer           User            @relation(fields: [hirerId], references: [id], onDelete: Cascade)
+  providerProfile ProviderProfile @relation(fields: [providerProfileId], references: [id], onDelete: Cascade)
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([providerProfileId, isHidden, createdAt])
 }
 
 model BookingEvent {

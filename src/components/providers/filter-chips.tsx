@@ -165,6 +165,14 @@ export function FilterChips({ filters }: FilterChipsProps) {
     });
   }
 
+  if (filters.ratingMin !== "ALL") {
+    chips.push({
+      key: "ratingMin",
+      label: `${filters.ratingMin}+ stars`,
+      onRemove: () => ({ ...filters, ratingMin: "ALL", page: 1 }),
+    });
+  }
+
   if (filters.verifiedOnly) {
     chips.push({
       key: "verifiedOnly",
