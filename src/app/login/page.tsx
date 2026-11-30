@@ -13,47 +13,46 @@ import {
 
 export default function LoginPage() {
   return (
-    <main className="flex min-h-screen flex-col items-center justify-center bg-background px-4 py-12">
+    <main className="flex min-h-screen flex-col items-center justify-center bg-paper px-4 py-12">
       <div className="w-full max-w-md space-y-6">
         <div className="flex justify-center">
           <Logo />
         </div>
 
         <Card className="overflow-hidden">
-          <div className="grid h-1.5 w-full grid-cols-4">
-            <div className="bg-primary" />
-            <div className="bg-secondary" />
-            <div className="bg-teal" />
-            <div className="bg-yellow" />
+          <div className="border-b-2 border-ink bg-sky px-6 py-4">
+            <span className="inline-block -rotate-1 rounded-[6px] border-2 border-ink bg-taxi px-2.5 py-0.5 text-xs font-bold text-ink shadow-[2px_2px_0_0_#1A1A1A]">
+              Quick sign-in
+            </span>
           </div>
 
-          <CardHeader className="space-y-2 pb-4 pt-8 text-center">
-            <CardTitle className="text-2xl font-semibold tracking-tight">
+          <CardHeader className="space-y-2 pb-4 pt-6 text-center">
+            <CardTitle className="font-heading text-3xl font-extrabold">
               Sign in to HireEase
             </CardTitle>
-            <CardDescription className="text-base">
-              Trusted drivers and maids for your home, one Google sign-in away.
+            <CardDescription className="text-base font-medium text-ink-muted">
+              Hire trusted drivers and maids, or list your services in minutes.
             </CardDescription>
           </CardHeader>
 
-          <CardContent className="space-y-6 pb-8">
+          <CardContent className="space-y-5 pb-8">
             <GoogleSignInButton action={signInWithGoogle} />
 
-            <div className="flex items-start gap-3 rounded-xl bg-teal-soft px-4 py-3 text-sm text-[#0D7C70]">
+            <div className="flex items-start gap-3 rounded-[10px] border-2 border-ink bg-paper px-4 py-3 text-sm font-medium text-ink">
               <ShieldCheck
-                className="mt-0.5 h-4 w-4 shrink-0"
-                strokeWidth={1.5}
+                className="mt-0.5 h-4 w-4 shrink-0 text-tram"
+                strokeWidth={2}
               />
               <p className="leading-relaxed">
-                New to HireEase? Signing in with Google creates your account
+                New here? Signing in with Google creates your account
                 automatically.
               </p>
             </div>
           </CardContent>
         </Card>
 
-        <p className="text-center text-sm text-foreground-muted">
-          <Link href="/" className="hover:text-foreground transition-colors">
+        <p className="text-center text-sm font-semibold text-ink">
+          <Link href="/" className="underline underline-offset-4 hover:text-tomato">
             Back to home
           </Link>
         </p>

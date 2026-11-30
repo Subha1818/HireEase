@@ -1,52 +1,35 @@
 @import "tailwindcss";
 
 :root {
-  --background: #FAF8F5;
-  --surface: #FFFFFF;
-  --surface-muted: #F3F0EA;
-  --foreground: #1F2937;
-  --foreground-secondary: #4B5563;
-  --foreground-muted: #6B7280;
-  --border: rgba(31, 41, 55, 0.1);
-
-  --primary: #6C4DF6;
-  --primary-hover: #5B3CE6;
-  --primary-foreground: #FFFFFF;
-
-  --secondary: #FF6B4A;
-  --secondary-soft: #FFF1ED;
-  --secondary-foreground: #FFFFFF;
-
-  --accent-teal: #14B8A6;
-  --accent-teal-soft: #ECFDF9;
-  --accent-yellow: #FFC83D;
-  --accent-yellow-soft: #FEF9E7;
+  --paper: #FFF6E5;
+  --ink: #1A1A1A;
+  --ink-muted: #525252;
+  --taxi: #FFB400;
+  --tomato: #F2542D;
+  --tram: #1F8A70;
+  --sky: #BFE3F5;
+  --white: #FFFFFF;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-surface: var(--surface);
-  --color-surface-muted: var(--surface-muted);
-  --color-foreground: var(--foreground);
-  --color-foreground-secondary: var(--foreground-secondary);
-  --color-foreground-muted: var(--foreground-muted);
-  --color-border: var(--border);
+  --color-paper: var(--paper);
+  --color-ink: var(--ink);
+  --color-ink-muted: var(--ink-muted);
+  --color-taxi: var(--taxi);
+  --color-tomato: var(--tomato);
+  --color-tram: var(--tram);
+  --color-sky: var(--sky);
+  --color-white: var(--white);
 
-  --color-primary: var(--primary);
-  --color-primary-hover: var(--primary-hover);
-  --color-primary-foreground: var(--primary-foreground);
+  --color-background: var(--paper);
+  --color-foreground: var(--ink);
 
-  --color-secondary: var(--secondary);
-  --color-secondary-soft: var(--secondary-soft);
-  --color-secondary-foreground: var(--secondary-foreground);
+  --font-heading: var(--font-bricolage), ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-instrument), ui-sans-serif, system-ui, sans-serif;
 
-  --color-teal: var(--accent-teal);
-  --color-teal-soft: var(--accent-teal-soft);
-  --color-yellow: var(--accent-yellow);
-  --color-yellow-soft: var(--accent-yellow-soft);
-
-  --font-sans: var(--font-plus-jakarta), ui-sans-serif, system-ui, sans-serif;
-  --font-mono: var(--font-jetbrains-mono), ui-monospace, monospace;
+  --shadow-poster-sm: 2px 2px 0 0 #1A1A1A;
+  --shadow-poster: 4px 4px 0 0 #1A1A1A;
+  --shadow-poster-lg: 6px 6px 0 0 #1A1A1A;
 }
 
 html {
@@ -55,8 +38,13 @@ html {
 }
 
 body {
-  background-color: var(--background);
-  color: var(--foreground);
+  background-color: var(--paper);
+  color: var(--ink);
   font-family: var(--font-sans);
   -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3, h4, .font-heading {
+  font-family: var(--font-heading);
+  letter-spacing: -0.025em;
 }

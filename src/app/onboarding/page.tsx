@@ -22,17 +22,15 @@ async function OnboardingContent() {
 
   return (
     <Card className="overflow-hidden">
-      <div className="grid h-1.5 w-full grid-cols-3">
-        <div className="bg-primary" />
-        <div className="bg-secondary" />
-        <div className="bg-teal" />
+      <div className="border-b-2 border-ink bg-taxi px-6 py-3">
+        <p className="text-xs font-bold text-ink">Step 1 of 1 · Account setup</p>
       </div>
 
-      <CardHeader className="space-y-2 pt-8">
-        <CardTitle className="text-2xl font-semibold tracking-tight">
+      <CardHeader className="space-y-2 pt-6">
+        <CardTitle className="font-heading text-3xl font-extrabold">
           Set up your profile
         </CardTitle>
-        <CardDescription className="text-base">
+        <CardDescription className="text-base font-medium text-ink-muted">
           Choose how you want to use HireEase and add your contact details.
         </CardDescription>
       </CardHeader>
@@ -46,7 +44,7 @@ async function OnboardingContent() {
 
 export default function OnboardingPage() {
   return (
-    <main className="flex min-h-screen flex-col items-center justify-center bg-background px-4 py-12">
+    <main className="flex min-h-screen flex-col items-center justify-center bg-paper px-4 py-12">
       <div className="w-full max-w-2xl space-y-6">
         <div className="flex justify-center">
           <Logo />
@@ -54,7 +52,7 @@ export default function OnboardingPage() {
 
         <Suspense
           fallback={
-            <Card className="p-8 text-center text-sm text-foreground-muted">
+            <Card className="p-8 text-center text-sm font-medium text-ink-muted">
               Loading your account...
             </Card>
           }

@@ -27,7 +27,7 @@ export function OnboardingForm() {
       <input type="hidden" name="role" value={role} />
 
       <div className="space-y-3">
-        <Label className="text-base font-medium text-foreground">
+        <Label className="text-base font-bold text-ink">
           How will you use HireEase
         </Label>
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
@@ -36,32 +36,32 @@ export function OnboardingForm() {
             onClick={() => setRole("HIRER")}
             aria-pressed={role === "HIRER"}
             className={cn(
-              "group relative flex flex-col items-start gap-4 rounded-2xl border p-6 text-left transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/40 cursor-pointer",
+              "group relative flex flex-col items-start gap-4 rounded-[12px] border-2 border-ink p-5 text-left transition-[transform,box-shadow,background-color] duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-taxi cursor-pointer",
               role === "HIRER"
-                ? "border-primary bg-primary/[0.04]"
-                : "border-border bg-surface hover:bg-surface-muted/60"
+                ? "bg-taxi shadow-[4px_4px_0_0_#1A1A1A]"
+                : "bg-white hover:bg-paper"
             )}
           >
             <div className="flex w-full items-start justify-between">
-              <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-primary/10">
+              <div className="flex h-12 w-12 items-center justify-center rounded-[10px] border-2 border-ink bg-white">
                 <svg
-                  width="28"
-                  height="28"
+                  width="26"
+                  height="26"
                   viewBox="0 0 32 32"
                   fill="none"
                   aria-hidden="true"
                 >
                   <path
                     d="M5 14.5 16 5l11 9.5"
-                    stroke="#6C4DF6"
-                    strokeWidth="2.2"
+                    stroke="#1A1A1A"
+                    strokeWidth="2.5"
                     strokeLinecap="round"
                     strokeLinejoin="round"
                   />
                   <path
                     d="M8 12.5V26h16V12.5"
-                    stroke="#6C4DF6"
-                    strokeWidth="2.2"
+                    stroke="#1A1A1A"
+                    strokeWidth="2.5"
                     strokeLinecap="round"
                     strokeLinejoin="round"
                   />
@@ -70,28 +70,28 @@ export function OnboardingForm() {
                     y="18"
                     width="6"
                     height="8"
-                    rx="1.5"
-                    fill="#FFC83D"
+                    rx="1"
+                    fill="#F2542D"
                   />
                 </svg>
               </div>
               <span
                 className={cn(
-                  "flex h-6 w-6 items-center justify-center rounded-full border transition-colors",
+                  "flex h-6 w-6 items-center justify-center rounded-[6px] border-2 border-ink transition-colors",
                   role === "HIRER"
-                    ? "border-primary bg-primary text-primary-foreground"
-                    : "border-border bg-surface text-transparent"
+                    ? "bg-ink text-white"
+                    : "bg-white text-transparent"
                 )}
               >
-                <Check className="h-3.5 w-3.5" strokeWidth={2} />
+                <Check className="h-3.5 w-3.5" strokeWidth={2.5} />
               </span>
             </div>
 
             <div className="space-y-1">
-              <p className="text-base font-semibold text-foreground">
+              <p className="font-heading text-lg font-bold text-ink">
                 I want to hire
               </p>
-              <p className="text-sm text-foreground-secondary leading-relaxed">
+              <p className="text-sm font-medium text-ink/80 leading-relaxed">
                 Find reliable drivers or maids for your household schedule.
               </p>
             </div>
@@ -102,17 +102,17 @@ export function OnboardingForm() {
             onClick={() => setRole("PROVIDER")}
             aria-pressed={role === "PROVIDER"}
             className={cn(
-              "group relative flex flex-col items-start gap-4 rounded-2xl border p-6 text-left transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/40 cursor-pointer",
+              "group relative flex flex-col items-start gap-4 rounded-[12px] border-2 border-ink p-5 text-left transition-[transform,box-shadow,background-color] duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-taxi cursor-pointer",
               role === "PROVIDER"
-                ? "border-secondary bg-secondary-soft/60"
-                : "border-border bg-surface hover:bg-surface-muted/60"
+                ? "bg-sky shadow-[4px_4px_0_0_#1A1A1A]"
+                : "bg-white hover:bg-paper"
             )}
           >
             <div className="flex w-full items-start justify-between">
-              <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-secondary-soft">
+              <div className="flex h-12 w-12 items-center justify-center rounded-[10px] border-2 border-ink bg-white">
                 <svg
-                  width="28"
-                  height="28"
+                  width="26"
+                  height="26"
                   viewBox="0 0 32 32"
                   fill="none"
                   aria-hidden="true"
@@ -121,35 +121,35 @@ export function OnboardingForm() {
                     cx="16"
                     cy="16"
                     r="10"
-                    stroke="#FF6B4A"
-                    strokeWidth="2.2"
+                    stroke="#1A1A1A"
+                    strokeWidth="2.5"
                   />
-                  <circle cx="16" cy="16" r="2.5" fill="#14B8A6" />
+                  <circle cx="16" cy="16" r="2.5" fill="#1F8A70" />
                   <path
                     d="M6.5 14h19M16 18.5V26"
-                    stroke="#FF6B4A"
-                    strokeWidth="2.2"
+                    stroke="#1A1A1A"
+                    strokeWidth="2.5"
                     strokeLinecap="round"
                   />
                 </svg>
               </div>
               <span
                 className={cn(
-                  "flex h-6 w-6 items-center justify-center rounded-full border transition-colors",
+                  "flex h-6 w-6 items-center justify-center rounded-[6px] border-2 border-ink transition-colors",
                   role === "PROVIDER"
-                    ? "border-secondary bg-secondary text-secondary-foreground"
-                    : "border-border bg-surface text-transparent"
+                    ? "bg-ink text-white"
+                    : "bg-white text-transparent"
                 )}
               >
-                <Check className="h-3.5 w-3.5" strokeWidth={2} />
+                <Check className="h-3.5 w-3.5" strokeWidth={2.5} />
               </span>
             </div>
 
             <div className="space-y-1">
-              <p className="text-base font-semibold text-foreground">
+              <p className="font-heading text-lg font-bold text-ink">
                 I want to work
               </p>
-              <p className="text-sm text-foreground-secondary leading-relaxed">
+              <p className="text-sm font-medium text-ink/80 leading-relaxed">
                 Offer driving or home care services to families nearby.
               </p>
             </div>
@@ -162,8 +162,8 @@ export function OnboardingForm() {
           <Label htmlFor="phone">Phone number</Label>
           <div className="relative">
             <Phone
-              className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-foreground-muted"
-              strokeWidth={1.5}
+              className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-ink"
+              strokeWidth={2}
             />
             <Input
               id="phone"
@@ -171,7 +171,7 @@ export function OnboardingForm() {
               type="tel"
               required
               placeholder="98765 43210"
-              className="pl-10 tabular-nums"
+              className="pl-10"
             />
           </div>
         </div>
@@ -180,8 +180,8 @@ export function OnboardingForm() {
           <Label htmlFor="city">City</Label>
           <div className="relative">
             <MapPin
-              className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-foreground-muted"
-              strokeWidth={1.5}
+              className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-ink"
+              strokeWidth={2}
             />
             <Input
               id="city"
@@ -198,7 +198,7 @@ export function OnboardingForm() {
       {state.error && (
         <p
           role="alert"
-          className="rounded-xl border border-secondary/30 bg-secondary-soft px-4 py-3 text-sm text-[#A9341B]"
+          className="rounded-[10px] border-2 border-ink bg-tomato px-4 py-3 text-sm font-semibold text-white"
         >
           {state.error}
         </p>

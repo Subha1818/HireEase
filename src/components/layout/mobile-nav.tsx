@@ -17,42 +17,42 @@ export function MobileNav({ isLoggedIn }: MobileNavProps) {
       <button
         type="button"
         onClick={() => setOpen((prev) => !prev)}
-        className="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-border bg-surface text-foreground transition-colors hover:bg-surface-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/40"
+        className="inline-flex h-10 w-10 items-center justify-center rounded-[10px] border-2 border-ink bg-white text-ink shadow-[2px_2px_0_0_#1A1A1A] transition-colors hover:bg-taxi focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ink cursor-pointer"
         aria-label={open ? "Close navigation menu" : "Open navigation menu"}
         aria-expanded={open}
       >
         {open ? (
-          <X className="h-5 w-5" strokeWidth={1.5} />
+          <X className="h-5 w-5" strokeWidth={2} />
         ) : (
-          <Menu className="h-5 w-5" strokeWidth={1.5} />
+          <Menu className="h-5 w-5" strokeWidth={2} />
         )}
       </button>
 
       {open && (
-        <div className="absolute inset-x-0 top-16 z-40 border-b border-border bg-surface px-4 py-4 shadow-[0_8px_24px_rgba(31,41,55,0.08)]">
-          <nav className="flex flex-col gap-1">
+        <div className="absolute inset-x-0 top-[70px] z-40 border-b-2 border-ink bg-paper px-4 py-4 shadow-[0_4px_0_0_#1A1A1A]">
+          <nav className="flex flex-col gap-1.5">
             <Link
               href="/"
               onClick={() => setOpen(false)}
-              className="rounded-xl px-3 py-2.5 text-sm font-medium text-foreground-secondary hover:bg-surface-muted hover:text-foreground"
+              className="rounded-[10px] px-3 py-2.5 text-sm font-semibold text-ink hover:bg-sky"
             >
               Home
             </Link>
             <Link
-              href="/#how-it-works"
-              onClick={() => setOpen(false)}
-              className="rounded-xl px-3 py-2.5 text-sm font-medium text-foreground-secondary hover:bg-surface-muted hover:text-foreground"
-            >
-              How it works
-            </Link>
-            <Link
               href="/#services"
               onClick={() => setOpen(false)}
-              className="rounded-xl px-3 py-2.5 text-sm font-medium text-foreground-secondary hover:bg-surface-muted hover:text-foreground"
+              className="rounded-[10px] px-3 py-2.5 text-sm font-semibold text-ink hover:bg-sky"
             >
               Services
             </Link>
-            <div className="mt-2 pt-2 border-t border-border">
+            <Link
+              href="/#how-it-works"
+              onClick={() => setOpen(false)}
+              className="rounded-[10px] px-3 py-2.5 text-sm font-semibold text-ink hover:bg-sky"
+            >
+              How it works
+            </Link>
+            <div className="mt-2 border-t-2 border-ink pt-3">
               <Link
                 href={isLoggedIn ? "/dashboard" : "/login"}
                 onClick={() => setOpen(false)}

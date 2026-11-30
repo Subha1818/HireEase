@@ -39,9 +39,9 @@ async function ProviderProfileContent() {
       <div className="flex items-center justify-between">
         <Link
           href="/dashboard"
-          className="inline-flex items-center gap-2 text-sm font-medium text-foreground-secondary transition-colors hover:text-foreground"
+          className="inline-flex items-center gap-2 text-sm font-semibold text-ink underline-offset-4 hover:underline"
         >
-          <ArrowLeft className="h-4 w-4" strokeWidth={1.5} />
+          <ArrowLeft className="h-4 w-4" strokeWidth={2} />
           <span>Back to dashboard</span>
         </Link>
       </div>
@@ -58,13 +58,13 @@ async function ProviderProfileContent() {
 
 export default function ProviderProfilePage() {
   return (
-    <div className="min-h-screen bg-background">
-      <header className="border-b border-border bg-surface">
-        <div className="mx-auto flex h-16 max-w-4xl items-center justify-between px-4 sm:px-6 lg:px-8">
+    <div className="min-h-screen bg-paper">
+      <header className="border-b-2 border-ink bg-paper">
+        <div className="mx-auto flex h-[70px] max-w-4xl items-center justify-between px-4 sm:px-6 lg:px-8">
           <Logo />
           <Link
             href="/dashboard"
-            className="text-sm font-medium text-foreground-secondary transition-colors hover:text-foreground"
+            className="text-sm font-semibold text-ink underline-offset-4 hover:underline"
           >
             Dashboard
           </Link>
@@ -75,7 +75,7 @@ export default function ProviderProfilePage() {
         <Suspense
           fallback={
             <div className="mx-auto max-w-4xl px-4 py-10 sm:px-6 lg:px-8">
-              <Card className="p-8 text-sm text-foreground-muted">
+              <Card className="p-8 text-sm font-medium text-ink-muted">
                 Loading your profile...
               </Card>
             </div>

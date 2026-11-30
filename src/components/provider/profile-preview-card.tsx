@@ -31,22 +31,22 @@ function getVerificationBadge(status: ProviderProfile["verificationStatus"]) {
   switch (status) {
     case "VERIFIED":
       return (
-        <Badge variant="teal">
-          <ShieldCheck className="h-3.5 w-3.5" strokeWidth={1.5} />
+        <Badge variant="tram">
+          <ShieldCheck className="h-3.5 w-3.5" strokeWidth={2} />
           Verified
         </Badge>
       );
     case "REJECTED":
       return (
-        <Badge variant="secondary">
-          <ShieldAlert className="h-3.5 w-3.5" strokeWidth={1.5} />
+        <Badge variant="tomato">
+          <ShieldAlert className="h-3.5 w-3.5" strokeWidth={2} />
           Needs review
         </Badge>
       );
     default:
       return (
-        <Badge variant="yellow">
-          <Clock className="h-3.5 w-3.5" strokeWidth={1.5} />
+        <Badge variant="taxi">
+          <Clock className="h-3.5 w-3.5" strokeWidth={2} />
           Verification pending
         </Badge>
       );
@@ -67,63 +67,70 @@ export function ProfilePreviewCard({
   return (
     <Card className="overflow-hidden">
       <div
-        className={`h-2 w-full ${isDriver ? "bg-secondary" : "bg-teal"}`}
-      />
+        className={`flex items-center justify-between border-b-2 border-ink px-6 py-3 ${
+          isDriver ? "bg-tomato text-white" : "bg-sky text-ink"
+        }`}
+      >
+        <span className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wide">
+          {isDriver ? (
+            <Car className="h-4 w-4" strokeWidth={2} />
+          ) : (
+            <Home className="h-4 w-4" strokeWidth={2} />
+          )}
+          {isDriver ? "Driver Profile" : "Maid Profile"}
+        </span>
+        <span className="rounded-[6px] border-2 border-ink bg-white px-2.5 py-0.5 text-xs font-bold text-ink">
+          {profile.isAvailable ? "Available now" : "Currently paused"}
+        </span>
+      </div>
 
-      <CardHeader className="gap-5 border-b border-border pb-6">
+      <CardHeader className="gap-5 border-b-2 border-ink pb-6">
         <div className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
           <div className="flex items-start gap-4">
             <Avatar src={userImage} name={userName} size="lg" />
-            <div className="space-y-1.5">
-              <div className="flex flex-wrap items-center gap-2">
-                <h2 className="text-xl font-semibold text-foreground">
+            <div className="space-y-2">
+              <div className="flex flex-wrap items-center gap-2.5">
+                <h2 className="font-heading text-2xl font-extrabold text-ink">
                   {userName ?? "Service Provider"}
                 </h2>
-                <Badge variant={isDriver ? "secondary" : "teal"}>
-                  {isDriver ? (
-                    <Car className="h-3.5 w-3.5" strokeWidth={1.5} />
-                  ) : (
-                    <Home className="h-3.5 w-3.5" strokeWidth={1.5} />
-                  )}
-                  {isDriver ? "Driver" : "Maid"}
-                </Badge>
                 {getVerificationBadge(profile.verificationStatus)}
               </div>
 
-              <p className="text-base font-medium text-foreground-secondary">
+              <p className="text-base font-semibold text-ink-muted">
                 {profile.headline}
               </p>
             </div>
           </div>
 
-          <div className="flex items-center gap-2.5 self-start">
-            <Badge variant={profile.isAvailable ? "teal" : "neutral"}>
-              {profile.isAvailable ? "Available now" : "Currently paused"}
-            </Badge>
-            {onEdit && (
-              <Button type="button" variant="outline" size="sm" onClick={onEdit}>
-                <Pencil className="h-4 w-4" strokeWidth={1.5} />
-                <span>Edit</span>
-              </Button>
-            )}
-          </div>
+          {onEdit && (
+            <Button
+              type="button"
+              variant="secondary"
+              size="sm"
+              onClick={onEdit}
+              className="self-start"
+            >
+              <Pencil className="h-4 w-4" strokeWidth={2} />
+              <span>Edit</span>
+            </Button>
+          )}
         </div>
 
-        <div className="grid grid-cols-1 gap-3 rounded-xl border border-border bg-background p-4 sm:grid-cols-3">
+        <div className="grid grid-cols-1 gap-3 rounded-[12px] border-2 border-ink bg-paper p-4 sm:grid-cols-3">
           <div className="space-y-0.5">
-            <p className="text-xs text-foreground-muted">Expected rate</p>
-            <p className="text-base font-semibold text-foreground tabular-nums">
+            <p className="text-xs font-bold text-ink-muted">Expected rate</p>
+            <p className="font-heading text-lg font-extrabold text-ink">
               ₹{profile.rateAmount.toLocaleString("en-IN")}{" "}
-              <span className="text-sm font-normal text-foreground-secondary">
+              <span className="font-sans text-sm font-semibold text-ink-muted">
                 {RATE_UNIT_LABELS[profile.rateUnit]}
               </span>
             </p>
           </div>
 
           <div className="space-y-0.5">
-            <p className="text-xs text-foreground-muted">Experience</p>
-            <p className="flex items-center gap-1.5 text-base font-semibold text-foreground tabular-nums">
-              <Briefcase className="h-4 w-4 text-foreground-muted" strokeWidth={1.5} />
+            <p className="text-xs font-bold text-ink-muted">Experience</p>
+            <p className="flex items-center gap-1.5 font-heading text-lg font-extrabold text-ink">
+              <Briefcase className="h-4 w-4 text-ink" strokeWidth={2} />
               <span>
                 {profile.experienceYears}{" "}
                 {profile.experienceYears === 1 ? "year" : "years"}
@@ -132,9 +139,9 @@ export function ProfilePreviewCard({
           </div>
 
           <div className="space-y-0.5">
-            <p className="text-xs text-foreground-muted">Location</p>
-            <p className="flex items-center gap-1.5 text-base font-semibold text-foreground">
-              <MapPin className="h-4 w-4 shrink-0 text-foreground-muted" strokeWidth={1.5} />
+            <p className="text-xs font-bold text-ink-muted">Location</p>
+            <p className="flex items-center gap-1.5 font-heading text-lg font-extrabold text-ink">
+              <MapPin className="h-4 w-4 shrink-0 text-ink" strokeWidth={2} />
               <span className="truncate">
                 {profile.locality}, {profile.city}
               </span>
@@ -145,79 +152,87 @@ export function ProfilePreviewCard({
 
       <CardContent className="space-y-6 pt-6">
         <div className="space-y-2">
-          <h3 className="text-sm font-semibold text-foreground">About</h3>
-          <p className="text-sm leading-relaxed text-foreground-secondary whitespace-pre-line">
+          <h3 className="font-heading text-base font-bold text-ink">About</h3>
+          <p className="text-sm font-medium leading-relaxed text-ink-muted whitespace-pre-line">
             {profile.bio}
           </p>
         </div>
 
-        <div className="grid grid-cols-1 gap-6 border-t border-border pt-6 md:grid-cols-2">
+        <div className="grid grid-cols-1 gap-6 border-t-2 border-ink pt-6 md:grid-cols-2">
           <div className="space-y-3">
-            <div className="flex items-center gap-2 text-sm font-semibold text-foreground">
-              <Calendar className="h-4 w-4 text-foreground-muted" strokeWidth={1.5} />
+            <div className="flex items-center gap-2 font-heading text-sm font-bold text-ink">
+              <Calendar className="h-4 w-4 text-ink" strokeWidth={2} />
               <span>Schedule</span>
             </div>
-            <div className="flex flex-wrap gap-1.5">
+            <div className="flex flex-wrap gap-2">
               {profile.availableDays.map((day) => (
-                <Badge key={day} variant="neutral">
+                <span
+                  key={day}
+                  className="rounded-[8px] border-2 border-ink bg-paper px-2.5 py-1 text-xs font-bold text-ink"
+                >
                   {dayLabelMap.get(day) ?? day}
-                </Badge>
+                </span>
               ))}
             </div>
-            <p className="text-sm text-foreground-secondary tabular-nums">
-              Hours: {profile.availableFrom} – {profile.availableTo}
+            <p className="text-sm font-semibold text-ink">
+              Hours: {profile.availableFrom} to {profile.availableTo}
             </p>
           </div>
 
           <div className="space-y-3">
-            <div className="flex items-center gap-2 text-sm font-semibold text-foreground">
-              <Languages className="h-4 w-4 text-foreground-muted" strokeWidth={1.5} />
+            <div className="flex items-center gap-2 font-heading text-sm font-bold text-ink">
+              <Languages className="h-4 w-4 text-ink" strokeWidth={2} />
               <span>Languages spoken</span>
             </div>
-            <div className="flex flex-wrap gap-1.5">
+            <div className="flex flex-wrap gap-2">
               {profile.languages.map((lang) => (
-                <Badge key={lang} variant="default">
+                <span
+                  key={lang}
+                  className="rounded-[8px] border-2 border-ink bg-sky px-2.5 py-1 text-xs font-bold text-ink"
+                >
                   {lang}
-                </Badge>
+                </span>
               ))}
             </div>
           </div>
         </div>
 
-        <div className="border-t border-border pt-6">
+        <div className="border-t-2 border-ink pt-6">
           {isDriver ? (
             <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
               <div className="space-y-1.5">
-                <p className="text-xs font-medium text-foreground-muted">
-                  License type
-                </p>
-                <p className="text-sm font-medium text-foreground">
+                <p className="text-xs font-bold text-ink-muted">License type</p>
+                <p className="text-sm font-bold text-ink">
                   {profile.licenseType ?? "Not specified"}
                 </p>
               </div>
 
               <div className="space-y-1.5">
-                <p className="text-xs font-medium text-foreground-muted">
+                <p className="text-xs font-bold text-ink-muted">
                   Vehicle types
                 </p>
                 <div className="flex flex-wrap gap-1.5">
                   {profile.vehicleTypes.map((v) => (
-                    <Badge key={v} variant="secondary">
+                    <span
+                      key={v}
+                      className="rounded-[8px] border-2 border-ink bg-taxi px-2.5 py-1 text-xs font-bold text-ink"
+                    >
                       {v}
-                    </Badge>
+                    </span>
                   ))}
                 </div>
               </div>
 
               <div className="space-y-1.5">
-                <p className="text-xs font-medium text-foreground-muted">
-                  Transmission
-                </p>
+                <p className="text-xs font-bold text-ink-muted">Transmission</p>
                 <div className="flex flex-wrap gap-1.5">
                   {profile.transmission.map((t) => (
-                    <Badge key={t} variant="neutral">
+                    <span
+                      key={t}
+                      className="rounded-[8px] border-2 border-ink bg-white px-2.5 py-1 text-xs font-bold text-ink"
+                    >
                       {t}
-                    </Badge>
+                    </span>
                   ))}
                 </div>
               </div>
@@ -225,23 +240,26 @@ export function ProfilePreviewCard({
           ) : (
             <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
               <div className="space-y-1.5">
-                <p className="text-xs font-medium text-foreground-muted">
+                <p className="text-xs font-bold text-ink-muted">
                   Services offered
                 </p>
                 <div className="flex flex-wrap gap-1.5">
                   {profile.services.map((s) => (
-                    <Badge key={s} variant="teal">
+                    <span
+                      key={s}
+                      className="rounded-[8px] border-2 border-ink bg-tram px-2.5 py-1 text-xs font-bold text-white"
+                    >
                       {s}
-                    </Badge>
+                    </span>
                   ))}
                 </div>
               </div>
 
               <div className="space-y-1.5">
-                <p className="text-xs font-medium text-foreground-muted">
+                <p className="text-xs font-bold text-ink-muted">
                   Stay preference
                 </p>
-                <p className="text-sm font-medium text-foreground">
+                <p className="text-sm font-bold text-ink">
                   {profile.liveIn
                     ? "Open to live-in arrangement"
                     : "Daily visits only"}

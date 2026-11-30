@@ -16,7 +16,7 @@ async function NavbarActions() {
         {user ? (
           <Link
             href="/dashboard"
-            className="inline-flex items-center gap-2.5 rounded-xl border border-border bg-surface px-3 py-1.5 text-sm font-medium text-foreground transition-colors hover:bg-surface-muted"
+            className="inline-flex items-center gap-2.5 rounded-[12px] border-2 border-ink bg-white px-3 py-1.5 text-sm font-semibold text-ink shadow-[3px_3px_0_0_#1A1A1A] transition-[transform,box-shadow] duration-150 hover:-translate-x-0.5 hover:-translate-y-0.5 hover:shadow-[5px_5px_0_0_#1A1A1A]"
           >
             <Avatar src={user.image} name={user.name} size="sm" />
             <span>Dashboard</span>
@@ -44,8 +44,8 @@ function NavbarActionsFallback() {
 
 export function Navbar() {
   return (
-    <header className="sticky top-0 z-30 border-b border-border bg-background/95 backdrop-blur-sm">
-      <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-4 sm:px-6 lg:px-8">
+    <header className="sticky top-0 z-30 border-b-2 border-ink bg-paper">
+      <div className="mx-auto flex h-[70px] max-w-6xl items-center justify-between px-4 sm:px-6 lg:px-8">
         <Logo />
 
         <nav
@@ -54,21 +54,21 @@ export function Navbar() {
         >
           <Link
             href="/"
-            className="text-sm font-medium text-foreground-secondary transition-colors hover:text-foreground"
+            className="text-sm font-semibold text-ink underline-offset-4 hover:underline"
           >
             Home
           </Link>
           <Link
-            href="/#how-it-works"
-            className="text-sm font-medium text-foreground-secondary transition-colors hover:text-foreground"
-          >
-            How it works
-          </Link>
-          <Link
             href="/#services"
-            className="text-sm font-medium text-foreground-secondary transition-colors hover:text-foreground"
+            className="text-sm font-semibold text-ink underline-offset-4 hover:underline"
           >
             Services
+          </Link>
+          <Link
+            href="/#how-it-works"
+            className="text-sm font-semibold text-ink underline-offset-4 hover:underline"
+          >
+            How it works
           </Link>
         </nav>
 

@@ -1,95 +1,84 @@
 import { Car, Check, Home } from "lucide-react";
-import {
-  Card,
-  CardContent,
-  CardDescription,
-  CardHeader,
-  CardTitle,
-} from "@/components/ui/card";
-
-const services = [
-  {
-    title: "Drivers",
-    description:
-      "Experienced personal drivers for daily office commutes, school drops, and weekend errands.",
-    icon: Car,
-    iconBg: "bg-secondary-soft text-[#C94426]",
-    accentBar: "bg-secondary",
-    points: [
-      "Full-time, part-time, and shift-based availability",
-      "Familiar with city routes and highway driving",
-      "Direct phone coordination once matched",
-    ],
-  },
-  {
-    title: "Maids",
-    description:
-      "Dependable domestic helpers for daily housekeeping, kitchen prep, and laundry care.",
-    icon: Home,
-    iconBg: "bg-teal-soft text-[#0D7C70]",
-    accentBar: "bg-teal",
-    points: [
-      "Morning, evening, or full-day household support",
-      "Clear task preferences and neighborhood proximity",
-      "Consistent schedules built around your home",
-    ],
-  },
-];
 
 export function Services() {
   return (
-    <section
-      id="services"
-      className="mx-auto w-full max-w-6xl px-4 py-14 sm:px-6 sm:py-20 lg:px-8"
-    >
-      <div className="max-w-2xl space-y-2">
-        <h2 className="text-2xl font-semibold tracking-tight text-foreground sm:text-3xl">
-          Services built for everyday homes
-        </h2>
-        <p className="text-base text-foreground-secondary">
-          Two focused categories so you can find the right person without
-          sifting through clutter.
-        </p>
-      </div>
+    <section id="services" className="border-b-2 border-ink bg-taxi">
+      <div className="mx-auto w-full max-w-6xl px-4 py-14 sm:px-6 sm:py-20 lg:px-8">
+        <div className="max-w-2xl space-y-2">
+          <h2 className="font-heading text-3xl font-extrabold text-ink sm:text-4xl">
+            Two services, done properly
+          </h2>
+          <p className="text-base font-medium text-ink/85">
+            Hire for your daily commute or your home routine without sifting
+            through unrelated listings.
+          </p>
+        </div>
 
-      <div className="mt-8 grid grid-cols-1 gap-6 md:grid-cols-2">
-        {services.map((service) => {
-          const Icon = service.icon;
-          return (
-            <Card key={service.title} className="overflow-hidden">
-              <div className={`h-1.5 w-full ${service.accentBar}`} />
-              <CardHeader className="space-y-4">
-                <div
-                  className={`flex h-12 w-12 items-center justify-center rounded-xl ${service.iconBg}`}
-                >
-                  <Icon className="h-6 w-6" strokeWidth={1.5} />
-                </div>
-                <div className="space-y-1.5">
-                  <CardTitle className="text-xl">{service.title}</CardTitle>
-                  <CardDescription className="text-sm sm:text-base">
-                    {service.description}
-                  </CardDescription>
-                </div>
-              </CardHeader>
-              <CardContent>
-                <ul className="space-y-2.5 border-t border-border pt-4">
-                  {service.points.map((point) => (
-                    <li
-                      key={point}
-                      className="flex items-start gap-2.5 text-sm text-foreground-secondary"
-                    >
-                      <Check
-                        className="mt-0.5 h-4 w-4 shrink-0 text-primary"
-                        strokeWidth={1.5}
-                      />
-                      <span>{point}</span>
-                    </li>
-                  ))}
-                </ul>
-              </CardContent>
-            </Card>
-          );
-        })}
+        <div className="mt-8 grid grid-cols-1 gap-6 lg:grid-cols-12">
+          {/* Larger block: Drivers (Tomato) */}
+          <div className="flex flex-col justify-between rounded-[14px] border-2 border-ink bg-tomato p-7 text-white shadow-[5px_5px_0_0_#1A1A1A] lg:col-span-7 sm:p-8">
+            <div className="space-y-4">
+              <div className="inline-flex items-center gap-2 rounded-[8px] border-2 border-ink bg-white px-3 py-1.5 text-xs font-bold text-ink shadow-[2px_2px_0_0_#1A1A1A]">
+                <Car className="h-4 w-4" strokeWidth={2} />
+                <span>Personal Drivers</span>
+              </div>
+
+              <h3 className="font-heading text-2xl font-extrabold sm:text-3xl">
+                Daily office runs, school drops, and weekend highway trips
+              </h3>
+
+              <p className="max-w-xl text-sm font-medium leading-relaxed text-white/95 sm:text-base">
+                Browse drivers who know your city roads, drive both manual and
+                automatic cars, and fit your family timings.
+              </p>
+            </div>
+
+            <ul className="mt-6 space-y-2.5 border-t-2 border-ink/25 pt-5 text-sm font-semibold">
+              <li className="flex items-center gap-2.5">
+                <Check className="h-4 w-4 shrink-0" strokeWidth={2.5} />
+                <span>Hourly, full-day, or monthly hiring</span>
+              </li>
+              <li className="flex items-center gap-2.5">
+                <Check className="h-4 w-4 shrink-0" strokeWidth={2.5} />
+                <span>Hatchback, Sedan, SUV, and MUV experience</span>
+              </li>
+              <li className="flex items-center gap-2.5">
+                <Check className="h-4 w-4 shrink-0" strokeWidth={2.5} />
+                <span>Direct phone coordination once matched</span>
+              </li>
+            </ul>
+          </div>
+
+          {/* Smaller block: Maids (Sky) */}
+          <div className="flex flex-col justify-between rounded-[14px] border-2 border-ink bg-sky p-7 text-ink shadow-[5px_5px_0_0_#1A1A1A] lg:col-span-5 sm:p-8">
+            <div className="space-y-4">
+              <div className="inline-flex items-center gap-2 rounded-[8px] border-2 border-ink bg-white px-3 py-1.5 text-xs font-bold text-ink shadow-[2px_2px_0_0_#1A1A1A]">
+                <Home className="h-4 w-4" strokeWidth={2} />
+                <span>Home Maids</span>
+              </div>
+
+              <h3 className="font-heading text-2xl font-extrabold sm:text-3xl">
+                Cooking, cleaning, and steady home care
+              </h3>
+
+              <p className="text-sm font-medium leading-relaxed text-ink/85 sm:text-base">
+                Find helpers for morning kitchen prep, housekeeping, laundry,
+                babysitting, or elder care in your locality.
+              </p>
+            </div>
+
+            <ul className="mt-6 space-y-2.5 border-t-2 border-ink/20 pt-5 text-sm font-semibold">
+              <li className="flex items-center gap-2.5">
+                <Check className="h-4 w-4 shrink-0" strokeWidth={2.5} />
+                <span>Morning, evening, or live-in options</span>
+              </li>
+              <li className="flex items-center gap-2.5">
+                <Check className="h-4 w-4 shrink-0" strokeWidth={2.5} />
+                <span>Clear language and locality details</span>
+              </li>
+            </ul>
+          </div>
+        </div>
       </div>
     </section>
   );

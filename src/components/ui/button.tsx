@@ -3,17 +3,18 @@ import { cva, type VariantProps } from "class-variance-authority";
 import { cn } from "@/lib/utils";
 
 const buttonVariants = cva(
-  "inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-xl text-sm font-medium transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/40 focus-visible:ring-offset-2 focus-visible:ring-offset-background disabled:pointer-events-none disabled:opacity-50 cursor-pointer active:scale-[0.99]",
+  "inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-[12px] border-2 border-ink text-sm font-semibold transition-[transform,box-shadow,background-color] duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ink focus-visible:ring-offset-2 focus-visible:ring-offset-paper disabled:pointer-events-none disabled:opacity-50 cursor-pointer shadow-[3px_3px_0_0_#1A1A1A] hover:-translate-x-0.5 hover:-translate-y-0.5 hover:shadow-[5px_5px_0_0_#1A1A1A] active:translate-x-[3px] active:translate-y-[3px] active:shadow-none",
   {
     variants: {
       variant: {
-        default: "bg-primary text-primary-foreground hover:bg-primary-hover",
-        secondary:
-          "bg-secondary text-secondary-foreground hover:bg-secondary/90",
-        outline:
-          "border border-border bg-surface text-foreground hover:bg-surface-muted",
-        ghost: "text-foreground-secondary hover:bg-surface-muted hover:text-foreground",
-        link: "text-primary underline-offset-4 hover:underline",
+        default: "bg-taxi text-ink",
+        secondary: "bg-white text-ink",
+        outline: "bg-white text-ink",
+        tomato: "bg-tomato text-white",
+        tram: "bg-tram text-white",
+        ghost:
+          "border-transparent bg-transparent text-ink shadow-none hover:translate-x-0 hover:translate-y-0 hover:bg-sky/50 hover:shadow-none active:translate-x-0 active:translate-y-0",
+        link: "border-transparent bg-transparent text-ink underline underline-offset-4 shadow-none hover:translate-x-0 hover:translate-y-0 hover:shadow-none active:translate-x-0 active:translate-y-0",
       },
       size: {
         default: "h-11 px-5 py-2.5",
