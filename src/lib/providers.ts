@@ -182,6 +182,7 @@ export async function getProviders(
       OR: [
         { headline: { contains: filters.q, mode: "insensitive" } },
         { bio: { contains: filters.q, mode: "insensitive" } },
+        { city: { contains: filters.q, mode: "insensitive" } },
         { locality: { contains: filters.q, mode: "insensitive" } },
         { user: { name: { contains: filters.q, mode: "insensitive" } } },
       ],
