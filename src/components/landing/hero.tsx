@@ -24,7 +24,7 @@ export function Hero() {
             </p>
 
             <div className="flex flex-col gap-3.5 pt-2 sm:flex-row sm:items-center">
-              <Link href="/login">
+              <Link href="/providers">
                 <Button size="lg" className="w-full sm:w-auto">
                   <span>Hire Someone</span>
                   <ArrowRight className="h-4 w-4" strokeWidth={2.5} />

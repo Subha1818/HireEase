@@ -80,6 +80,9 @@ model ProviderProfile {
   updatedAt DateTime @updatedAt
 
   @@index([type, city])
+  @@index([verificationStatus])
+  @@index([isAvailable])
+  @@index([rateUnit, rateAmount])
 }
 
 model Account {

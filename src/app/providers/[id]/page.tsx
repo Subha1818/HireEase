@@ -1,0 +1,337 @@
+import { Suspense } from "react";
+import type { Metadata } from "next";
+import Link from "next/link";
+import { notFound } from "next/navigation";
+import {
+  ArrowLeft,
+  Briefcase,
+  Calendar,
+  Car,
+  Clock,
+  Home,
+  Languages,
+  Lock,
+  MapPin,
+} from "lucide-react";
+import { auth } from "@/auth";
+import { getProviderById } from "@/lib/providers";
+import { RATE_UNIT_LABELS } from "@/lib/validations/provider-profile";
+import { Footer } from "@/components/layout/footer";
+import { Navbar } from "@/components/layout/navbar";
+import { AvailabilityDays } from "@/components/providers/availability-days";
+import { VerificationBadge } from "@/components/providers/verification-badge";
+import { Avatar } from "@/components/ui/avatar";
+import { Button } from "@/components/ui/button";
+import { Card, CardContent, CardHeader } from "@/components/ui/card";
+
+interface ProviderDetailPageProps {
+  params: Promise<{ id: string }>;
+}
+
+export async function generateMetadata({
+  params,
+}: ProviderDetailPageProps): Promise<Metadata> {
+  const { id } = await params;
+  const provider = await getProviderById(id);
+
+  if (!provider) {
+    return {
+      title: "Provider not found | HireEase",
+      description: "The requested provider profile could not be found.",
+    };
+  }
+
+  const roleLabel = provider.type === "DRIVER" ? "Driver" : "Maid";
+  const name = provider.user.name ?? "Service Provider";
+
+  return {
+    title: `${name} | ${roleLabel} in ${provider.locality}, ${provider.city} | HireEase`,
+    description: provider.headline,
+  };
+}
+
+async function RequestToHireButton({ providerId }: { providerId: string }) {
+  const session = await auth();
+  const user = session?.user;
+
+  if (!user) {
+    return (
+      <Link href={`/login?callbackUrl=${encodeURIComponent(`/providers/${providerId}`)}`}>
+        <Button size="lg">Request to hire</Button>
+      </Link>
+    );
+  }
+
+  if (user.role === "HIRER") {
+    return (
+      <Button type="button" size="lg" disabled title="Bookings arrive in Stage 4">
+        Coming soon
+      </Button>
+    );
+  }
+
+  return null;
+}
+
+async function ProviderDetailContent({
+  params,
+}: {
+  params: Promise<{ id: string }>;
+}) {
+  const { id } = await params;
+  const provider = await getProviderById(id);
+
+  if (!provider || provider.verificationStatus === "REJECTED") {
+    notFound();
+  }
+
+  const isDriver = provider.type === "DRIVER";
+  const displayName = provider.user.name ?? "Service Provider";
+
+  return (
+    <div className="mx-auto w-full max-w-4xl space-y-6 px-4 py-10 sm:px-6 lg:px-8">
+      <div>
+        <Link
+          href="/providers"
+          className="inline-flex items-center gap-2 text-sm font-semibold text-ink underline-offset-4 hover:underline"
+        >
+          <ArrowLeft className="h-4 w-4" strokeWidth={2} />
+          <span>Back to all providers</span>
+        </Link>
+      </div>
+
+      <Card className="overflow-hidden">
+        <div
+          className={`flex items-center justify-between border-b-2 border-ink px-6 py-3 ${
+            isDriver ? "bg-tomato text-white" : "bg-sky text-ink"
+          }`}
+        >
+          <span className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wide">
+            {isDriver ? (
+              <Car className="h-4 w-4" strokeWidth={2} />
+            ) : (
+              <Home className="h-4 w-4" strokeWidth={2} />
+            )}
+            {isDriver ? "Personal Driver" : "Home Maid"}
+          </span>
+
+          <span className="rounded-[6px] border-2 border-ink bg-white px-2.5 py-0.5 text-xs font-bold text-ink">
+            {provider.isAvailable ? "Available now" : "Currently paused"}
+          </span>
+        </div>
+
+        <CardHeader className="gap-5 border-b-2 border-ink pb-6">
+          <div className="flex flex-col gap-5 sm:flex-row sm:items-start sm:justify-between">
+            <div className="flex items-start gap-4">
+              <Avatar
+                src={provider.user.image}
+                name={displayName}
+                size="lg"
+              />
+              <div className="space-y-2">
+                <div className="flex flex-wrap items-center gap-2.5">
+                  <h1 className="font-heading text-2xl font-extrabold text-ink sm:text-3xl">
+                    {displayName}
+                  </h1>
+                  <VerificationBadge status={provider.verificationStatus} />
+                </div>
+                <p className="text-base font-semibold text-ink-muted">
+                  {provider.headline}
+                </p>
+              </div>
+            </div>
+
+            <div className="shrink-0">
+              <Suspense fallback={null}>
+                <RequestToHireButton providerId={provider.id} />
+              </Suspense>
+            </div>
+          </div>
+
+          <div className="grid grid-cols-1 gap-3 rounded-[12px] border-2 border-ink bg-paper p-4 sm:grid-cols-3">
+            <div className="space-y-0.5">
+              <p className="text-xs font-bold text-ink-muted">Expected rate</p>
+              <p className="font-heading text-xl font-extrabold text-ink">
+                ₹{provider.rateAmount.toLocaleString("en-IN")}{" "}
+                <span className="font-sans text-sm font-semibold text-ink-muted">
+                  {RATE_UNIT_LABELS[provider.rateUnit]}
+                </span>
+              </p>
+            </div>
+
+            <div className="space-y-0.5">
+              <p className="text-xs font-bold text-ink-muted">Experience</p>
+              <p className="flex items-center gap-1.5 font-heading text-xl font-extrabold text-ink">
+                <Briefcase className="h-4 w-4 text-ink" strokeWidth={2} />
+                <span>
+                  {provider.experienceYears}{" "}
+                  {provider.experienceYears === 1 ? "year" : "years"}
+                </span>
+              </p>
+            </div>
+
+            <div className="space-y-0.5">
+              <p className="text-xs font-bold text-ink-muted">Location</p>
+              <p className="flex items-center gap-1.5 font-heading text-xl font-extrabold text-ink">
+                <MapPin className="h-4 w-4 shrink-0 text-ink" strokeWidth={2} />
+                <span className="truncate">
+                  {provider.locality}, {provider.city}
+                </span>
+              </p>
+            </div>
+          </div>
+        </CardHeader>
+
+        <CardContent className="space-y-6 pt-6">
+          <div className="space-y-2">
+            <h2 className="font-heading text-lg font-bold text-ink">About</h2>
+            <p className="text-sm font-medium leading-relaxed text-ink-muted whitespace-pre-line sm:text-base">
+              {provider.bio}
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 gap-6 border-t-2 border-ink pt-6 md:grid-cols-2">
+            <div className="space-y-3">
+              <div className="flex items-center gap-2 font-heading text-sm font-bold text-ink">
+                <Calendar className="h-4 w-4 text-ink" strokeWidth={2} />
+                <span>Weekly availability</span>
+              </div>
+              <AvailabilityDays availableDays={provider.availableDays} />
+              <p className="inline-flex items-center gap-1.5 text-sm font-semibold text-ink">
+                <Clock className="h-4 w-4 text-ink" strokeWidth={2} />
+                <span>
+                  {provider.availableFrom} to {provider.availableTo}
+                </span>
+              </p>
+            </div>
+
+            <div className="space-y-3">
+              <div className="flex items-center gap-2 font-heading text-sm font-bold text-ink">
+                <Languages className="h-4 w-4 text-ink" strokeWidth={2} />
+                <span>Languages spoken</span>
+              </div>
+              <div className="flex flex-wrap gap-2">
+                {provider.languages.map((lang) => (
+                  <span
+                    key={lang}
+                    className="rounded-[8px] border-2 border-ink bg-sky px-2.5 py-1 text-xs font-bold text-ink"
+                  >
+                    {lang}
+                  </span>
+                ))}
+              </div>
+            </div>
+          </div>
+
+          <div className="border-t-2 border-ink pt-6">
+            {isDriver ? (
+              <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
+                <div className="space-y-1.5">
+                  <p className="text-xs font-bold text-ink-muted">
+                    License type
+                  </p>
+                  <p className="text-sm font-bold text-ink">
+                    {provider.licenseType ?? "Not specified"}
+                  </p>
+                </div>
+
+                <div className="space-y-1.5">
+                  <p className="text-xs font-bold text-ink-muted">
+                    Vehicle types
+                  </p>
+                  <div className="flex flex-wrap gap-1.5">
+                    {provider.vehicleTypes.map((v) => (
+                      <span
+                        key={v}
+                        className="rounded-[8px] border-2 border-ink bg-taxi px-2.5 py-1 text-xs font-bold text-ink"
+                      >
+                        {v}
+                      </span>
+                    ))}
+                  </div>
+                </div>
+
+                <div className="space-y-1.5">
+                  <p className="text-xs font-bold text-ink-muted">
+                    Transmission
+                  </p>
+                  <div className="flex flex-wrap gap-1.5">
+                    {provider.transmission.map((t) => (
+                      <span
+                        key={t}
+                        className="rounded-[8px] border-2 border-ink bg-white px-2.5 py-1 text-xs font-bold text-ink"
+                      >
+                        {t}
+                      </span>
+                    ))}
+                  </div>
+                </div>
+              </div>
+            ) : (
+              <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+                <div className="space-y-1.5">
+                  <p className="text-xs font-bold text-ink-muted">
+                    Services offered
+                  </p>
+                  <div className="flex flex-wrap gap-1.5">
+                    {provider.services.map((s) => (
+                      <span
+                        key={s}
+                        className="rounded-[8px] border-2 border-ink bg-tram px-2.5 py-1 text-xs font-bold text-white"
+                      >
+                        {s}
+                      </span>
+                    ))}
+                  </div>
+                </div>
+
+                <div className="space-y-1.5">
+                  <p className="text-xs font-bold text-ink-muted">
+                    Stay preference
+                  </p>
+                  <p className="text-sm font-bold text-ink">
+                    {provider.liveIn
+                      ? "Open to live-in arrangement"
+                      : "Daily visits only"}
+                  </p>
+                </div>
+              </div>
+            )}
+          </div>
+
+          <div className="flex items-start gap-3 rounded-[10px] border-2 border-ink bg-paper px-4 py-3 text-sm font-medium text-ink">
+            <Lock className="mt-0.5 h-4 w-4 shrink-0 text-ink" strokeWidth={2} />
+            <p>
+              Phone number and email are kept private and shared only after a
+              booking request is accepted.
+            </p>
+          </div>
+        </CardContent>
+      </Card>
+    </div>
+  );
+}
+
+export default function ProviderDetailPage({
+  params,
+}: ProviderDetailPageProps) {
+  return (
+    <div className="flex min-h-screen flex-col bg-paper">
+      <Navbar />
+      <main className="flex-1">
+        <Suspense
+          fallback={
+            <div className="mx-auto max-w-4xl px-4 py-10 sm:px-6 lg:px-8">
+              <Card className="p-8 text-sm font-medium text-ink-muted">
+                Loading provider profile...
+              </Card>
+            </div>
+          }
+        >
+          <ProviderDetailContent params={params} />
+        </Suspense>
+      </main>
+      <Footer />
+    </div>
+  );
+}

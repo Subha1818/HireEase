@@ -39,6 +39,13 @@ export function MobileNav({ isLoggedIn }: MobileNavProps) {
               Home
             </Link>
             <Link
+              href="/providers"
+              onClick={() => setOpen(false)}
+              className="rounded-[10px] px-3 py-2.5 text-sm font-semibold text-ink hover:bg-sky"
+            >
+              Find Providers
+            </Link>
+            <Link
               href="/#services"
               onClick={() => setOpen(false)}
               className="rounded-[10px] px-3 py-2.5 text-sm font-semibold text-ink hover:bg-sky"

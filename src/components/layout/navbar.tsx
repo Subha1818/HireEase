@@ -59,6 +59,12 @@ export function Navbar() {
             Home
           </Link>
           <Link
+            href="/providers"
+            className="text-sm font-semibold text-ink underline-offset-4 hover:underline"
+          >
+            Find Providers
+          </Link>
+          <Link
             href="/#services"
             className="text-sm font-semibold text-ink underline-offset-4 hover:underline"
           >

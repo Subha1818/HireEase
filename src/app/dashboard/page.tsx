@@ -8,6 +8,7 @@ import {
   LogOut,
   MapPin,
   Phone,
+  Search,
   UserCheck,
 } from "lucide-react";
 import { auth } from "@/auth";
@@ -167,6 +168,31 @@ async function DashboardContent() {
                   <span>{dbUser.phone}</span>
                 </div>
               )}
+            </div>
+          )}
+
+          {role === "HIRER" && (
+            <div className="flex flex-col gap-3 rounded-[12px] border-2 border-ink bg-sky p-4 sm:flex-row sm:items-center sm:justify-between">
+              <div className="flex items-center gap-3">
+                <div className="flex h-10 w-10 items-center justify-center rounded-[10px] border-2 border-ink bg-white text-ink">
+                  <Search className="h-5 w-5" strokeWidth={2} />
+                </div>
+                <div>
+                  <p className="font-heading text-base font-bold text-ink">
+                    Find a driver or maid
+                  </p>
+                  <p className="text-xs font-semibold text-ink/80">
+                    Browse verified profiles in your city by rate and timings.
+                  </p>
+                </div>
+              </div>
+
+              <Link href="/providers">
+                <Button size="sm">
+                  <span>Browse providers</span>
+                  <ArrowRight className="h-4 w-4" strokeWidth={2} />
+                </Button>
+              </Link>
             </div>
           )}
 

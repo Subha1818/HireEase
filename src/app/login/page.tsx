@@ -1,3 +1,4 @@
+import { Suspense } from "react";
 import Link from "next/link";
 import { ShieldCheck } from "lucide-react";
 import { signInWithGoogle } from "@/actions/auth";
@@ -11,7 +12,21 @@ import {
   CardTitle,
 } from "@/components/ui/card";
 
-export default function LoginPage() {
+interface LoginPageProps {
+  searchParams: Promise<{ callbackUrl?: string }>;
+}
+
+async function LoginCardAction({
+  searchParams,
+}: {
+  searchParams: Promise<{ callbackUrl?: string }>;
+}) {
+  const { callbackUrl } = await searchParams;
+  const boundAction = signInWithGoogle.bind(null, callbackUrl);
+  return <GoogleSignInButton action={boundAction} />;
+}
+
+export default function LoginPage({ searchParams }: LoginPageProps) {
   return (
     <main className="flex min-h-screen flex-col items-center justify-center bg-paper px-4 py-12">
       <div className="w-full max-w-md space-y-6">
@@ -21,7 +36,7 @@ export default function LoginPage() {
 
         <Card className="overflow-hidden">
           <div className="border-b-2 border-ink bg-sky px-6 py-4">
-            <span className="inline-block -rotate-1 rounded-[6px] border-2 border-ink bg-taxi px-2.5 py-0.5 text-xs font-bold text-ink shadow-[2px_2px_0_0_#1A1A1A]">
+            <span className="inline-block -rotate-1 rounded-[6px] border-2 border-ink bg-taxi px-2.5 py-0.5 text-xs font-bold text-ink shadow-poster-sm">
               Quick sign-in
             </span>
           </div>
@@ -36,7 +51,15 @@ export default function LoginPage() {
           </CardHeader>
 
           <CardContent className="space-y-5 pb-8">
-            <GoogleSignInButton action={signInWithGoogle} />
+            <Suspense
+              fallback={
+                <GoogleSignInButton
+                  action={signInWithGoogle.bind(null, undefined)}
+                />
+              }
+            >
+              <LoginCardAction searchParams={searchParams} />
+            </Suspense>
 
             <div className="flex items-start gap-3 rounded-[10px] border-2 border-ink bg-paper px-4 py-3 text-sm font-medium text-ink">
               <ShieldCheck
