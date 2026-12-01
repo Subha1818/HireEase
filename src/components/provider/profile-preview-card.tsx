@@ -68,7 +68,7 @@ export function ProfilePreviewCard({
     <Card className="overflow-hidden">
       <div
         className={`flex items-center justify-between border-b border-border px-6 py-3 ${
-          isDriver ? "bg-danger-soft text-danger" : "bg-surface text-ink"
+          isDriver ? "bg-danger-soft text-danger" : "bg-canvas text-ink"
         }`}
       >
         <span className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wide">
@@ -116,7 +116,7 @@ export function ProfilePreviewCard({
           )}
         </div>
 
-        <div className="grid grid-cols-1 gap-3 rounded-2xl border border-border bg-surface p-4 sm:grid-cols-3">
+        <div className="grid grid-cols-1 gap-3 rounded-2xl border border-border bg-canvas p-4 sm:grid-cols-3">
           <div className="space-y-0.5">
             <p className="text-xs font-bold text-muted-foreground">Expected rate</p>
             <p className="font-semibold text-lg font-extrabold text-ink">
@@ -168,7 +168,7 @@ export function ProfilePreviewCard({
               {profile.availableDays.map((day) => (
                 <span
                   key={day}
-                  className="rounded-full border border-border bg-surface px-2.5 py-1 text-xs font-bold text-ink"
+                  className="rounded-full border border-border bg-canvas px-2.5 py-1 text-xs font-bold text-ink"
                 >
                   {dayLabelMap.get(day) ?? day}
                 </span>
@@ -188,7 +188,7 @@ export function ProfilePreviewCard({
               {profile.languages.map((lang) => (
                 <span
                   key={lang}
-                  className="rounded-full border border-border bg-surface px-2.5 py-1 text-xs font-bold text-ink"
+                  className="rounded-full border border-border bg-canvas px-2.5 py-1 text-xs font-bold text-ink"
                 >
                   {lang}
                 </span>

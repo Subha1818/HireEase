@@ -18,7 +18,7 @@ export default function ProvidersError({
   }, [error]);
 
   return (
-    <main className="flex min-h-screen items-center justify-center bg-surface px-4 py-12">
+    <main className="flex min-h-screen items-center justify-center bg-canvas px-4 py-12">
       <Card className="max-w-md space-y-4 p-8 text-center">
         <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-2xl border border-border bg-danger-soft text-danger">
           <AlertTriangle className="h-6 w-6" strokeWidth={2} />

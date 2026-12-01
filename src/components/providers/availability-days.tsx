@@ -26,7 +26,7 @@ export function AvailabilityDays({
               compact ? "px-2 py-0.5" : "px-2.5 py-1",
               isActive
                 ? "bg-lime text-ink"
-                : "bg-surface text-muted-foreground opacity-50"
+                : "bg-canvas text-muted-foreground opacity-50"
             )}
           >
             {day.label}

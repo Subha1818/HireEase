@@ -173,7 +173,7 @@ export function BookingRequestForm({
 
   return (
     <Card className="overflow-hidden">
-      <CardHeader className="border-b border-border bg-surface">
+      <CardHeader className="border-b border-border bg-canvas">
         <CardTitle className="font-semibold text-2xl font-extrabold">
           Send a hire request
         </CardTitle>
@@ -201,7 +201,7 @@ export function BookingRequestForm({
                     "h-11 rounded-2xl border border-border text-sm font-bold transition-colors cursor-pointer",
                     engagement === opt.value
                       ? "bg-lime text-ink"
-                      : "bg-white text-ink hover:bg-surface"
+                      : "bg-white text-ink hover:bg-canvas"
                   )}
                 >
                   {opt.label}
@@ -251,10 +251,10 @@ export function BookingRequestForm({
                     className={cn(
                       "rounded-full border border-border px-3.5 py-2 text-xs font-bold transition-colors",
                       !isProviderAvailable
-                        ? "cursor-not-allowed bg-surface text-muted-foreground opacity-40"
+                        ? "cursor-not-allowed bg-canvas text-muted-foreground opacity-40"
                         : active
                         ? "cursor-pointer bg-lime text-ink"
-                        : "cursor-pointer bg-white text-ink hover:bg-surface"
+                        : "cursor-pointer bg-white text-ink hover:bg-canvas"
                     )}
                   >
                     {day.label}
@@ -359,7 +359,7 @@ export function BookingRequestForm({
             )}
           </div>
 
-          <div className="rounded-2xl border border-border bg-surface p-4">
+          <div className="rounded-2xl border border-border bg-canvas p-4">
             <p className="text-xs font-bold text-muted-foreground">
               Estimated cost (informational only, no online payment)
             </p>

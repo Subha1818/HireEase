@@ -1,7 +1,33 @@
 import type { Prisma, Role, VerificationStatus } from "@prisma/client";
 import { prisma } from "@/lib/prisma";
 
+function buildLast7DaysBuckets(dates: Date[]): number[] {
+  const now = new Date();
+  const startOfToday = new Date(
+    Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate())
+  );
+  const buckets = Array.from({ length: 7 }, () => 0);
+
+  for (const d of dates) {
+    const dayStart = new Date(
+      Date.UTC(d.getUTCFullYear(), d.getUTCMonth(), d.getUTCDate())
+    );
+    const diffDays = Math.round(
+      (startOfToday.getTime() - dayStart.getTime()) / (1000 * 60 * 60 * 24)
+    );
+    const idx = 6 - diffDays;
+    if (idx >= 0 && idx < 7) {
+      buckets[idx] += 1;
+    }
+  }
+  return buckets;
+}
+
 export async function getAdminOverviewStats() {
+  const sevenDaysAgo = new Date();
+  sevenDaysAgo.setUTCDate(sevenDaysAgo.getUTCDate() - 6);
+  sevenDaysAgo.setUTCHours(0, 0, 0, 0);
+
   const [
     totalUsers,
     totalProviders,
@@ -11,6 +37,11 @@ export async function getAdminOverviewStats() {
     completedBookings,
     ratingAgg,
     pendingProviders,
+    recentUserDates,
+    recentProviderDates,
+    recentBookingDates,
+    recentPendingDates,
+    bookingStatusGroups,
   ] = await Promise.all([
     prisma.user.count(),
     prisma.providerProfile.count(),
@@ -41,7 +72,41 @@ export async function getAdminOverviewStats() {
         },
       },
     }),
+    prisma.user.findMany({
+      where: { createdAt: { gte: sevenDaysAgo } },
+      select: { createdAt: true },
+    }),
+    prisma.providerProfile.findMany({
+      where: { createdAt: { gte: sevenDaysAgo } },
+      select: { createdAt: true },
+    }),
+    prisma.booking.findMany({
+      where: { createdAt: { gte: sevenDaysAgo } },
+      select: { createdAt: true },
+    }),
+    prisma.providerProfile.findMany({
+      where: {
+        verificationStatus: "PENDING",
+        createdAt: { gte: sevenDaysAgo },
+      },
+      select: { createdAt: true },
+    }),
+    prisma.booking.groupBy({
+      by: ["status"],
+      _count: { status: true },
+    }),
   ]);
+
+  const bookingStatusCounts = {
+    PENDING: 0,
+    ACCEPTED: 0,
+    COMPLETED: 0,
+    REJECTED: 0,
+    CANCELLED: 0,
+  };
+  for (const row of bookingStatusGroups) {
+    bookingStatusCounts[row.status] = row._count.status;
+  }
 
   return {
     totalUsers,
@@ -55,6 +120,17 @@ export async function getAdminOverviewStats() {
       : 0,
     platformRatingCount: ratingAgg._count.rating,
     pendingProviders,
+    usersSparkline: buildLast7DaysBuckets(recentUserDates.map((r) => r.createdAt)),
+    providersSparkline: buildLast7DaysBuckets(
+      recentProviderDates.map((r) => r.createdAt)
+    ),
+    bookingsSparkline: buildLast7DaysBuckets(
+      recentBookingDates.map((r) => r.createdAt)
+    ),
+    pendingSparkline: buildLast7DaysBuckets(
+      recentPendingDates.map((r) => r.createdAt)
+    ),
+    bookingStatusCounts,
   };
 }
 
@@ -79,18 +155,9 @@ export async function getAdminProviders(
     prisma.providerProfile.findMany({
       where,
       orderBy: { createdAt: "desc" },
-      select: {
-        id: true,
-        type: true,
-        city: true,
-        locality: true,
-        experienceYears: true,
-        rateAmount: true,
-        rateUnit: true,
-        verificationStatus: true,
-        createdAt: true,
+      include: {
         user: {
-          select: { name: true, image: true, email: true },
+          select: { name: true, image: true, email: true, phone: true },
         },
       },
     }),
@@ -217,6 +284,7 @@ export async function getAdminUsers(
       id: true,
       name: true,
       email: true,
+      image: true,
       role: true,
       city: true,
       createdAt: true,

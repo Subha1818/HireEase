@@ -2,6 +2,7 @@
 
 import { useState, useTransition } from "react";
 import { useRouter } from "next/navigation";
+import { AnimatePresence, motion } from "motion/react";
 import { toggleProviderAvailability } from "@/actions/provider-profile";
 import { cn } from "@/lib/utils";
 
@@ -36,22 +37,49 @@ export function AvailabilityToggle({
       setToast({
         type: "success",
         message: next
-          ? "You are now marked as available for new requests."
-          : "Your profile is now paused.",
+          ? "You are now visible to hirers."
+          : "Your profile is now hidden from search.",
       });
       router.refresh();
     });
   }
 
   return (
-    <div className="space-y-2">
-      <div className="flex items-center justify-between gap-4 rounded-2xl border border-border bg-white p-4">
-        <div className="space-y-0.5">
-          <p className="font-semibold text-sm font-bold text-ink">
-            {available ? "Available for new requests" : "Profile paused"}
-          </p>
-          <p className="text-xs font-medium text-muted-foreground">
-            Switch this off whenever you are booked or away.
+    <div className="space-y-3">
+      <div
+        className={cn(
+          "flex flex-col gap-4 rounded-[20px] border p-5 transition-colors duration-200 sm:flex-row sm:items-center sm:justify-between",
+          available
+            ? "border-ink bg-lime text-ink"
+            : "border-border bg-card text-foreground"
+        )}
+      >
+        <div className="space-y-1">
+          <div className="flex items-center gap-2">
+            <span
+              className={cn(
+                "h-2.5 w-2.5 rounded-full",
+                available
+                  ? "hx-pulse-dot bg-ink"
+                  : "bg-muted-foreground"
+              )}
+              aria-hidden="true"
+            />
+            <p className="text-base font-semibold">
+              {available
+                ? "You are visible to hirers"
+                : "Your profile is paused"}
+            </p>
+          </div>
+          <p
+            className={cn(
+              "text-xs font-medium",
+              available ? "text-ink/80" : "text-muted-foreground"
+            )}
+          >
+            {available
+              ? "Verified families in your city can find your profile and send hire requests."
+              : "Turn this back on whenever you are ready to accept new requests."}
           </p>
         </div>
 
@@ -59,35 +87,43 @@ export function AvailabilityToggle({
           type="button"
           role="switch"
           aria-checked={available}
+          aria-label="Toggle profile visibility"
           disabled={isPending}
           onClick={handleToggle}
           className={cn(
-            "relative inline-flex h-7 w-12 shrink-0 cursor-pointer items-center rounded-full border border-border transition-colors disabled:opacity-60",
-            available ? "bg-lime" : "bg-surface"
+            "relative inline-flex h-8 w-14 shrink-0 cursor-pointer items-center rounded-full border border-ink p-1 transition-colors disabled:opacity-60",
+            available ? "justify-end bg-ink" : "justify-start bg-canvas"
           )}
         >
-          <span
+          <motion.span
+            layout
+            transition={{ type: "spring", stiffness: 500, damping: 32 }}
             className={cn(
-              "inline-block h-5 w-5 rounded-full border border-border bg-white transition-transform",
-              available ? "translate-x-5" : "translate-x-0.5"
+              "inline-block h-6 w-6 rounded-full",
+              available ? "bg-lime" : "bg-ink"
             )}
           />
         </button>
       </div>
 
-      {toast && (
-        <div
-          role="status"
-          className={cn(
-            "rounded-2xl border border-border px-3.5 py-2 text-xs font-bold",
-            toast.type === "error"
-              ? "bg-danger-soft text-danger"
-              : "bg-lime text-ink"
-          )}
-        >
-          {toast.message}
-        </div>
-      )}
+      <AnimatePresence>
+        {toast && (
+          <motion.div
+            initial={{ opacity: 0, y: 8 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: 8 }}
+            role="status"
+            className={cn(
+              "fixed bottom-5 right-5 z-50 rounded-2xl border px-4 py-3 text-xs font-semibold shadow-lg",
+              toast.type === "error"
+                ? "border-danger bg-danger-soft text-danger"
+                : "border-ink bg-ink text-white"
+            )}
+          >
+            {toast.message}
+          </motion.div>
+        )}
+      </AnimatePresence>
     </div>
   );
 }

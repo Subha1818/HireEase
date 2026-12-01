@@ -9,11 +9,13 @@ const badgeVariants = cva(
       variant: {
         default: "bg-lime text-ink",
         lime: "bg-lime text-ink",
+        tan: "bg-tan-100 text-tan-700",
+        slate: "bg-slate-100 text-slate-700",
         warning: "bg-warning-soft text-ink",
         ink: "bg-ink text-white",
         danger: "bg-danger-soft text-danger",
-        neutral: "border border-border bg-surface text-foreground",
-        white: "border border-border bg-background text-foreground",
+        neutral: "border border-border bg-inset text-foreground",
+        white: "border border-border bg-card text-foreground",
       },
     },
     defaultVariants: {

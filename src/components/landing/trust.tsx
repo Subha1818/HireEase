@@ -9,7 +9,7 @@ const trustPoints = [
 
 export function Trust() {
   return (
-    <section className="border-b border-border bg-surface">
+    <section className="border-b border-border bg-canvas">
       <div className="mx-auto w-full max-w-6xl px-4 py-16 sm:px-6 sm:py-24 lg:px-8">
         <Reveal>
           <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:items-start">

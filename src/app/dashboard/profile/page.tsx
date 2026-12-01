@@ -3,9 +3,10 @@ import { redirect } from "next/navigation";
 import { auth } from "@/auth";
 import { prisma } from "@/lib/prisma";
 import { HirerProfileForm } from "@/components/hirer/hirer-profile-form";
+import { PageHeader } from "@/components/layout/page-header";
 import { ProfileView } from "@/components/provider/profile-view";
 import { VerificationStatusBanner } from "@/components/provider/verification-status-banner";
-import { Card } from "@/components/ui/card";
+import { Badge } from "@/components/ui/badge";
 
 async function ProfileContent() {
   const session = await auth();
@@ -34,7 +35,12 @@ async function ProfileContent() {
 
   if (user.role === "PROVIDER") {
     return (
-      <div className="mx-auto w-full max-w-4xl space-y-6 px-4 py-8 sm:px-6 lg:px-8">
+      <div className="space-y-6">
+        <PageHeader
+          title="My profile"
+          description="Manage your public listing, rates, schedule, and service details."
+          badge={<Badge variant="tan">Provider portal</Badge>}
+        />
         {user.providerProfile && (
           <VerificationStatusBanner
             status={user.providerProfile.verificationStatus}
@@ -53,7 +59,12 @@ async function ProfileContent() {
 
   if (user.role === "HIRER") {
     return (
-      <div className="mx-auto w-full max-w-3xl px-4 py-8 sm:px-6 lg:px-8">
+      <div className="space-y-6">
+        <PageHeader
+          title="My profile"
+          description="Update your contact details and default service address for faster bookings."
+          badge={<Badge variant="lime">Hirer portal</Badge>}
+        />
         <HirerProfileForm
           initialData={{
             name: user.name ?? "",
@@ -75,10 +86,9 @@ export default function ProfilePage() {
   return (
     <Suspense
       fallback={
-        <div className="mx-auto max-w-4xl px-4 py-8 sm:px-6 lg:px-8">
-          <Card className="p-8 text-sm font-medium text-muted-foreground">
-            Loading your profile...
-          </Card>
+        <div className="space-y-6">
+          <div className="hx-skeleton h-16 w-64 rounded-2xl" />
+          <div className="hx-skeleton h-80 rounded-[20px]" />
         </div>
       }
     >

@@ -1,12 +1,12 @@
 import { Suspense } from "react";
 import Link from "next/link";
 import type { VerificationStatus } from "@prisma/client";
-import { ArrowRight, Car, Home, MapPin, Search } from "lucide-react";
+import { Search } from "lucide-react";
 import { getAdminProviders } from "@/lib/admin";
-import { RATE_UNIT_LABELS } from "@/lib/validations/provider-profile";
-import { Avatar } from "@/components/ui/avatar";
+import { AdminProvidersMasterDetail } from "@/components/admin/admin-providers-master-detail";
+import { PageHeader } from "@/components/layout/page-header";
+import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
-import { Card } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { cn } from "@/lib/utils";
 
@@ -19,14 +19,6 @@ const TABS: Array<{ status: VerificationStatus; label: string }> = [
   { status: "VERIFIED", label: "Verified" },
   { status: "REJECTED", label: "Rejected" },
 ];
-
-function formatDate(d: Date): string {
-  return new Intl.DateTimeFormat("en-IN", {
-    day: "numeric",
-    month: "short",
-    year: "numeric",
-  }).format(new Date(d));
-}
 
 async function AdminProvidersContent({
   searchParams,
@@ -44,9 +36,15 @@ async function AdminProvidersContent({
   const { items, counts } = await getAdminProviders(status, q);
 
   return (
-    <div className="mx-auto w-full max-w-5xl space-y-6 px-4 py-8 sm:px-6 lg:px-8">
+    <div className="space-y-6">
+      <PageHeader
+        title="Provider verification"
+        description="Review provider profiles, inspect details, and approve or reject applications."
+        badge={<Badge variant="slate">Admin portal</Badge>}
+      />
+
       <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
-        <div className="flex flex-wrap gap-2">
+        <div className="inline-flex flex-wrap gap-1.5 rounded-full border border-border bg-card p-1">
           {TABS.map((tab) => {
             const active = tab.status === status;
             return (
@@ -56,14 +54,19 @@ async function AdminProvidersContent({
                   q ? `&q=${encodeURIComponent(q)}` : ""
                 }`}
                 className={cn(
-                  "inline-flex items-center gap-2 rounded-2xl border border-border px-4 py-2 text-sm font-bold transition-colors",
+                  "inline-flex items-center gap-2 rounded-full px-4 py-1.5 text-sm font-semibold transition-colors",
                   active
                     ? "bg-lime text-ink"
-                    : "bg-white text-ink hover:bg-surface"
+                    : "text-muted-foreground hover:text-ink"
                 )}
               >
                 <span>{tab.label}</span>
-                <span className="rounded-full border border-border bg-surface px-1.5 py-0.5 text-xs font-bold">
+                <span
+                  className={cn(
+                    "rounded-full px-2 py-0.5 text-xs font-bold",
+                    active ? "bg-ink/10 text-ink" : "bg-inset text-ink"
+                  )}
+                >
                   {counts[tab.status]}
                 </span>
               </Link>
@@ -75,8 +78,8 @@ async function AdminProvidersContent({
           <input type="hidden" name="status" value={status} />
           <div className="relative">
             <Search
-              className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-ink"
-              strokeWidth={2}
+              className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground"
+              strokeWidth={1.75}
             />
             <Input
               name="q"
@@ -91,70 +94,11 @@ async function AdminProvidersContent({
         </form>
       </div>
 
-      {items.length === 0 ? (
-        <Card className="p-8 text-center text-sm font-medium text-muted-foreground">
-          No {status.toLowerCase()} providers match your filter.
-        </Card>
-      ) : (
-        <div className="space-y-3">
-          {items.map((prov) => {
-            const isDriver = prov.type === "DRIVER";
-            return (
-              <Card
-                key={prov.id}
-                className="flex flex-col gap-4 p-4 sm:flex-row sm:items-center sm:justify-between"
-              >
-                <div className="flex items-center gap-3.5">
-                  <Avatar
-                    src={prov.user.image}
-                    name={prov.user.name}
-                    size="md"
-                  />
-                  <div className="space-y-1">
-                    <div className="flex flex-wrap items-center gap-2">
-                      <p className="font-semibold text-base font-bold text-ink">
-                        {prov.user.name ?? prov.user.email}
-                      </p>
-                      <span
-                        className={`inline-flex items-center gap-1 rounded-full border border-border px-2 py-0.5 text-xs font-bold ${
-                          isDriver ? "bg-danger-soft text-danger" : "bg-surface text-ink"
-                        }`}
-                      >
-                        {isDriver ? (
-                          <Car className="h-3 w-3" strokeWidth={2} />
-                        ) : (
-                          <Home className="h-3 w-3" strokeWidth={2} />
-                        )}
-                        {isDriver ? "Driver" : "Maid"}
-                      </span>
-                    </div>
-
-                    <p className="flex flex-wrap items-center gap-3 text-xs font-semibold text-muted-foreground">
-                      <span className="inline-flex items-center gap-1">
-                        <MapPin className="h-3.5 w-3.5 text-ink" strokeWidth={2} />
-                        {prov.locality}, {prov.city}
-                      </span>
-                      <span>{prov.experienceYears} yrs</span>
-                      <span>
-                        ₹{prov.rateAmount.toLocaleString("en-IN")}{" "}
-                        {RATE_UNIT_LABELS[prov.rateUnit]}
-                      </span>
-                      <span>Submitted {formatDate(prov.createdAt)}</span>
-                    </p>
-                  </div>
-                </div>
-
-                <Link href={`/admin/providers/${prov.id}`} className="shrink-0">
-                  <Button size="sm">
-                    <span>Open profile</span>
-                    <ArrowRight className="h-4 w-4" strokeWidth={2} />
-                  </Button>
-                </Link>
-              </Card>
-            );
-          })}
-        </div>
-      )}
+      <AdminProvidersMasterDetail
+        key={`${status}-${q}`}
+        items={items}
+        status={status}
+      />
     </div>
   );
 }
@@ -165,10 +109,19 @@ export default function AdminProvidersPage({
   return (
     <Suspense
       fallback={
-        <div className="mx-auto max-w-5xl px-4 py-8 sm:px-6 lg:px-8">
-          <Card className="p-8 text-sm font-medium text-muted-foreground">
-            Loading providers...
-          </Card>
+        <div className="space-y-6">
+          <div className="hx-skeleton h-16 w-72 rounded-2xl" />
+          <div className="hx-skeleton h-11 w-80 rounded-full" />
+          <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
+            <div className="space-y-3 lg:col-span-5">
+              {Array.from({ length: 4 }).map((_, idx) => (
+                <div key={idx} className="hx-skeleton h-24 rounded-[20px]" />
+              ))}
+            </div>
+            <div className="hidden lg:col-span-7 lg:block">
+              <div className="hx-skeleton h-96 rounded-[20px]" />
+            </div>
+          </div>
         </div>
       }
     >

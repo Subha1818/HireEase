@@ -3,6 +3,7 @@ import Link from "next/link";
 import { Search } from "lucide-react";
 import { getAdminReviews } from "@/lib/admin";
 import { ReviewModerationButton } from "@/components/admin/review-moderation-button";
+import { PageHeader } from "@/components/layout/page-header";
 import { StarRating } from "@/components/reviews/star-rating";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -43,9 +44,15 @@ async function AdminReviewsContent({
   ] as const;
 
   return (
-    <div className="mx-auto w-full max-w-5xl space-y-6 px-4 py-8 sm:px-6 lg:px-8">
+    <div className="space-y-6">
+      <PageHeader
+        title="Review moderation"
+        description="Inspect hirer reviews and hide or restore entries as needed."
+        badge={<Badge variant="slate">Admin portal</Badge>}
+      />
+
       <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
-        <div className="flex flex-wrap gap-2">
+        <div className="inline-flex flex-wrap gap-1.5 rounded-full border border-border bg-card p-1">
           {tabs.map((tab) => (
             <Link
               key={tab.key}
@@ -53,10 +60,10 @@ async function AdminReviewsContent({
                 q ? `&q=${encodeURIComponent(q)}` : ""
               }`}
               className={cn(
-                "rounded-2xl border border-border px-4 py-2 text-sm font-bold transition-colors",
+                "rounded-full px-4 py-1.5 text-sm font-semibold transition-colors",
                 visibility === tab.key
                   ? "bg-lime text-ink"
-                  : "bg-white text-ink hover:bg-surface"
+                  : "text-muted-foreground hover:text-ink"
               )}
             >
               {tab.label}
@@ -68,8 +75,8 @@ async function AdminReviewsContent({
           <input type="hidden" name="visibility" value={visibility} />
           <div className="relative">
             <Search
-              className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-ink"
-              strokeWidth={2}
+              className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground"
+              strokeWidth={1.75}
             />
             <Input
               name="q"
@@ -85,55 +92,85 @@ async function AdminReviewsContent({
       </div>
 
       {reviews.length === 0 ? (
-        <Card className="p-8 text-center text-sm font-medium text-muted-foreground">
+        <Card className="bg-inset p-8 text-center text-sm font-medium text-muted-foreground">
           No reviews match your filter.
         </Card>
       ) : (
-        <div className="space-y-4">
-          {reviews.map((rev) => (
-            <Card key={rev.id} className="space-y-3 p-5">
-              <div className="flex flex-wrap items-start justify-between gap-3">
-                <div className="space-y-1">
-                  <div className="flex flex-wrap items-center gap-2">
-                    <StarRating value={rev.rating} size="sm" />
-                    {rev.isHidden && <Badge variant="danger">Hidden</Badge>}
-                    <span className="text-xs font-bold text-muted-foreground">
+        <Card className="overflow-hidden">
+          <div className="overflow-x-auto">
+            <table className="w-full text-left text-sm">
+              <thead className="sticky top-0 border-b border-border bg-inset text-xs font-bold uppercase tracking-wider text-muted-foreground">
+                <tr>
+                  <th className="px-4 py-3">Rating</th>
+                  <th className="px-4 py-3">Review &amp; reply</th>
+                  <th className="px-4 py-3">Parties</th>
+                  <th className="px-4 py-3">Date</th>
+                  <th className="px-4 py-3">Status</th>
+                  <th className="px-4 py-3 text-right">Action</th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-border">
+                {reviews.map((rev) => (
+                  <tr
+                    key={rev.id}
+                    className="align-top transition-colors hover:bg-inset/60"
+                  >
+                    <td className="px-4 py-3.5 whitespace-nowrap">
+                      <StarRating value={rev.rating} size="sm" />
+                    </td>
+                    <td className="max-w-md px-4 py-3.5">
+                      {rev.comment ? (
+                        <p className="line-clamp-3 text-sm text-ink">
+                          {rev.comment}
+                        </p>
+                      ) : (
+                        <p className="text-xs italic text-muted-foreground">
+                          No written comment
+                        </p>
+                      )}
+                      {rev.providerReply && (
+                        <p className="mt-1.5 rounded-xl border border-border bg-inset px-2.5 py-1.5 text-xs text-muted-foreground">
+                          <span className="font-semibold text-ink">Reply: </span>
+                          {rev.providerReply}
+                        </p>
+                      )}
+                    </td>
+                    <td className="px-4 py-3.5 text-xs">
+                      <p className="font-semibold text-ink">
+                        {rev.hirer.name ?? rev.hirer.email}
+                      </p>
+                      <p className="mt-0.5 text-muted-foreground">
+                        →{" "}
+                        <Link
+                          href={`/admin/providers/${rev.providerProfile.id}`}
+                          className="font-medium text-ink underline-offset-4 hover:underline"
+                        >
+                          {rev.providerProfile.user.name ?? "Provider"}
+                        </Link>
+                      </p>
+                    </td>
+                    <td className="px-4 py-3.5 whitespace-nowrap text-xs font-medium text-muted-foreground">
                       {formatDate(rev.createdAt)}
-                    </span>
-                  </div>
-                  <p className="text-xs font-semibold text-muted-foreground">
-                    By{" "}
-                    <span className="text-ink">
-                      {rev.hirer.name ?? rev.hirer.email}
-                    </span>{" "}
-                    for{" "}
-                    <Link
-                      href={`/admin/providers/${rev.providerProfile.id}`}
-                      className="text-ink underline underline-offset-4 hover:text-danger"
-                    >
-                      {rev.providerProfile.user.name ?? "Provider"}
-                    </Link>
-                  </p>
-                </div>
-
-                <ReviewModerationButton
-                  reviewId={rev.id}
-                  isHidden={rev.isHidden}
-                />
-              </div>
-
-              {rev.comment && (
-                <p className="text-sm font-medium text-ink">{rev.comment}</p>
-              )}
-
-              {rev.providerReply && (
-                <div className="rounded-2xl border border-border bg-surface p-3 text-xs font-semibold text-ink">
-                  Provider reply: {rev.providerReply}
-                </div>
-              )}
-            </Card>
-          ))}
-        </div>
+                    </td>
+                    <td className="px-4 py-3.5 whitespace-nowrap">
+                      {rev.isHidden ? (
+                        <Badge variant="danger">Hidden</Badge>
+                      ) : (
+                        <Badge variant="lime">Visible</Badge>
+                      )}
+                    </td>
+                    <td className="px-4 py-3.5 text-right whitespace-nowrap">
+                      <ReviewModerationButton
+                        reviewId={rev.id}
+                        isHidden={rev.isHidden}
+                      />
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </Card>
       )}
     </div>
   );
@@ -145,10 +182,10 @@ export default function AdminReviewsPage({
   return (
     <Suspense
       fallback={
-        <div className="mx-auto max-w-5xl px-4 py-8 sm:px-6 lg:px-8">
-          <Card className="p-8 text-sm font-medium text-muted-foreground">
-            Loading reviews...
-          </Card>
+        <div className="space-y-6">
+          <div className="hx-skeleton h-16 w-72 rounded-2xl" />
+          <div className="hx-skeleton h-11 w-64 rounded-full" />
+          <div className="hx-skeleton h-80 rounded-[20px]" />
         </div>
       }
     >

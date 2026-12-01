@@ -105,7 +105,7 @@ export function ReviewCard({
       )}
 
       {review.providerReply && (
-        <div className="rounded-2xl border border-border bg-surface p-3.5">
+        <div className="rounded-2xl border border-border bg-canvas p-3.5">
           <p className="text-xs font-bold text-ink">
             Provider reply
             {review.repliedAt ? ` · ${formatDate(review.repliedAt)}` : ""}

@@ -71,7 +71,7 @@ async function RequestToHireButton({
   if (!user) {
     if (!isAvailable || !isVerified) {
       return (
-        <span className="inline-block rounded-2xl border border-border bg-surface px-4 py-2.5 text-sm font-bold text-muted-foreground">
+        <span className="inline-block rounded-2xl border border-border bg-canvas px-4 py-2.5 text-sm font-bold text-muted-foreground">
           Currently unavailable
         </span>
       );
@@ -103,7 +103,7 @@ async function RequestToHireButton({
 
     if (!isAvailable || !isVerified) {
       return (
-        <span className="inline-block rounded-2xl border border-border bg-surface px-4 py-2.5 text-sm font-bold text-muted-foreground">
+        <span className="inline-block rounded-2xl border border-border bg-canvas px-4 py-2.5 text-sm font-bold text-muted-foreground">
           Currently unavailable
         </span>
       );
@@ -174,7 +174,7 @@ async function ProviderDetailContent({
       <Card className="overflow-hidden">
         <div
           className={`flex items-center justify-between border-b border-border px-6 py-3 ${
-            isDriver ? "bg-ink text-white" : "bg-surface text-ink"
+            isDriver ? "bg-ink text-white" : "bg-canvas text-ink"
           }`}
         >
           <span className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wide">
@@ -221,7 +221,7 @@ async function ProviderDetailContent({
             </div>
           </div>
 
-          <div className="grid grid-cols-1 gap-3 rounded-2xl border border-border bg-surface p-4 sm:grid-cols-3">
+          <div className="grid grid-cols-1 gap-3 rounded-2xl border border-border bg-canvas p-4 sm:grid-cols-3">
             <div className="space-y-0.5">
               <p className="text-xs font-bold text-muted-foreground">Expected rate</p>
               <p className="font-semibold text-xl font-extrabold text-ink">
@@ -287,7 +287,7 @@ async function ProviderDetailContent({
                 {provider.languages.map((lang) => (
                   <span
                     key={lang}
-                    className="rounded-full border border-border bg-surface px-2.5 py-1 text-xs font-bold text-ink"
+                    className="rounded-full border border-border bg-canvas px-2.5 py-1 text-xs font-bold text-ink"
                   >
                     {lang}
                   </span>
@@ -372,7 +372,7 @@ async function ProviderDetailContent({
             )}
           </div>
 
-          <div className="flex items-start gap-3 rounded-2xl border border-border bg-surface px-4 py-3 text-sm font-medium text-ink">
+          <div className="flex items-start gap-3 rounded-2xl border border-border bg-canvas px-4 py-3 text-sm font-medium text-ink">
             <Lock className="mt-0.5 h-4 w-4 shrink-0 text-ink" strokeWidth={2} />
             <p>
               Phone number and email are kept private and shared only after a

@@ -12,7 +12,7 @@ export function RatingBreakdown({
   breakdown,
 }: RatingBreakdownProps) {
   return (
-    <div className="grid grid-cols-1 gap-6 rounded-2xl border border-border bg-surface p-5 sm:grid-cols-12">
+    <div className="grid grid-cols-1 gap-6 rounded-2xl border border-border bg-canvas p-5 sm:grid-cols-12">
       <div className="flex flex-col justify-center sm:col-span-4">
         <div className="flex items-baseline gap-2">
           <span className="font-semibold text-4xl font-extrabold text-ink">

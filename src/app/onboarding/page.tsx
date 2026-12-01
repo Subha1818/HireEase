@@ -48,7 +48,7 @@ async function OnboardingContent() {
 
 export default function OnboardingPage() {
   return (
-    <main className="flex min-h-screen flex-col items-center justify-center bg-surface px-4 py-12">
+    <main className="flex min-h-screen flex-col items-center justify-center bg-canvas px-4 py-12">
       <div className="w-full max-w-2xl space-y-6">
         <div className="flex justify-center">
           <Logo />

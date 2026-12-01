@@ -20,7 +20,7 @@ export function BookingTimeline({ events }: BookingTimelineProps) {
       {events.map((ev) => (
         <li
           key={ev.id}
-          className="flex flex-col gap-2 rounded-2xl border border-border bg-surface p-4 sm:flex-row sm:items-start sm:justify-between"
+          className="flex flex-col gap-2 rounded-2xl border border-border bg-canvas p-4 sm:flex-row sm:items-start sm:justify-between"
         >
           <div className="space-y-1.5">
             <div className="flex flex-wrap items-center gap-2">

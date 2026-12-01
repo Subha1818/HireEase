@@ -182,7 +182,7 @@ export function ProfileWizard({
 
   return (
     <Card className="overflow-hidden">
-      <CardHeader className="gap-4 border-b border-border bg-surface pb-6">
+      <CardHeader className="gap-4 border-b border-border bg-canvas pb-6">
         <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
           <div>
             <p className="text-xs font-bold text-ink">Step {step} of 3</p>
@@ -245,7 +245,7 @@ export function ProfileWizard({
                       "flex items-start justify-between rounded-2xl border border-border p-5 text-left transition-[transform,box-shadow,background-color] cursor-pointer",
                       watchedType === "DRIVER"
                         ? "bg-danger-soft text-danger shadow-[4px_4px_0_0_#1A1A1A]"
-                        : "bg-white text-ink hover:bg-surface"
+                        : "bg-white text-ink hover:bg-canvas"
                     )}
                   >
                     <div className="space-y-2">
@@ -285,8 +285,8 @@ export function ProfileWizard({
                     className={cn(
                       "flex items-start justify-between rounded-2xl border border-border p-5 text-left transition-[transform,box-shadow,background-color] cursor-pointer",
                       watchedType === "MAID"
-                        ? "bg-surface text-ink shadow-[4px_4px_0_0_#1A1A1A]"
-                        : "bg-white text-ink hover:bg-surface"
+                        ? "bg-canvas text-ink shadow-[4px_4px_0_0_#1A1A1A]"
+                        : "bg-white text-ink hover:bg-canvas"
                     )}
                   >
                     <div className="space-y-2">
@@ -397,7 +397,7 @@ export function ProfileWizard({
                             "rounded-full border border-border px-3 py-1.5 text-xs font-bold transition-colors cursor-pointer",
                             active
                               ? "bg-lime text-ink shadow-[2px_2px_0_0_#1A1A1A]"
-                              : "bg-white text-ink hover:bg-surface"
+                              : "bg-white text-ink hover:bg-canvas"
                           )}
                         >
                           {lang}
@@ -449,7 +449,7 @@ export function ProfileWizard({
                           "h-11 rounded-2xl border border-border text-xs font-bold transition-colors cursor-pointer",
                           watchedRateUnit === unit
                             ? "bg-lime text-ink shadow-[2px_2px_0_0_#1A1A1A]"
-                            : "bg-white text-ink hover:bg-surface"
+                            : "bg-white text-ink hover:bg-canvas"
                         )}
                       >
                         {unit === "HOUR"
@@ -514,7 +514,7 @@ export function ProfileWizard({
                           "rounded-full border border-border px-3.5 py-2 text-xs font-bold transition-colors cursor-pointer",
                           active
                             ? "bg-lime text-ink shadow-[2px_2px_0_0_#1A1A1A]"
-                            : "bg-white text-ink hover:bg-surface"
+                            : "bg-white text-ink hover:bg-canvas"
                         )}
                       >
                         {day.label}
@@ -559,7 +559,7 @@ export function ProfileWizard({
                 </div>
               </div>
 
-              <div className="flex items-center justify-between rounded-2xl border border-border bg-surface p-4">
+              <div className="flex items-center justify-between rounded-2xl border border-border bg-canvas p-4">
                 <div className="space-y-0.5">
                   <p className="text-sm font-bold text-ink">
                     Open for new inquiries
@@ -616,7 +616,7 @@ export function ProfileWizard({
                               "rounded-2xl border border-border px-4 py-2.5 text-sm font-bold transition-colors cursor-pointer",
                               active
                                 ? "bg-danger-soft text-danger shadow-[2px_2px_0_0_#1A1A1A]"
-                                : "bg-white text-ink hover:bg-surface"
+                                : "bg-white text-ink hover:bg-canvas"
                             )}
                           >
                             {license}
@@ -652,7 +652,7 @@ export function ProfileWizard({
                               "rounded-full border border-border px-3.5 py-2 text-xs font-bold transition-colors cursor-pointer",
                               active
                                 ? "bg-lime text-ink shadow-[2px_2px_0_0_#1A1A1A]"
-                                : "bg-white text-ink hover:bg-surface"
+                                : "bg-white text-ink hover:bg-canvas"
                             )}
                           >
                             {vehicle}
@@ -687,8 +687,8 @@ export function ProfileWizard({
                             className={cn(
                               "rounded-full border border-border px-4 py-2 text-xs font-bold transition-colors cursor-pointer",
                               active
-                                ? "bg-surface text-ink shadow-[2px_2px_0_0_#1A1A1A]"
-                                : "bg-white text-ink hover:bg-surface"
+                                ? "bg-canvas text-ink shadow-[2px_2px_0_0_#1A1A1A]"
+                                : "bg-white text-ink hover:bg-canvas"
                             )}
                           >
                             {t}
@@ -726,7 +726,7 @@ export function ProfileWizard({
                               "rounded-full border border-border px-3.5 py-2 text-xs font-bold transition-colors cursor-pointer",
                               active
                                 ? "bg-lime text-ink shadow-[2px_2px_0_0_#1A1A1A]"
-                                : "bg-white text-ink hover:bg-surface"
+                                : "bg-white text-ink hover:bg-canvas"
                             )}
                           >
                             {service}
@@ -741,7 +741,7 @@ export function ProfileWizard({
                     )}
                   </div>
 
-                  <div className="flex items-center justify-between rounded-2xl border border-border bg-surface p-4">
+                  <div className="flex items-center justify-between rounded-2xl border border-border bg-canvas p-4">
                     <div className="space-y-0.5">
                       <p className="text-sm font-bold text-ink">
                         Open to live-in work

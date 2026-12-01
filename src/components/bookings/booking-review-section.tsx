@@ -37,7 +37,7 @@ export function BookingReviewSection({
     if (!viewerIsHirer) return null;
     return (
       <div className="space-y-3 border-t border-border pt-6">
-        <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-border bg-surface p-4">
+        <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-border bg-canvas p-4">
           <div>
             <p className="font-semibold text-base font-bold text-ink">
               How was your experience?

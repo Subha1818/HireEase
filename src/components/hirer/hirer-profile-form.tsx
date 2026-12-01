@@ -7,6 +7,7 @@ import {
   type HirerProfileInput,
 } from "@/actions/hirer-profile";
 import { Avatar } from "@/components/ui/avatar";
+import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
@@ -72,96 +73,108 @@ export function HirerProfileForm({ initialData }: HirerProfileFormProps) {
   }
 
   return (
-    <Card className="overflow-hidden">
-      <CardHeader className="border-b border-border bg-surface">
-        <div className="flex items-center gap-4">
+    <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
+      <Card className="h-fit lg:col-span-4">
+        <CardHeader className="items-center text-center">
           <Avatar
             src={initialData.image}
             name={initialData.name}
             size="lg"
           />
-          <div>
-            <CardTitle className="font-semibold text-2xl font-extrabold">
-              Account profile
-            </CardTitle>
-            <p className="text-sm font-medium text-muted-foreground">
-              {initialData.email}
-            </p>
-          </div>
-        </div>
-      </CardHeader>
+          <CardTitle className="mt-2 text-lg font-semibold">
+            {name || initialData.name || "Account"}
+          </CardTitle>
+          <p className="text-xs font-medium text-muted-foreground break-all">
+            {initialData.email}
+          </p>
+          <Badge variant="lime" className="mt-2">
+            Hirer
+          </Badge>
+        </CardHeader>
+        <CardContent className="border-t border-border pt-4 text-center text-xs font-medium text-muted-foreground">
+          Your phone and default address are only shared after a provider accepts
+          your request.
+        </CardContent>
+      </Card>
 
-      <CardContent className="pt-6">
-        <form onSubmit={handleSubmit} className="space-y-5">
-          <div className="space-y-2">
-            <Label htmlFor="hirer-name">Full name</Label>
-            <Input
-              id="hirer-name"
-              required
-              value={name}
-              onChange={(e) => setName(e.target.value)}
-            />
-          </div>
+      <Card className="lg:col-span-8">
+        <CardHeader className="border-b border-border">
+          <CardTitle className="text-xl font-semibold">
+            Account details
+          </CardTitle>
+        </CardHeader>
 
-          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+        <CardContent className="pt-6">
+          <form onSubmit={handleSubmit} className="space-y-5">
             <div className="space-y-2">
-              <Label htmlFor="hirer-phone">Phone number</Label>
+              <Label htmlFor="hirer-name">Full name</Label>
               <Input
-                id="hirer-phone"
-                type="tel"
+                id="hirer-name"
                 required
-                value={phone}
-                onChange={(e) => setPhone(e.target.value)}
-                placeholder="98765 43210"
+                value={name}
+                onChange={(e) => setName(e.target.value)}
               />
             </div>
 
+            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+              <div className="space-y-2">
+                <Label htmlFor="hirer-phone">Phone number</Label>
+                <Input
+                  id="hirer-phone"
+                  type="tel"
+                  required
+                  value={phone}
+                  onChange={(e) => setPhone(e.target.value)}
+                  placeholder="98765 43210"
+                />
+              </div>
+
+              <div className="space-y-2">
+                <Label htmlFor="hirer-city">City</Label>
+                <Input
+                  id="hirer-city"
+                  required
+                  value={city}
+                  onChange={(e) => setCity(e.target.value)}
+                  placeholder="Bengaluru"
+                />
+              </div>
+            </div>
+
             <div className="space-y-2">
-              <Label htmlFor="hirer-city">City</Label>
+              <Label htmlFor="hirer-address">
+                Default service address (optional)
+              </Label>
               <Input
-                id="hirer-city"
-                required
-                value={city}
-                onChange={(e) => setCity(e.target.value)}
-                placeholder="Bengaluru"
+                id="hirer-address"
+                value={defaultAddress}
+                onChange={(e) => setDefaultAddress(e.target.value)}
+                placeholder="House/Flat no., building name, street"
               />
+              <p className="text-xs font-medium text-muted-foreground">
+                Used to prefill hire requests.
+              </p>
             </div>
-          </div>
 
-          <div className="space-y-2">
-            <Label htmlFor="hirer-address">
-              Default service address (optional)
-            </Label>
-            <Input
-              id="hirer-address"
-              value={defaultAddress}
-              onChange={(e) => setDefaultAddress(e.target.value)}
-              placeholder="House/Flat no., building name, street"
-            />
-            <p className="text-xs font-medium text-muted-foreground">
-              Used to prefill hire requests. Kept private until a provider
-              accepts.
-            </p>
-          </div>
+            {toast && (
+              <div
+                role="status"
+                className={`rounded-2xl border px-4 py-3 text-sm font-semibold ${
+                  toast.type === "error"
+                    ? "border-danger bg-danger-soft text-danger"
+                    : "border-ink bg-lime text-ink"
+                }`}
+              >
+                {toast.message}
+              </div>
+            )}
 
-          {toast && (
-            <div
-              role="status"
-              className={`rounded-2xl border border-border px-4 py-3 text-sm font-bold ${
-                toast.type === "error"
-                  ? "bg-danger-soft text-danger"
-                  : "bg-lime text-ink"
-              }`}
-            >
-              {toast.message}
-            </div>
-          )}
-
-          <Button type="submit" disabled={isSubmitting}>
-            {isSubmitting ? "Saving changes..." : "Save profile"}
-          </Button>
-        </form>
-      </CardContent>
-    </Card>
+            <Button type="submit" loading={isSubmitting}>
+              <span>{isSubmitting ? "Saving changes..." : "Save profile"}</span>
+            </Button>
+          </form>
+        </CardContent>
+      </Card>
+    </div>
   );
 }

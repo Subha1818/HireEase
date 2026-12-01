@@ -3,11 +3,13 @@ import Link from "next/link";
 import type { Role } from "@prisma/client";
 import { ChevronLeft, ChevronRight, Search } from "lucide-react";
 import { getAdminUsers } from "@/lib/admin";
+import { PageHeader } from "@/components/layout/page-header";
+import { Avatar } from "@/components/ui/avatar";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
-import { Select } from "@/components/ui/select";
+import { cn } from "@/lib/utils";
 
 interface AdminUsersPageProps {
   searchParams: Promise<{ page?: string; q?: string; role?: string }>;
@@ -30,6 +32,17 @@ function buildUsersHref(page: number, q: string, role: string): string {
   return qs ? `/admin/users?${qs}` : "/admin/users";
 }
 
+function getRoleBadgeVariant(role: Role | null): "lime" | "tan" | "slate" {
+  switch (role) {
+    case "ADMIN":
+      return "slate";
+    case "PROVIDER":
+      return "tan";
+    default:
+      return "lime";
+  }
+}
+
 async function AdminUsersContent({
   searchParams,
 }: {
@@ -46,124 +59,156 @@ async function AdminUsersContent({
 
   const data = await getAdminUsers(page, q, roleFilter);
 
+  const roleTabs: Array<{ value: Role | "ALL"; label: string }> = [
+    { value: "ALL", label: "All roles" },
+    { value: "HIRER", label: "Hirers" },
+    { value: "PROVIDER", label: "Providers" },
+    { value: "ADMIN", label: "Admins" },
+  ];
+
   return (
-    <div className="mx-auto w-full max-w-5xl space-y-6 px-4 py-8 sm:px-6 lg:px-8">
+    <div className="space-y-6">
+      <PageHeader
+        title="Users directory"
+        description={`${data.totalCount} ${data.totalCount === 1 ? "account" : "accounts"} across HireEase.`}
+        badge={<Badge variant="slate">Admin portal</Badge>}
+      />
+
       <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
-        <p className="text-sm font-bold text-ink">
-          {data.totalCount} {data.totalCount === 1 ? "user" : "users"} found
-        </p>
+        <div className="inline-flex flex-wrap gap-1.5 rounded-full border border-border bg-card p-1">
+          {roleTabs.map((tab) => {
+            const active = roleFilter === tab.value;
+            return (
+              <Link
+                key={tab.value}
+                href={buildUsersHref(1, q, tab.value)}
+                className={cn(
+                  "rounded-full px-3.5 py-1.5 text-sm font-semibold transition-colors",
+                  active
+                    ? "bg-lime text-ink"
+                    : "text-muted-foreground hover:text-ink"
+                )}
+              >
+                {tab.label}
+              </Link>
+            );
+          })}
+        </div>
 
         <form method="GET" className="flex flex-wrap items-center gap-2">
+          {roleFilter !== "ALL" && (
+            <input type="hidden" name="role" value={roleFilter} />
+          )}
           <div className="relative">
             <Search
-              className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-ink"
-              strokeWidth={2}
+              className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground"
+              strokeWidth={1.75}
             />
             <Input
               name="q"
               defaultValue={q}
               placeholder="Search name, email, city..."
-              className="w-56 pl-9"
+              className="w-60 pl-9"
             />
           </div>
-
-          <Select
-            name="role"
-            defaultValue={roleFilter}
-            className="w-36"
-            aria-label="Filter by role"
-          >
-            <option value="ALL">All roles</option>
-            <option value="HIRER">Hirer</option>
-            <option value="PROVIDER">Provider</option>
-            <option value="ADMIN">Admin</option>
-          </Select>
-
           <Button type="submit" size="sm" variant="secondary">
-            Apply
+            Search
           </Button>
         </form>
       </div>
 
-      <Card className="overflow-x-auto">
-        <table className="w-full text-left text-sm">
-          <thead className="border-b border-border bg-surface text-xs font-bold uppercase text-ink">
-            <tr>
-              <th className="px-4 py-3">Name</th>
-              <th className="px-4 py-3">Email</th>
-              <th className="px-4 py-3">Role</th>
-              <th className="px-4 py-3">City</th>
-              <th className="px-4 py-3">Joined</th>
-            </tr>
-          </thead>
-          <tbody className="divide-y divide-border">
-            {data.items.length === 0 ? (
+      <Card className="overflow-hidden">
+        <div className="overflow-x-auto">
+          <table className="w-full text-left text-sm">
+            <thead className="sticky top-0 border-b border-border bg-inset text-xs font-bold uppercase tracking-wider text-muted-foreground">
               <tr>
-                <td
-                  colSpan={5}
-                  className="px-4 py-8 text-center font-medium text-muted-foreground"
-                >
-                  No users match your filter.
-                </td>
+                <th className="px-4 py-3">User</th>
+                <th className="px-4 py-3">Email</th>
+                <th className="px-4 py-3">Role</th>
+                <th className="px-4 py-3">City</th>
+                <th className="px-4 py-3">Joined</th>
               </tr>
-            ) : (
-              data.items.map((u) => (
-                <tr key={u.id} className="bg-white">
-                  <td className="px-4 py-3 font-bold text-ink">
-                    {u.name ?? "Unnamed"}
-                  </td>
-                  <td className="px-4 py-3 font-medium text-muted-foreground">
-                    {u.email}
-                  </td>
-                  <td className="px-4 py-3">
-                    <Badge
-                      variant={
-                        u.role === "ADMIN"
-                          ? "lime"
-                          : u.role === "PROVIDER"
-                          ? "ink"
-                          : "neutral"
-                      }
-                    >
-                      {u.role ?? "Unassigned"}
-                    </Badge>
-                  </td>
-                  <td className="px-4 py-3 font-medium text-ink">
-                    {u.city ?? "N/A"}
-                  </td>
-                  <td className="px-4 py-3 font-medium text-muted-foreground">
-                    {formatDate(u.createdAt)}
+            </thead>
+            <tbody className="divide-y divide-border">
+              {data.items.length === 0 ? (
+                <tr>
+                  <td
+                    colSpan={5}
+                    className="px-4 py-8 text-center text-sm font-medium text-muted-foreground"
+                  >
+                    No users match your search.
                   </td>
                 </tr>
-              ))
-            )}
-          </tbody>
-        </table>
+              ) : (
+                data.items.map((u) => (
+                  <tr
+                    key={u.id}
+                    className="transition-colors hover:bg-inset/60"
+                  >
+                    <td className="px-4 py-3">
+                      <div className="flex items-center gap-3">
+                        <Avatar src={u.image} name={u.name} size="sm" />
+                        <span className="font-semibold text-ink">
+                          {u.name ?? "Unnamed"}
+                        </span>
+                      </div>
+                    </td>
+                    <td className="px-4 py-3 text-muted-foreground">
+                      {u.email}
+                    </td>
+                    <td className="px-4 py-3">
+                      <Badge variant={getRoleBadgeVariant(u.role)}>
+                        {u.role ?? "UNSET"}
+                      </Badge>
+                    </td>
+                    <td className="px-4 py-3 font-medium text-muted-foreground">
+                      {u.city ?? "—"}
+                    </td>
+                    <td className="px-4 py-3 whitespace-nowrap text-xs font-medium text-muted-foreground">
+                      {formatDate(u.createdAt)}
+                    </td>
+                  </tr>
+                ))
+              )}
+            </tbody>
+          </table>
+        </div>
       </Card>
 
       {data.totalPages > 1 && (
-        <div className="flex items-center justify-center gap-3">
-          {data.page > 1 && (
-            <Link
-              href={buildUsersHref(data.page - 1, q, roleFilter)}
-              className="inline-flex h-9 items-center gap-1 rounded-2xl border border-border bg-white px-3 text-xs font-bold text-ink hover:bg-lime"
-            >
-              <ChevronLeft className="h-4 w-4" strokeWidth={2} />
-              <span>Prev</span>
-            </Link>
-          )}
-          <span className="text-xs font-bold text-muted-foreground">
+        <div className="flex items-center justify-between">
+          <p className="text-xs font-semibold text-muted-foreground">
             Page {data.page} of {data.totalPages}
-          </span>
-          {data.page < data.totalPages && (
-            <Link
-              href={buildUsersHref(data.page + 1, q, roleFilter)}
-              className="inline-flex h-9 items-center gap-1 rounded-2xl border border-border bg-white px-3 text-xs font-bold text-ink hover:bg-lime"
-            >
-              <span>Next</span>
-              <ChevronRight className="h-4 w-4" strokeWidth={2} />
-            </Link>
-          )}
+          </p>
+          <div className="flex items-center gap-2">
+            {data.page > 1 ? (
+              <Link href={buildUsersHref(data.page - 1, q, roleFilter)}>
+                <Button variant="secondary" size="sm">
+                  <ChevronLeft className="h-4 w-4" strokeWidth={2} />
+                  <span>Previous</span>
+                </Button>
+              </Link>
+            ) : (
+              <Button variant="secondary" size="sm" disabled>
+                <ChevronLeft className="h-4 w-4" strokeWidth={2} />
+                <span>Previous</span>
+              </Button>
+            )}
+
+            {data.page < data.totalPages ? (
+              <Link href={buildUsersHref(data.page + 1, q, roleFilter)}>
+                <Button variant="secondary" size="sm">
+                  <span>Next</span>
+                  <ChevronRight className="h-4 w-4" strokeWidth={2} />
+                </Button>
+              </Link>
+            ) : (
+              <Button variant="secondary" size="sm" disabled>
+                <span>Next</span>
+                <ChevronRight className="h-4 w-4" strokeWidth={2} />
+              </Button>
+            )}
+          </div>
         </div>
       )}
     </div>
@@ -174,10 +219,10 @@ export default function AdminUsersPage({ searchParams }: AdminUsersPageProps) {
   return (
     <Suspense
       fallback={
-        <div className="mx-auto max-w-5xl px-4 py-8 sm:px-6 lg:px-8">
-          <Card className="p-8 text-sm font-medium text-muted-foreground">
-            Loading users...
-          </Card>
+        <div className="space-y-6">
+          <div className="hx-skeleton h-16 w-72 rounded-2xl" />
+          <div className="hx-skeleton h-11 w-80 rounded-full" />
+          <div className="hx-skeleton h-80 rounded-[20px]" />
         </div>
       }
     >

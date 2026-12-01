@@ -28,7 +28,7 @@ export function Avatar({ src, name, size = "md", className }: AvatarProps) {
     return (
       <div
         className={cn(
-          "relative shrink-0 overflow-hidden rounded-full border border-border bg-surface",
+          "relative shrink-0 overflow-hidden rounded-full border border-border bg-canvas",
           box,
           className
         )}

@@ -1,11 +1,11 @@
 "use client";
 
 import { useState } from "react";
-import Link from "next/link";
+import { motion } from "motion/react";
 import type { SafeBookingView } from "@/lib/bookings";
 import { BookingCard } from "@/components/bookings/booking-card";
-import { Button } from "@/components/ui/button";
-import { Card } from "@/components/ui/card";
+import { Stagger, StaggerItem } from "@/components/motion/stagger";
+import { EmptyState } from "@/components/providers/empty-state";
 import { cn } from "@/lib/utils";
 
 type TabKey = "ALL" | "PENDING" | "ACCEPTED" | "COMPLETED" | "CLOSED";
@@ -16,7 +16,9 @@ interface BookingsTabsProps {
 }
 
 export function BookingsTabs({ bookings, viewerRole }: BookingsTabsProps) {
-  const [activeTab, setActiveTab] = useState<TabKey>("ALL");
+  const [activeTab, setActiveTab] = useState<TabKey>(
+    viewerRole === "PROVIDER" ? "PENDING" : "ALL"
+  );
 
   const pendingList = bookings.filter((b) => b.status === "PENDING");
   const acceptedList = bookings.filter((b) => b.status === "ACCEPTED");
@@ -31,43 +33,82 @@ export function BookingsTabs({ bookings, viewerRole }: BookingsTabsProps) {
     emptyTitle: string;
     count: number;
     items: SafeBookingView[];
-  }> = [
-    {
-      key: "ALL",
-      label: "All",
-      emptyTitle: "No bookings yet",
-      count: bookings.length,
-      items: bookings,
-    },
-    {
-      key: "PENDING",
-      label: "Pending",
-      emptyTitle: "No pending requests",
-      count: pendingList.length,
-      items: pendingList,
-    },
-    {
-      key: "ACCEPTED",
-      label: "Accepted",
-      emptyTitle: "No accepted bookings",
-      count: acceptedList.length,
-      items: acceptedList,
-    },
-    {
-      key: "COMPLETED",
-      label: "Completed",
-      emptyTitle: "No completed bookings",
-      count: completedList.length,
-      items: completedList,
-    },
-    {
-      key: "CLOSED",
-      label: "Closed",
-      emptyTitle: "No closed bookings",
-      count: closedList.length,
-      items: closedList,
-    },
-  ];
+  }> =
+    viewerRole === "PROVIDER"
+      ? [
+          {
+            key: "PENDING",
+            label: "Pending",
+            emptyTitle: "No pending requests",
+            count: pendingList.length,
+            items: pendingList,
+          },
+          {
+            key: "ACCEPTED",
+            label: "Accepted",
+            emptyTitle: "No accepted bookings",
+            count: acceptedList.length,
+            items: acceptedList,
+          },
+          {
+            key: "COMPLETED",
+            label: "Completed",
+            emptyTitle: "No completed bookings",
+            count: completedList.length,
+            items: completedList,
+          },
+          {
+            key: "CLOSED",
+            label: "Closed",
+            emptyTitle: "No closed bookings",
+            count: closedList.length,
+            items: closedList,
+          },
+          {
+            key: "ALL",
+            label: "All",
+            emptyTitle: "No bookings yet",
+            count: bookings.length,
+            items: bookings,
+          },
+        ]
+      : [
+          {
+            key: "ALL",
+            label: "All",
+            emptyTitle: "No bookings yet",
+            count: bookings.length,
+            items: bookings,
+          },
+          {
+            key: "PENDING",
+            label: "Pending",
+            emptyTitle: "No pending requests",
+            count: pendingList.length,
+            items: pendingList,
+          },
+          {
+            key: "ACCEPTED",
+            label: "Accepted",
+            emptyTitle: "No accepted bookings",
+            count: acceptedList.length,
+            items: acceptedList,
+          },
+          {
+            key: "COMPLETED",
+            label: "Completed",
+            emptyTitle: "No completed bookings",
+            count: completedList.length,
+            items: completedList,
+          },
+          {
+            key: "CLOSED",
+            label: "Closed",
+            emptyTitle: "No closed bookings",
+            count: closedList.length,
+            items: closedList,
+          },
+        ];
 
   const currentTab = tabs.find((t) => t.key === activeTab) ?? tabs[0];
 
@@ -76,7 +117,7 @@ export function BookingsTabs({ bookings, viewerRole }: BookingsTabsProps) {
       <div
         role="tablist"
         aria-label="Filter bookings by status"
-        className="flex flex-wrap gap-2"
+        className="inline-flex flex-wrap gap-1.5 rounded-2xl border border-border bg-card p-1.5"
       >
         {tabs.map((tab) => {
           const isActive = tab.key === activeTab;
@@ -88,14 +129,28 @@ export function BookingsTabs({ bookings, viewerRole }: BookingsTabsProps) {
               aria-selected={isActive}
               onClick={() => setActiveTab(tab.key)}
               className={cn(
-                "inline-flex items-center gap-2 rounded-2xl border border-border px-3.5 py-2 text-sm font-bold transition-colors cursor-pointer",
+                "relative inline-flex items-center gap-2 rounded-full px-3.5 py-2 text-sm font-semibold transition-colors cursor-pointer",
                 isActive
-                  ? "bg-lime text-ink"
-                  : "bg-white text-ink hover:bg-surface"
+                  ? "text-ink"
+                  : "text-muted-foreground hover:text-ink"
               )}
             >
-              <span>{tab.label}</span>
-              <span className="rounded-full border border-border bg-surface px-1.5 py-0.5 text-xs font-bold text-ink">
+              {isActive && (
+                <motion.span
+                  layoutId="bookings-tab-pill"
+                  transition={{ type: "spring", stiffness: 420, damping: 34 }}
+                  className="absolute inset-0 rounded-full bg-lime"
+                />
+              )}
+              <span className="relative z-10">{tab.label}</span>
+              <span
+                className={cn(
+                  "relative z-10 rounded-full px-2 py-0.5 text-xs font-bold",
+                  isActive
+                    ? "bg-ink text-white"
+                    : "border border-border bg-inset text-ink"
+                )}
+              >
                 {tab.count}
               </span>
             </button>
@@ -104,29 +159,27 @@ export function BookingsTabs({ bookings, viewerRole }: BookingsTabsProps) {
       </div>
 
       {currentTab.items.length === 0 ? (
-        <Card className="p-8 text-center">
-          <h2 className="font-semibold text-xl font-bold text-ink">
-            {currentTab.emptyTitle}
-          </h2>
-          <p className="mt-1.5 text-sm font-medium text-muted-foreground">
-            {viewerRole === "HIRER"
+        <EmptyState
+          title={currentTab.emptyTitle}
+          description={
+            viewerRole === "HIRER"
               ? "Browse verified drivers and maids to send your first hire request."
-              : "Requests from families in your city will appear here."}
-          </p>
-          {viewerRole === "HIRER" && (
-            <div className="mt-5">
-              <Link href="/providers">
-                <Button>Browse providers</Button>
-              </Link>
-            </div>
-          )}
-        </Card>
+              : "Requests from families in your city will appear here."
+          }
+          actionLabel={viewerRole === "HIRER" ? "Browse providers" : undefined}
+          actionHref={viewerRole === "HIRER" ? "/providers" : undefined}
+        />
       ) : (
-        <div className="space-y-4">
-          {currentTab.items.map((booking) => (
-            <BookingCard key={booking.id} booking={booking} />
+        <Stagger key={currentTab.key} className="space-y-4">
+          {currentTab.items.map((booking, index) => (
+            <StaggerItem key={booking.id} index={index}>
+              <BookingCard
+                booking={booking}
+                showWorkDays={viewerRole === "PROVIDER"}
+              />
+            </StaggerItem>
           ))}
-        </div>
+        </Stagger>
       )}
     </div>
   );

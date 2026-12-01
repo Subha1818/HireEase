@@ -41,7 +41,7 @@ async function ProvidersLayoutContent({
   }
 
   return (
-    <div className="flex min-h-screen flex-col bg-surface">
+    <div className="flex min-h-screen flex-col bg-canvas">
       <Navbar />
       <div className="flex-1 pt-20">{children}</div>
       <Footer />
@@ -57,7 +57,7 @@ export default function ProvidersLayout({
   return (
     <Suspense
       fallback={
-        <div className="flex min-h-screen flex-col bg-surface">
+        <div className="flex min-h-screen flex-col bg-canvas">
           <Navbar />
           <div className="flex-1 pt-20">{children}</div>
           <Footer />

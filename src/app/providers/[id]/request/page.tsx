@@ -85,7 +85,7 @@ async function RequestPageContent({
                 </h1>
                 <span
                   className={`inline-flex items-center gap-1 rounded-full border border-border px-2 py-0.5 text-xs font-bold ${
-                    isDriver ? "bg-danger-soft text-danger" : "bg-surface text-ink"
+                    isDriver ? "bg-danger-soft text-danger" : "bg-canvas text-ink"
                   }`}
                 >
                   {isDriver ? (

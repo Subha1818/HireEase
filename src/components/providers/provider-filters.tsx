@@ -297,7 +297,7 @@ export function ProviderFilters({ filters, cities }: ProviderFiltersProps) {
                 }
                 className={cn(
                   "rounded-full border border-border px-2.5 py-1 text-xs font-bold transition-colors cursor-pointer",
-                  active ? "bg-lime text-ink" : "bg-white text-ink hover:bg-surface"
+                  active ? "bg-lime text-ink" : "bg-white text-ink hover:bg-canvas"
                 )}
               >
                 {lang}
@@ -322,7 +322,7 @@ export function ProviderFilters({ filters, cities }: ProviderFiltersProps) {
                 }
                 className={cn(
                   "rounded-full border border-border px-2.5 py-1 text-xs font-bold transition-colors cursor-pointer",
-                  active ? "bg-lime text-ink" : "bg-white text-ink hover:bg-surface"
+                  active ? "bg-lime text-ink" : "bg-white text-ink hover:bg-canvas"
                 )}
               >
                 {day.label}
@@ -351,7 +351,7 @@ export function ProviderFilters({ filters, cities }: ProviderFiltersProps) {
                     }
                     className={cn(
                       "rounded-full border border-border px-2.5 py-1 text-xs font-bold transition-colors cursor-pointer",
-                      active ? "bg-surface text-ink" : "bg-white text-ink hover:bg-surface"
+                      active ? "bg-canvas text-ink" : "bg-white text-ink hover:bg-canvas"
                     )}
                   >
                     {t}
@@ -380,7 +380,7 @@ export function ProviderFilters({ filters, cities }: ProviderFiltersProps) {
                       "rounded-full border border-border px-2.5 py-1 text-xs font-bold transition-colors cursor-pointer",
                       active
                         ? "bg-danger-soft text-danger"
-                        : "bg-white text-ink hover:bg-surface"
+                        : "bg-white text-ink hover:bg-canvas"
                     )}
                   >
                     {v}
@@ -411,7 +411,7 @@ export function ProviderFilters({ filters, cities }: ProviderFiltersProps) {
                       "rounded-full border border-border px-2.5 py-1 text-xs font-bold transition-colors cursor-pointer",
                       active
                         ? "bg-lime text-ink"
-                        : "bg-white text-ink hover:bg-surface"
+                        : "bg-white text-ink hover:bg-canvas"
                     )}
                   >
                     {svc}
@@ -482,7 +482,7 @@ export function ProviderFilters({ filters, cities }: ProviderFiltersProps) {
           onClick={() => setMobileOpen(false)}
         >
           <div
-            className="h-full w-full max-w-sm overflow-y-auto border-l border-border bg-surface p-5"
+            className="h-full w-full max-w-sm overflow-y-auto border-l border-border bg-canvas p-5"
             onClick={(e) => e.stopPropagation()}
           >
             <div className="mb-5 flex items-center justify-between border-b border-border pb-3">
@@ -503,10 +503,10 @@ export function ProviderFilters({ filters, cities }: ProviderFiltersProps) {
         </div>
       )}
 
-      {/* Desktop sidebar */}
-      <aside className="hidden lg:block">
-        <div className="rounded-2xl border border-border bg-white p-5">
-          <h2 className="mb-4 border-b border-border pb-3 font-semibold text-lg font-extrabold text-ink">
+      {/* Desktop sticky sidebar */}
+      <aside className="hidden lg:sticky lg:top-24 lg:block">
+        <div className="rounded-[20px] border border-border bg-card p-5">
+          <h2 className="mb-4 border-b border-border pb-3 text-base font-semibold text-foreground">
             Filters
           </h2>
           {filterFormContent}

@@ -46,7 +46,7 @@ export function Pagination({ page, totalPages, filters }: PaginationProps) {
             "inline-flex h-10 w-10 items-center justify-center rounded-2xl border border-border text-sm font-bold transition-colors",
             num === page
               ? "bg-lime text-ink"
-              : "bg-white text-ink hover:bg-surface"
+              : "bg-white text-ink hover:bg-canvas"
           )}
         >
           {num}

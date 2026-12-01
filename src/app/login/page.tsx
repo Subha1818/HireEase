@@ -28,14 +28,14 @@ async function LoginCardAction({
 
 export default function LoginPage({ searchParams }: LoginPageProps) {
   return (
-    <main className="flex min-h-screen flex-col items-center justify-center bg-surface px-4 pb-12 pt-24">
+    <main className="flex min-h-screen flex-col items-center justify-center bg-canvas px-4 pb-12 pt-24">
       <div className="w-full max-w-md space-y-6">
         <div className="flex justify-center">
           <Logo />
         </div>
 
         <Card className="overflow-hidden">
-          <div className="border-b border-border bg-surface px-6 py-4">
+          <div className="border-b border-border bg-canvas px-6 py-4">
             <span className="inline-block -rotate-1 rounded-full border border-border bg-lime px-2.5 py-0.5 text-xs font-bold text-ink">
               Quick sign-in
             </span>
@@ -61,7 +61,7 @@ export default function LoginPage({ searchParams }: LoginPageProps) {
               <LoginCardAction searchParams={searchParams} />
             </Suspense>
 
-            <div className="flex items-start gap-3 rounded-2xl border border-border bg-surface px-4 py-3 text-sm font-medium text-ink">
+            <div className="flex items-start gap-3 rounded-2xl border border-border bg-canvas px-4 py-3 text-sm font-medium text-ink">
               <ShieldCheck
                 className="mt-0.5 h-4 w-4 shrink-0 text-lime-text"
                 strokeWidth={2}

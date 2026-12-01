@@ -24,19 +24,19 @@ async function AdminProviderDetailContent({
   }
 
   return (
-    <div className="mx-auto w-full max-w-4xl space-y-6 px-4 py-8 sm:px-6 lg:px-8">
+    <div className="mx-auto w-full max-w-4xl space-y-6">
       <BackButton fallbackHref="/admin/providers" label="Back to providers" />
 
       <Card className="space-y-4 p-5">
         <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
           <div className="space-y-1 text-xs font-semibold text-muted-foreground">
             <p className="flex items-center gap-2 text-ink">
-              <Mail className="h-4 w-4" strokeWidth={2} />
+              <Mail className="h-4 w-4 text-slate-600" strokeWidth={1.75} />
               <span>{provider.user.email}</span>
             </p>
             {provider.user.phone && (
               <p className="flex items-center gap-2 text-ink">
-                <Phone className="h-4 w-4" strokeWidth={2} />
+                <Phone className="h-4 w-4 text-slate-600" strokeWidth={1.75} />
                 <span>{provider.user.phone}</span>
               </p>
             )}
@@ -50,7 +50,7 @@ async function AdminProviderDetailContent({
 
         {provider.verificationStatus === "REJECTED" &&
           provider.rejectionReason && (
-            <div className="rounded-2xl border border-border bg-danger p-3.5 text-sm font-semibold text-white">
+            <div className="rounded-2xl border border-danger/25 bg-danger-soft p-3.5 text-sm font-semibold text-danger">
               Rejection reason: {provider.rejectionReason}
             </div>
           )}

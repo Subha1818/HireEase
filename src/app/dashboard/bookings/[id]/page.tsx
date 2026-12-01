@@ -74,7 +74,7 @@ async function BookingDetailContent({
       <Card className="overflow-hidden">
         <div
           className={`flex items-center justify-between border-b border-border px-6 py-3 ${
-            isDriver ? "bg-danger-soft text-danger" : "bg-surface text-ink"
+            isDriver ? "bg-danger-soft text-danger" : "bg-canvas text-ink"
           }`}
         >
           <span className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wide">
@@ -111,7 +111,7 @@ async function BookingDetailContent({
               </div>
             </div>
 
-            <div className="rounded-2xl border border-border bg-surface px-4 py-2.5">
+            <div className="rounded-2xl border border-border bg-canvas px-4 py-2.5">
               <p className="text-xs font-bold text-muted-foreground">Rate snapshot</p>
               <p className="font-semibold text-lg font-extrabold text-ink">
                 ₹{booking.rateAmountSnapshot.toLocaleString("en-IN")}{" "}
@@ -131,7 +131,7 @@ async function BookingDetailContent({
         </CardHeader>
 
         <CardContent className="space-y-6 pt-6">
-          <div className="grid grid-cols-1 gap-4 rounded-2xl border border-border bg-surface p-4 sm:grid-cols-2">
+          <div className="grid grid-cols-1 gap-4 rounded-2xl border border-border bg-canvas p-4 sm:grid-cols-2">
             <div className="space-y-1">
               <p className="flex items-center gap-1.5 text-xs font-bold text-muted-foreground">
                 <Calendar className="h-3.5 w-3.5 text-ink" strokeWidth={2} />
@@ -166,7 +166,7 @@ async function BookingDetailContent({
               <p className="text-xs font-bold text-muted-foreground">
                 Request message
               </p>
-              <p className="rounded-2xl border border-border bg-surface p-3.5 text-sm font-medium text-ink">
+              <p className="rounded-2xl border border-border bg-canvas p-3.5 text-sm font-medium text-ink">
                 {booking.message}
               </p>
             </div>
@@ -175,7 +175,7 @@ async function BookingDetailContent({
           {booking.providerNote && (
             <div className="space-y-1.5">
               <p className="text-xs font-bold text-muted-foreground">Provider note</p>
-              <p className="rounded-2xl border border-border bg-surface p-3.5 text-sm font-semibold text-ink">
+              <p className="rounded-2xl border border-border bg-canvas p-3.5 text-sm font-semibold text-ink">
                 {booking.providerNote}
               </p>
             </div>
@@ -213,7 +213,7 @@ async function BookingDetailContent({
                 </div>
               </div>
             ) : (
-              <div className="flex items-start gap-3 rounded-2xl border border-border bg-surface px-4 py-3 text-sm font-medium text-ink">
+              <div className="flex items-start gap-3 rounded-2xl border border-border bg-canvas px-4 py-3 text-sm font-medium text-ink">
                 <Lock
                   className="mt-0.5 h-4 w-4 shrink-0 text-ink"
                   strokeWidth={2}

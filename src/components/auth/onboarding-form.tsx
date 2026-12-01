@@ -39,7 +39,7 @@ export function OnboardingForm() {
               "group relative flex flex-col items-start gap-4 rounded-2xl border border-border p-5 text-left transition-[transform,box-shadow,background-color] duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-taxi cursor-pointer",
               role === "HIRER"
                 ? "bg-lime shadow-[4px_4px_0_0_#1A1A1A]"
-                : "bg-white hover:bg-surface"
+                : "bg-white hover:bg-canvas"
             )}
           >
             <div className="flex w-full items-start justify-between">
@@ -104,8 +104,8 @@ export function OnboardingForm() {
             className={cn(
               "group relative flex flex-col items-start gap-4 rounded-2xl border border-border p-5 text-left transition-[transform,box-shadow,background-color] duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-taxi cursor-pointer",
               role === "PROVIDER"
-                ? "bg-surface shadow-[4px_4px_0_0_#1A1A1A]"
-                : "bg-white hover:bg-surface"
+                ? "bg-canvas shadow-[4px_4px_0_0_#1A1A1A]"
+                : "bg-white hover:bg-canvas"
             )}
           >
             <div className="flex w-full items-start justify-between">

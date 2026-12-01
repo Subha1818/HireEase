@@ -3,7 +3,7 @@ import { Card } from "@/components/ui/card";
 
 export default function NotFound() {
   return (
-    <main className="flex min-h-screen items-center justify-center bg-surface px-4 py-16">
+    <main className="flex min-h-screen items-center justify-center bg-canvas px-4 py-16">
       <Card className="max-w-md space-y-4 p-8 text-center">
         <h1 className="font-semibold text-3xl font-extrabold text-ink">
           Page not found
