@@ -68,10 +68,10 @@ function SearchVignette({
   progress: MotionValue<number>;
   staticMode?: boolean;
 }) {
-  const row1Opacity = useTransform(progress, [0.0, 0.12], [0.4, 1]);
-  const row1Y = useTransform(progress, [0.0, 0.12], [8, 0]);
-  const row2Opacity = useTransform(progress, [0.08, 0.22], [0.25, 1]);
-  const row2Y = useTransform(progress, [0.08, 0.22], [10, 0]);
+  const row1Opacity = useTransform(progress, [0.0, 0.12], [0.75, 1]);
+  const row1Y = useTransform(progress, [0.0, 0.12], [6, 0]);
+  const row2Opacity = useTransform(progress, [0.08, 0.22], [0.75, 1]);
+  const row2Y = useTransform(progress, [0.08, 0.22], [8, 0]);
 
   return (
     <div className="w-full max-w-lg rounded-[24px] border border-border bg-inset p-5 sm:p-6">
@@ -103,8 +103,8 @@ function SearchVignette({
           className="flex items-center justify-between gap-2 rounded-2xl border border-border bg-card p-3.5"
         >
           <div className="flex min-w-0 items-center gap-3">
-            <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-slate-100 text-slate-700">
-              <Car className="h-4 w-4" strokeWidth={1.75} />
+            <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-border bg-inset text-ink">
+              <Car className="h-4 w-4 text-category-driver" strokeWidth={1.75} />
             </span>
             <div className="min-w-0">
               <div className="flex items-center gap-2">
@@ -119,7 +119,7 @@ function SearchVignette({
               </p>
             </div>
           </div>
-          <span className="shrink-0 rounded-full bg-slate-100 px-3 py-1 text-xs font-semibold text-slate-700">
+          <span className="shrink-0 rounded-full border border-border bg-inset px-3 py-1 text-xs font-semibold text-ink">
             ₹18,000/mo
           </span>
         </motion.div>
@@ -129,8 +129,8 @@ function SearchVignette({
           className="flex items-center justify-between gap-2 rounded-2xl border border-border bg-card p-3.5"
         >
           <div className="flex min-w-0 items-center gap-3">
-            <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-tan-100 text-tan-700">
-              <Home className="h-4 w-4" strokeWidth={1.75} />
+            <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-border bg-inset text-ink">
+              <Home className="h-4 w-4 text-category-maid" strokeWidth={1.75} />
             </span>
             <div className="min-w-0">
               <div className="flex items-center gap-2">
@@ -145,7 +145,7 @@ function SearchVignette({
               </p>
             </div>
           </div>
-          <span className="shrink-0 rounded-full bg-tan-100 px-3 py-1 text-xs font-semibold text-tan-700">
+          <span className="shrink-0 rounded-full border border-border bg-inset px-3 py-1 text-xs font-semibold text-ink">
             ₹12,000/mo
           </span>
         </motion.div>
@@ -161,9 +161,9 @@ function RequestVignette({
   progress: MotionValue<number>;
   staticMode?: boolean;
 }) {
-  const f1Opacity = useTransform(progress, [0.3, 0.4], [0.4, 1]);
-  const f2Opacity = useTransform(progress, [0.38, 0.48], [0.4, 1]);
-  const f3Opacity = useTransform(progress, [0.46, 0.56], [0.4, 1]);
+  const f1Opacity = useTransform(progress, [0.3, 0.4], [0.75, 1]);
+  const f2Opacity = useTransform(progress, [0.38, 0.48], [0.75, 1]);
+  const f3Opacity = useTransform(progress, [0.46, 0.56], [0.75, 1]);
   const btnScale = useTransform(progress, [0.54, 0.59, 0.64], [1, 0.96, 1]);
 
   return (
@@ -304,7 +304,7 @@ function ConnectVignette({
           {!staticMode && (
             <motion.p
               style={{ opacity: pendingOpacity }}
-              className="absolute inset-0 font-display text-lg font-bold tracking-wider text-white/50"
+              className="absolute inset-0 font-display text-lg font-bold tracking-wider text-white/75"
             >
               +91 ••••• •••89
             </motion.p>

@@ -37,7 +37,7 @@ export function ProviderTypeTabs({ filters }: ProviderTypeTabsProps) {
     <div
       role="tablist"
       aria-label="Provider type"
-      className="inline-flex flex-wrap gap-1 rounded-2xl border border-border bg-card p-1"
+      className="inline-flex flex-wrap gap-1 rounded-[12px] border border-border bg-card p-1"
     >
       {tabs.map((tab) => {
         const Icon = tab.icon;
@@ -50,15 +50,17 @@ export function ProviderTypeTabs({ filters }: ProviderTypeTabsProps) {
             aria-selected={active}
             onClick={() => selectType(tab.value)}
             className={cn(
-              "relative inline-flex items-center gap-2 rounded-full px-4 py-2 text-sm font-semibold transition-colors cursor-pointer",
-              active ? "text-ink" : "text-muted-foreground hover:text-ink"
+              "relative inline-flex items-center gap-2 rounded-[10px] px-3.5 py-1.5 text-sm font-medium transition-colors cursor-pointer",
+              active
+                ? "font-semibold text-ink"
+                : "text-text-secondary hover:text-ink"
             )}
           >
             {active && (
               <motion.span
                 layoutId="provider-type-pill"
                 transition={{ type: "spring", stiffness: 420, damping: 34 }}
-                className="absolute inset-0 rounded-full bg-lime"
+                className="absolute inset-0 rounded-[10px] bg-lime"
               />
             )}
             <Icon className="relative z-10 h-4 w-4" strokeWidth={1.75} />

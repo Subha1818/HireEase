@@ -30,7 +30,7 @@ export function Dialog({ open, onOpenChange, children }: DialogProps) {
             animate={{ opacity: 1, scale: 1 }}
             exit={{ opacity: 0, scale: 0.97 }}
             transition={{ duration: 0.18, ease: [0.22, 1, 0.36, 1] }}
-            className="relative w-full max-w-lg rounded-[20px] border border-border bg-card p-6 text-foreground shadow-lg"
+            className="hx-floating-shadow relative w-full max-w-lg rounded-[14px] border border-border bg-card p-6 text-foreground"
             onClick={(e) => e.stopPropagation()}
           >
             <button

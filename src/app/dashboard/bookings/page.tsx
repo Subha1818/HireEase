@@ -5,7 +5,6 @@ import { getBookingsForUser } from "@/lib/bookings";
 import { prisma } from "@/lib/prisma";
 import { BookingsTabs } from "@/components/bookings/bookings-tabs";
 import { PageHeader } from "@/components/layout/page-header";
-import { Badge } from "@/components/ui/badge";
 
 async function BookingsContent() {
   const session = await auth();
@@ -37,11 +36,6 @@ async function BookingsContent() {
           isProvider
             ? "Review incoming requests, accept schedules, and track active bookings."
             : "Track your sent hire requests, accepted schedules, and past bookings."
-        }
-        badge={
-          <Badge variant={isProvider ? "tan" : "lime"}>
-            {isProvider ? "Provider portal" : "Hirer portal"}
-          </Badge>
         }
       />
 

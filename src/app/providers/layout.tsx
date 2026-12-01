@@ -43,7 +43,9 @@ async function ProvidersLayoutContent({
   return (
     <div className="flex min-h-screen flex-col bg-canvas">
       <Navbar />
-      <div className="flex-1 pt-20">{children}</div>
+      <main className="mx-auto w-full max-w-[1200px] flex-1 px-4 pb-10 pt-24 sm:px-6 lg:px-8">
+        {children}
+      </main>
       <Footer />
     </div>
   );
@@ -59,7 +61,9 @@ export default function ProvidersLayout({
       fallback={
         <div className="flex min-h-screen flex-col bg-canvas">
           <Navbar />
-          <div className="flex-1 pt-20">{children}</div>
+          <main className="mx-auto w-full max-w-[1200px] flex-1 px-4 pb-10 pt-24 sm:px-6 lg:px-8">
+            {children}
+          </main>
           <Footer />
         </div>
       }

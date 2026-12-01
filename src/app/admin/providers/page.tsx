@@ -5,7 +5,6 @@ import { Search } from "lucide-react";
 import { getAdminProviders } from "@/lib/admin";
 import { AdminProvidersMasterDetail } from "@/components/admin/admin-providers-master-detail";
 import { PageHeader } from "@/components/layout/page-header";
-import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { cn } from "@/lib/utils";
@@ -40,11 +39,10 @@ async function AdminProvidersContent({
       <PageHeader
         title="Provider verification"
         description="Review provider profiles, inspect details, and approve or reject applications."
-        badge={<Badge variant="slate">Admin portal</Badge>}
       />
 
       <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
-        <div className="inline-flex flex-wrap gap-1.5 rounded-full border border-border bg-card p-1">
+        <div className="inline-flex flex-wrap gap-1 rounded-[12px] border border-border bg-card p-1">
           {TABS.map((tab) => {
             const active = tab.status === status;
             return (
@@ -54,16 +52,16 @@ async function AdminProvidersContent({
                   q ? `&q=${encodeURIComponent(q)}` : ""
                 }`}
                 className={cn(
-                  "inline-flex items-center gap-2 rounded-full px-4 py-1.5 text-sm font-semibold transition-colors",
+                  "inline-flex items-center gap-2 rounded-[10px] px-3.5 py-1.5 text-sm font-medium transition-colors",
                   active
-                    ? "bg-lime text-ink"
-                    : "text-muted-foreground hover:text-ink"
+                    ? "bg-lime font-semibold text-ink"
+                    : "text-text-secondary hover:text-ink"
                 )}
               >
                 <span>{tab.label}</span>
                 <span
                   className={cn(
-                    "rounded-full px-2 py-0.5 text-xs font-bold",
+                    "rounded-full px-2 py-0.5 text-xs font-semibold tabular-nums",
                     active ? "bg-ink/10 text-ink" : "bg-inset text-ink"
                   )}
                 >

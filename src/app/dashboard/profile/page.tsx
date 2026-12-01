@@ -6,7 +6,6 @@ import { HirerProfileForm } from "@/components/hirer/hirer-profile-form";
 import { PageHeader } from "@/components/layout/page-header";
 import { ProfileView } from "@/components/provider/profile-view";
 import { VerificationStatusBanner } from "@/components/provider/verification-status-banner";
-import { Badge } from "@/components/ui/badge";
 
 async function ProfileContent() {
   const session = await auth();
@@ -39,7 +38,6 @@ async function ProfileContent() {
         <PageHeader
           title="My profile"
           description="Manage your public listing, rates, schedule, and service details."
-          badge={<Badge variant="tan">Provider portal</Badge>}
         />
         {user.providerProfile && (
           <VerificationStatusBanner
@@ -63,7 +61,6 @@ async function ProfileContent() {
         <PageHeader
           title="My profile"
           description="Update your contact details and default service address for faster bookings."
-          badge={<Badge variant="lime">Hirer portal</Badge>}
         />
         <HirerProfileForm
           initialData={{

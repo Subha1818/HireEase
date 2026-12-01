@@ -46,40 +46,15 @@ export function AvailabilityToggle({
 
   return (
     <div className="space-y-3">
-      <div
-        className={cn(
-          "flex flex-col gap-4 rounded-[20px] border p-5 transition-colors duration-200 sm:flex-row sm:items-center sm:justify-between",
-          available
-            ? "border-ink bg-lime text-ink"
-            : "border-border bg-card text-foreground"
-        )}
-      >
+      <div className="flex flex-col gap-4 rounded-[14px] border border-border bg-card p-5 sm:flex-row sm:items-center sm:justify-between">
         <div className="space-y-1">
-          <div className="flex items-center gap-2">
-            <span
-              className={cn(
-                "h-2.5 w-2.5 rounded-full",
-                available
-                  ? "hx-pulse-dot bg-ink"
-                  : "bg-muted-foreground"
-              )}
-              aria-hidden="true"
-            />
-            <p className="text-base font-semibold">
-              {available
-                ? "You are visible to hirers"
-                : "Your profile is paused"}
-            </p>
-          </div>
-          <p
-            className={cn(
-              "text-xs font-medium",
-              available ? "text-ink/80" : "text-muted-foreground"
-            )}
-          >
+          <p className="text-[15px] leading-[22px] font-semibold text-ink">
+            {available ? "You are visible to hirers" : "Your profile is paused"}
+          </p>
+          <p className="text-xs leading-4 font-medium text-text-secondary">
             {available
-              ? "Verified families in your city can find your profile and send hire requests."
-              : "Turn this back on whenever you are ready to accept new requests."}
+              ? "Families in your city can find your profile and send hire requests."
+              : "Turn this on whenever you are ready to accept new requests."}
           </p>
         </div>
 
@@ -91,16 +66,18 @@ export function AvailabilityToggle({
           disabled={isPending}
           onClick={handleToggle}
           className={cn(
-            "relative inline-flex h-8 w-14 shrink-0 cursor-pointer items-center rounded-full border border-ink p-1 transition-colors disabled:opacity-60",
-            available ? "justify-end bg-ink" : "justify-start bg-canvas"
+            "relative inline-flex h-8 w-14 shrink-0 items-center rounded-full border p-1 transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ink focus-visible:ring-offset-2 disabled:opacity-60 cursor-pointer",
+            available
+              ? "border-ink bg-lime"
+              : "border-border-strong bg-inset"
           )}
         >
           <motion.span
             layout
             transition={{ type: "spring", stiffness: 500, damping: 32 }}
             className={cn(
-              "inline-block h-6 w-6 rounded-full",
-              available ? "bg-lime" : "bg-ink"
+              "h-5 w-5 rounded-full",
+              available ? "ml-auto bg-ink" : "mr-auto bg-text-secondary"
             )}
           />
         </button>
@@ -109,15 +86,16 @@ export function AvailabilityToggle({
       <AnimatePresence>
         {toast && (
           <motion.div
-            initial={{ opacity: 0, y: 8 }}
+            initial={{ opacity: 0, y: 12 }}
             animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: 8 }}
+            exit={{ opacity: 0, y: 12 }}
+            transition={{ duration: 0.2 }}
             role="status"
             className={cn(
-              "fixed bottom-5 right-5 z-50 rounded-2xl border px-4 py-3 text-xs font-semibold shadow-lg",
+              "hx-floating-shadow fixed bottom-5 right-5 z-40 rounded-[14px] border px-4 py-3 text-sm font-medium",
               toast.type === "error"
-                ? "border-danger bg-danger-soft text-danger"
-                : "border-ink bg-ink text-white"
+                ? "border-status-danger/25 bg-status-danger-bg text-status-danger"
+                : "border-border bg-card text-ink"
             )}
           >
             {toast.message}

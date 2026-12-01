@@ -34,7 +34,7 @@ function RevealWord({
 }) {
   const start = index / total;
   const end = Math.min(1, start + 1.5 / total);
-  const opacity = useTransform(progress, [start, end], [0.22, 1]);
+  const opacity = useTransform(progress, [start, end], [0.65, 1]);
 
   return (
     <motion.span style={{ opacity }} className="inline-block">

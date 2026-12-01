@@ -212,15 +212,15 @@ export function ProfileWizard({
               <div
                 key={label}
                 className={cn(
-                  "flex items-center gap-2 rounded-2xl border border-border px-3 py-2 text-xs font-bold",
+                  "flex items-center gap-2 rounded-[10px] border px-3 py-2 text-xs font-medium",
                   isActive
-                    ? "bg-lime text-ink shadow-[2px_2px_0_0_#1A1A1A]"
+                    ? "border-2 border-ink bg-card font-semibold text-ink"
                     : isComplete
-                    ? "bg-lime text-ink"
-                    : "bg-white text-muted-foreground"
+                    ? "border-border bg-lime text-ink"
+                    : "border-border bg-card text-text-secondary"
                 )}
               >
-                <span>0{stepNum}</span>
+                <span className="tabular-nums">0{stepNum}</span>
                 <span className="truncate">{label}</span>
               </div>
             );
@@ -242,38 +242,28 @@ export function ProfileWizard({
                     }
                     aria-pressed={watchedType === "DRIVER"}
                     className={cn(
-                      "flex items-start justify-between rounded-2xl border border-border p-5 text-left transition-[transform,box-shadow,background-color] cursor-pointer",
+                      "flex items-start justify-between rounded-[14px] bg-card p-5 text-left text-ink transition-colors cursor-pointer",
                       watchedType === "DRIVER"
-                        ? "bg-danger-soft text-danger shadow-[4px_4px_0_0_#1A1A1A]"
-                        : "bg-white text-ink hover:bg-canvas"
+                        ? "border-2 border-ink"
+                        : "border border-border hover:border-border-strong"
                     )}
                   >
                     <div className="space-y-2">
-                      <div className="flex h-10 w-10 items-center justify-center rounded-2xl border border-border bg-white text-ink">
-                        <Car className="h-5 w-5" strokeWidth={2} />
+                      <div className="flex h-10 w-10 items-center justify-center rounded-[10px] border border-border bg-inset text-ink">
+                        <Car className="h-5 w-5" strokeWidth={1.75} />
                       </div>
-                      <p className="font-semibold text-lg font-bold">Driver</p>
-                      <p
-                        className={cn(
-                          "text-xs font-medium",
-                          watchedType === "DRIVER"
-                            ? "text-white/95"
-                            : "text-muted-foreground"
-                        )}
-                      >
+                      <p className="text-[15px] font-semibold text-ink">
+                        Driver
+                      </p>
+                      <p className="text-xs text-text-secondary">
                         Personal or family driving, daily commutes, errands
                       </p>
                     </div>
-                    <span
-                      className={cn(
-                        "flex h-5 w-5 items-center justify-center rounded-full border border-border",
-                        watchedType === "DRIVER"
-                          ? "bg-ink text-white"
-                          : "bg-white text-transparent"
-                      )}
-                    >
-                      <Check className="h-3 w-3" strokeWidth={2.5} />
-                    </span>
+                    {watchedType === "DRIVER" && (
+                      <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-ink text-white">
+                        <Check className="h-3 w-3" strokeWidth={2.5} />
+                      </span>
+                    )}
                   </button>
 
                   <button
@@ -283,31 +273,26 @@ export function ProfileWizard({
                     }
                     aria-pressed={watchedType === "MAID"}
                     className={cn(
-                      "flex items-start justify-between rounded-2xl border border-border p-5 text-left transition-[transform,box-shadow,background-color] cursor-pointer",
+                      "flex items-start justify-between rounded-[14px] bg-card p-5 text-left text-ink transition-colors cursor-pointer",
                       watchedType === "MAID"
-                        ? "bg-canvas text-ink shadow-[4px_4px_0_0_#1A1A1A]"
-                        : "bg-white text-ink hover:bg-canvas"
+                        ? "border-2 border-ink"
+                        : "border border-border hover:border-border-strong"
                     )}
                   >
                     <div className="space-y-2">
-                      <div className="flex h-10 w-10 items-center justify-center rounded-2xl border border-border bg-white text-ink">
-                        <Home className="h-5 w-5" strokeWidth={2} />
+                      <div className="flex h-10 w-10 items-center justify-center rounded-[10px] border border-border bg-inset text-ink">
+                        <Home className="h-5 w-5" strokeWidth={1.75} />
                       </div>
-                      <p className="font-semibold text-lg font-bold">Maid</p>
-                      <p className="text-xs font-medium text-muted-foreground">
+                      <p className="text-[15px] font-semibold text-ink">Maid</p>
+                      <p className="text-xs text-text-secondary">
                         Housekeeping, cooking, laundry, elder or child care
                       </p>
                     </div>
-                    <span
-                      className={cn(
-                        "flex h-5 w-5 items-center justify-center rounded-full border border-border",
-                        watchedType === "MAID"
-                          ? "bg-ink text-white"
-                          : "bg-white text-transparent"
-                      )}
-                    >
-                      <Check className="h-3 w-3" strokeWidth={2.5} />
-                    </span>
+                    {watchedType === "MAID" && (
+                      <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-ink text-white">
+                        <Check className="h-3 w-3" strokeWidth={2.5} />
+                      </span>
+                    )}
                   </button>
                 </div>
                 {errors.type && (
@@ -353,7 +338,7 @@ export function ProfileWizard({
                   rows={4}
                   maxLength={600}
                   placeholder="Share your work background, routes or household tasks you handle best, and what families appreciate about working with you."
-                  className="w-full rounded-2xl border border-border bg-white px-3.5 py-2.5 text-sm font-medium text-ink placeholder:text-muted-foreground/70 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-taxi"
+                  className="w-full rounded-[10px] border border-border bg-card px-3.5 py-2.5 text-sm font-medium text-ink placeholder:text-muted-foreground/70 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ink"
                   {...register("bio")}
                 />
                 {errors.bio && (
@@ -396,7 +381,7 @@ export function ProfileWizard({
                           className={cn(
                             "rounded-full border border-border px-3 py-1.5 text-xs font-bold transition-colors cursor-pointer",
                             active
-                              ? "bg-lime text-ink shadow-[2px_2px_0_0_#1A1A1A]"
+                              ? "border-2 border-ink bg-card text-ink"
                               : "bg-white text-ink hover:bg-canvas"
                           )}
                         >
@@ -448,7 +433,7 @@ export function ProfileWizard({
                         className={cn(
                           "h-11 rounded-2xl border border-border text-xs font-bold transition-colors cursor-pointer",
                           watchedRateUnit === unit
-                            ? "bg-lime text-ink shadow-[2px_2px_0_0_#1A1A1A]"
+                            ? "border-2 border-ink bg-card text-ink"
                             : "bg-white text-ink hover:bg-canvas"
                         )}
                       >
@@ -513,7 +498,7 @@ export function ProfileWizard({
                         className={cn(
                           "rounded-full border border-border px-3.5 py-2 text-xs font-bold transition-colors cursor-pointer",
                           active
-                            ? "bg-lime text-ink shadow-[2px_2px_0_0_#1A1A1A]"
+                            ? "border-2 border-ink bg-card text-ink"
                             : "bg-white text-ink hover:bg-canvas"
                         )}
                       >
@@ -615,7 +600,7 @@ export function ProfileWizard({
                             className={cn(
                               "rounded-2xl border border-border px-4 py-2.5 text-sm font-bold transition-colors cursor-pointer",
                               active
-                                ? "bg-danger-soft text-danger shadow-[2px_2px_0_0_#1A1A1A]"
+                                ? "border-2 border-ink bg-card text-ink"
                                 : "bg-white text-ink hover:bg-canvas"
                             )}
                           >
@@ -651,7 +636,7 @@ export function ProfileWizard({
                             className={cn(
                               "rounded-full border border-border px-3.5 py-2 text-xs font-bold transition-colors cursor-pointer",
                               active
-                                ? "bg-lime text-ink shadow-[2px_2px_0_0_#1A1A1A]"
+                                ? "border-2 border-ink bg-card text-ink"
                                 : "bg-white text-ink hover:bg-canvas"
                             )}
                           >
@@ -687,7 +672,7 @@ export function ProfileWizard({
                             className={cn(
                               "rounded-full border border-border px-4 py-2 text-xs font-bold transition-colors cursor-pointer",
                               active
-                                ? "bg-canvas text-ink shadow-[2px_2px_0_0_#1A1A1A]"
+                                ? "border-2 border-ink bg-card text-ink"
                                 : "bg-white text-ink hover:bg-canvas"
                             )}
                           >
@@ -725,7 +710,7 @@ export function ProfileWizard({
                             className={cn(
                               "rounded-full border border-border px-3.5 py-2 text-xs font-bold transition-colors cursor-pointer",
                               active
-                                ? "bg-lime text-ink shadow-[2px_2px_0_0_#1A1A1A]"
+                                ? "border-2 border-ink bg-card text-ink"
                                 : "bg-white text-ink hover:bg-canvas"
                             )}
                           >

@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import { Search, SlidersHorizontal, X } from "lucide-react";
-import { SORT_OPTIONS, type ProviderFiltersState } from "@/lib/providers";
+import { type ProviderFiltersState } from "@/lib/providers";
 import { buildProviderHref } from "@/lib/provider-url";
 import {
   DAY_OPTIONS,
@@ -117,23 +117,6 @@ export function ProviderFilters({ filters, cities }: ProviderFiltersProps) {
             className="pl-9"
           />
         </div>
-      </div>
-
-      <div className="space-y-2">
-        <Label htmlFor="filter-sort">Sort by</Label>
-        <Select
-          id="filter-sort"
-          value={filters.sort}
-          onChange={(e) =>
-            apply({ sort: e.target.value as ProviderFiltersState["sort"] })
-          }
-        >
-          {SORT_OPTIONS.map((opt) => (
-            <option key={opt.value} value={opt.value}>
-              {opt.label}
-            </option>
-          ))}
-        </Select>
       </div>
 
       <div className="space-y-3 border-t border-border pt-4">

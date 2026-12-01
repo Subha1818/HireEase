@@ -18,9 +18,9 @@ export function FadeUp({ children, delay = 0, className }: FadeUpProps) {
 
   return (
     <motion.div
-      initial={{ opacity: 0, y: 12 }}
+      initial={{ opacity: 0, y: 6 }}
       animate={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.35, delay, ease: [0.22, 1, 0.36, 1] }}
+      transition={{ duration: 0.2, delay, ease: [0.22, 1, 0.36, 1] }}
       className={cn(className)}
     >
       {children}

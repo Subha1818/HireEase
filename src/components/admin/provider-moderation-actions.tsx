@@ -143,7 +143,7 @@ export function ProviderModerationActions({
               value={reason}
               onChange={(e) => setReason(e.target.value)}
               placeholder="e.g., Please add a clearer headline and list your local routes."
-              className="w-full rounded-2xl border border-border bg-white px-3.5 py-2.5 text-sm font-medium text-ink placeholder:text-muted-foreground/70 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-taxi"
+              className="w-full rounded-[10px] border border-border bg-card px-3.5 py-2.5 text-sm font-medium text-ink placeholder:text-muted-foreground/70 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ink"
             />
           </div>
 

@@ -2,42 +2,43 @@
 
 :root {
   --background: #FFFFFF;
-  --canvas: #EEEAE2;
+  --canvas: #EFEFE9;
   --card: #FFFFFF;
-  --inset: #F7F4EE;
+  --inset: #F7F7F3;
   --foreground: #0F1400;
   --ink: #0F1400;
+  --text-secondary: #5E6355;
   --muted-foreground: #5E6355;
-  --border: #DDD8CC;
-
-  --sidebar: #0F1400;
-  --sidebar-hover: #1A2105;
-  --sidebar-foreground: #D9DCCB;
-  --sidebar-muted: #8C927C;
+  --text-muted: #7B8070;
+  --border: #E1E0D8;
+  --border-strong: #CFCEC4;
 
   --lime: #C6FF3D;
   --lime-hover: #B5F02A;
   --lime-text: #2F6F00;
 
-  --slate-50: #F1F4F8;
-  --slate-100: #E3E8EF;
-  --slate-500: #64748B;
-  --slate-600: #475569;
-  --slate-700: #334155;
+  --status-pending: #7A5200;
+  --status-pending-bg: #FFF1CC;
+  --status-accepted: #2F6F00;
+  --status-accepted-bg: #E8F6CC;
+  --status-completed: #3B4030;
+  --status-completed-bg: #E7E8DF;
+  --status-danger: #A32117;
+  --status-danger-bg: #FDE7E4;
+  --status-info: #334155;
+  --status-info-bg: #E3E8EF;
 
-  --tan-100: #F6EADB;
-  --tan-200: #EBD3B8;
-  --tan-500: #D6A77A;
-  --tan-700: #8A5A2B;
+  --danger: #A32117;
+  --danger-soft: #FDE7E4;
+  --warning-soft: #FFF1CC;
 
-  --danger: #D92D20;
-  --danger-soft: #FFE4E1;
-  --warning-soft: #FFEFC2;
+  --category-driver: #64748B;
+  --category-maid: #D6A77A;
 
   --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
   --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
   --dur-fast: 150ms;
-  --dur: 250ms;
+  --dur: 200ms;
   --dur-slow: 500ms;
 }
 
@@ -48,32 +49,33 @@
   --color-inset: var(--inset);
   --color-foreground: var(--foreground);
   --color-ink: var(--ink);
+  --color-text-secondary: var(--text-secondary);
   --color-muted-foreground: var(--muted-foreground);
+  --color-text-muted: var(--text-muted);
   --color-border: var(--border);
-
-  --color-sidebar: var(--sidebar);
-  --color-sidebar-hover: var(--sidebar-hover);
-  --color-sidebar-foreground: var(--sidebar-foreground);
-  --color-sidebar-muted: var(--sidebar-muted);
+  --color-border-strong: var(--border-strong);
 
   --color-lime: var(--lime);
   --color-lime-hover: var(--lime-hover);
   --color-lime-text: var(--lime-text);
 
-  --color-slate-50: var(--slate-50);
-  --color-slate-100: var(--slate-100);
-  --color-slate-500: var(--slate-500);
-  --color-slate-600: var(--slate-600);
-  --color-slate-700: var(--slate-700);
-
-  --color-tan-100: var(--tan-100);
-  --color-tan-200: var(--tan-200);
-  --color-tan-500: var(--tan-500);
-  --color-tan-700: var(--tan-700);
+  --color-status-pending: var(--status-pending);
+  --color-status-pending-bg: var(--status-pending-bg);
+  --color-status-accepted: var(--status-accepted);
+  --color-status-accepted-bg: var(--status-accepted-bg);
+  --color-status-completed: var(--status-completed);
+  --color-status-completed-bg: var(--status-completed-bg);
+  --color-status-danger: var(--status-danger);
+  --color-status-danger-bg: var(--status-danger-bg);
+  --color-status-info: var(--status-info);
+  --color-status-info-bg: var(--status-info-bg);
 
   --color-danger: var(--danger);
   --color-danger-soft: var(--danger-soft);
   --color-warning-soft: var(--warning-soft);
+
+  --color-category-driver: var(--category-driver);
+  --color-category-maid: var(--category-maid);
 
   --font-sans: var(--font-sans), ui-sans-serif, system-ui, sans-serif;
   --font-display: var(--font-unbounded), ui-sans-serif, system-ui, sans-serif;
@@ -110,14 +112,17 @@ h1, h2, h3, h4, .font-heading {
   min-height: 560px;
 }
 
+/* Landing hero bottom pill & tagline (uses HireEase tokens) */
 .hx-tagline {
-  display: inline-block;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
   padding: 6px 14px;
   border-radius: 999px;
-  border: 1.5px solid var(--ink);
-  background-color: var(--lime);
+  border: 1px solid var(--ink);
+  background: var(--lime);
   color: var(--ink);
-  font-size: 12px;
+  font-size: 11px;
   font-weight: 700;
   letter-spacing: 0.08em;
   text-transform: uppercase;
@@ -133,40 +138,40 @@ h1, h2, h3, h4, .font-heading {
 .hx-pill {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
-  padding: 8px 18px;
+  justify-content: center;
+  padding: 11px 22px;
   border-radius: 999px;
-  border: 1.5px solid var(--ink);
-  background-color: var(--lime);
+  border: 1px solid var(--ink);
+  background: var(--lime);
   color: var(--ink);
-  font-size: 13px;
+  font-size: 14px;
   font-weight: 700;
   text-decoration: none;
-  transition: background-color var(--dur-fast) ease, transform var(--dur-fast) var(--ease-out);
+  transition: transform 0.15s ease, background-color 0.15s ease;
 }
 
 .hx-pill:hover {
-  background-color: var(--lime-hover);
+  background: var(--lime-hover);
   transform: translateY(-1px);
 }
 
 .hx-pill:focus-visible {
-  outline: 2px solid var(--ink);
+  outline: 2px solid var(--lime);
   outline-offset: 2px;
 }
 
-/* Floating pill navbar */
+/* Floating translucent navbar pill */
 .hx-nav {
   position: fixed;
   top: 16px;
   left: 50%;
   transform: translateX(-50%);
-  z-index: 40;
-  width: calc(100vw - 24px);
+  z-index: 50;
+  width: calc(100vw - 32px);
   max-width: 1180px;
-  padding: 10px 14px;
+  padding: 10px 16px;
   border-radius: 999px;
-  border: 1px solid rgba(255, 255, 255, 0.12);
+  border: 1px solid color-mix(in srgb, #FFFFFF 12%, transparent);
   background-color: color-mix(in srgb, var(--ink) 64%, transparent);
   backdrop-filter: blur(16px);
   -webkit-backdrop-filter: blur(16px);
@@ -237,7 +242,7 @@ h1, h2, h3, h4, .font-heading {
   background: linear-gradient(
     90deg,
     var(--inset) 25%,
-    var(--canvas) 50%,
+    var(--border) 50%,
     var(--inset) 75%
   );
   background-size: 200% 100%;
@@ -258,51 +263,48 @@ h1, h2, h3, h4, .font-heading {
   animation: hx-dot-pulse 2s var(--ease-in-out) infinite;
 }
 
-/* Interactive card hover */
+/* Calm interactive card: 1px lift + stronger border, no shadow */
 .hx-card-interactive {
   transition:
-    transform 200ms var(--ease-out),
-    border-color 200ms var(--ease-out),
-    box-shadow 200ms var(--ease-out);
+    transform var(--dur-fast) var(--ease-out),
+    border-color var(--dur-fast) var(--ease-out);
 }
 
 .hx-card-interactive:hover {
-  transform: translateY(-3px);
-  border-color: color-mix(in srgb, var(--ink) 40%, transparent);
-  box-shadow: 0 8px 24px rgba(15, 20, 0, 0.08);
-}
-
-.hx-card-interactive .hx-arrow-slide {
-  transition: transform 200ms var(--ease-out);
+  transform: translateY(-1px);
+  border-color: var(--border-strong);
 }
 
 .hx-card-interactive:hover .hx-arrow-slide {
   transform: translateX(3px);
 }
 
-@media (max-width: 700px) {
-  .hx-tagline {
-    font-size: 11px;
-    letter-spacing: 0.06em;
-  }
+.hx-arrow-slide {
+  transition: transform var(--dur-fast) var(--ease-out);
+}
+
+/* Soft shadow strictly for floating layers (dialogs, popovers, menus) */
+.hx-floating-shadow {
+  box-shadow: 0 12px 32px rgba(15, 20, 0, 0.08);
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .hx-nav,
-  .hx-nav-secondary,
-  .hx-reveal,
-  .hx-pill,
-  .hx-card-interactive,
-  .hx-card-interactive .hx-arrow-slide {
-    transition: none !important;
-    transform: none !important;
+  html {
+    scroll-behavior: auto;
   }
   .hx-reveal {
     opacity: 1;
     transform: none;
+    transition: none;
   }
   .hx-skeleton,
   .hx-pulse-dot {
-    animation: none !important;
+    animation: none;
+  }
+  .hx-card-interactive:hover {
+    transform: none;
+  }
+  .hx-card-interactive:hover .hx-arrow-slide {
+    transform: none;
   }
 }

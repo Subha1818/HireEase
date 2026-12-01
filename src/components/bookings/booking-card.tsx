@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ArrowRight, Calendar, Car, Check, Clock, Home, MapPin } from "lucide-react";
+import { ArrowRight, Calendar, Check, Clock, MapPin } from "lucide-react";
 import type { SafeBookingView } from "@/lib/bookings";
 import { DAY_OPTIONS, RATE_UNIT_LABELS } from "@/lib/validations/provider-profile";
 import { BookingActions } from "@/components/bookings/booking-actions";
@@ -73,22 +73,19 @@ export function BookingCard({ booking, showWorkDays = false }: BookingCardProps)
   );
 
   return (
-    <article className="hx-card-interactive overflow-hidden rounded-[20px] border border-border bg-card text-foreground">
-      <div
-        className={`flex items-center justify-between border-b border-border px-5 py-2.5 ${
-          isDriver
-            ? "bg-slate-100 text-slate-700"
-            : "bg-tan-100 text-tan-700"
-        }`}
-      >
-        <span className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wide">
-          {isDriver ? (
-            <Car className="h-3.5 w-3.5" strokeWidth={2} />
-          ) : (
-            <Home className="h-3.5 w-3.5" strokeWidth={2} />
-          )}
-          {isDriver ? "Driver" : "Maid"} ·{" "}
-          {booking.engagement === "ONE_TIME" ? "One-time" : "Ongoing"}
+    <article className="hx-card-interactive overflow-hidden rounded-[14px] border border-border bg-card text-foreground">
+      <div className="flex items-center justify-between border-b border-border bg-inset px-5 py-2.5">
+        <span className="inline-flex items-center gap-2 text-xs font-medium text-text-secondary">
+          <span
+            className={`h-2 w-2 rounded-full ${
+              isDriver ? "bg-category-driver" : "bg-category-maid"
+            }`}
+            aria-hidden="true"
+          />
+          <span>
+            {isDriver ? "Driver" : "Maid"} ·{" "}
+            {booking.engagement === "ONE_TIME" ? "One-time" : "Ongoing"}
+          </span>
         </span>
 
         <BookingStatusBadge status={booking.status} />

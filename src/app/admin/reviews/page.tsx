@@ -48,11 +48,10 @@ async function AdminReviewsContent({
       <PageHeader
         title="Review moderation"
         description="Inspect hirer reviews and hide or restore entries as needed."
-        badge={<Badge variant="slate">Admin portal</Badge>}
       />
 
       <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
-        <div className="inline-flex flex-wrap gap-1.5 rounded-full border border-border bg-card p-1">
+        <div className="inline-flex flex-wrap gap-1 rounded-[12px] border border-border bg-card p-1">
           {tabs.map((tab) => (
             <Link
               key={tab.key}
@@ -60,10 +59,10 @@ async function AdminReviewsContent({
                 q ? `&q=${encodeURIComponent(q)}` : ""
               }`}
               className={cn(
-                "rounded-full px-4 py-1.5 text-sm font-semibold transition-colors",
+                "rounded-[10px] px-3.5 py-1.5 text-sm font-medium transition-colors",
                 visibility === tab.key
-                  ? "bg-lime text-ink"
-                  : "text-muted-foreground hover:text-ink"
+                  ? "bg-lime font-semibold text-ink"
+                  : "text-text-secondary hover:text-ink"
               )}
             >
               {tab.label}
@@ -99,7 +98,7 @@ async function AdminReviewsContent({
         <Card className="overflow-hidden">
           <div className="overflow-x-auto">
             <table className="w-full text-left text-sm">
-              <thead className="sticky top-0 border-b border-border bg-inset text-xs font-bold uppercase tracking-wider text-muted-foreground">
+              <thead className="sticky top-0 border-b border-border bg-inset text-xs font-medium text-text-secondary">
                 <tr>
                   <th className="px-4 py-3">Rating</th>
                   <th className="px-4 py-3">Review &amp; reply</th>
@@ -154,9 +153,15 @@ async function AdminReviewsContent({
                     </td>
                     <td className="px-4 py-3.5 whitespace-nowrap">
                       {rev.isHidden ? (
-                        <Badge variant="danger">Hidden</Badge>
+                        <Badge variant="danger">
+                          <span className="h-1.5 w-1.5 rounded-full bg-status-danger" />
+                          <span>Hidden</span>
+                        </Badge>
                       ) : (
-                        <Badge variant="lime">Visible</Badge>
+                        <Badge variant="accepted">
+                          <span className="h-1.5 w-1.5 rounded-full bg-status-accepted" />
+                          <span>Visible</span>
+                        </Badge>
                       )}
                     </td>
                     <td className="px-4 py-3.5 text-right whitespace-nowrap">

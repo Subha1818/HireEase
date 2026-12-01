@@ -25,16 +25,20 @@ export function Pagination({ page, totalPages, filters }: PaginationProps) {
       {page > 1 ? (
         <Link
           href={buildProviderHref({ ...filters, page: page - 1 })}
-          className="inline-flex h-10 items-center gap-1 rounded-2xl border border-border bg-white px-3 text-sm font-bold text-ink transition-colors hover:bg-lime"
+          className="inline-flex h-10 items-center gap-1 rounded-[10px] border border-border bg-card px-3 text-sm font-medium text-ink transition-colors hover:border-border-strong hover:bg-inset"
         >
           <ChevronLeft className="h-4 w-4" strokeWidth={2} />
           <span>Prev</span>
         </Link>
       ) : (
-        <span className="inline-flex h-10 items-center gap-1 rounded-2xl border border-border bg-white/60 px-3 text-sm font-bold text-muted-foreground opacity-50">
+        <button
+          type="button"
+          disabled
+          className="inline-flex h-10 items-center gap-1 rounded-[10px] border border-border bg-card px-3 text-sm font-medium text-text-muted opacity-50"
+        >
           <ChevronLeft className="h-4 w-4" strokeWidth={2} />
           <span>Prev</span>
-        </span>
+        </button>
       )}
 
       {pages.map((num) => (
@@ -43,10 +47,10 @@ export function Pagination({ page, totalPages, filters }: PaginationProps) {
           href={buildProviderHref({ ...filters, page: num })}
           aria-current={num === page ? "page" : undefined}
           className={cn(
-            "inline-flex h-10 w-10 items-center justify-center rounded-2xl border border-border text-sm font-bold transition-colors",
+            "inline-flex h-10 w-10 items-center justify-center rounded-[10px] border border-border text-sm font-medium transition-colors tabular-nums",
             num === page
-              ? "bg-lime text-ink"
-              : "bg-white text-ink hover:bg-canvas"
+              ? "bg-lime font-semibold text-ink"
+              : "bg-card text-ink hover:border-border-strong hover:bg-inset"
           )}
         >
           {num}

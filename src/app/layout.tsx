@@ -1,9 +1,9 @@
 import type { Metadata, Viewport } from "next";
-import { Hanken_Grotesk, Unbounded } from "next/font/google";
+import { Instrument_Sans, Unbounded } from "next/font/google";
 import { MotionProvider } from "@/components/motion/motion-provider";
 import "./globals.css";
 
-const hanken = Hanken_Grotesk({
+const instrumentSans = Instrument_Sans({
   variable: "--font-sans",
   subsets: ["latin"],
   weight: ["400", "500", "600", "700"],
@@ -25,7 +25,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#0F1400",
+  themeColor: "#EFEFE9",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
@@ -33,7 +33,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     <html
       lang="en"
       data-scroll-behavior="smooth"
-      className={`${hanken.variable} ${unbounded.variable} h-full`}
+      className={`${instrumentSans.variable} ${unbounded.variable} h-full`}
     >
       <body className="min-h-full flex flex-col bg-background text-foreground font-sans">
         <MotionProvider>{children}</MotionProvider>

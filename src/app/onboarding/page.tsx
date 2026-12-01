@@ -9,7 +9,6 @@ import {
   CardContent,
   CardDescription,
   CardHeader,
-  CardTitle,
 } from "@/components/ui/card";
 
 async function OnboardingContent() {
@@ -25,16 +24,15 @@ async function OnboardingContent() {
   }
 
   return (
-    <Card className="overflow-hidden">
-      <div className="border-b border-border bg-lime px-6 py-3">
-        <p className="text-xs font-bold text-ink">Step 1 of 1 · Account setup</p>
-      </div>
-
-      <CardHeader className="space-y-2 pt-6">
-        <CardTitle className="font-semibold text-3xl font-extrabold">
+    <Card>
+      <CardHeader className="space-y-1.5 pt-6">
+        <p className="text-xs font-medium text-text-secondary">
+          Step 1 of 1 · Account setup
+        </p>
+        <h1 className="text-2xl leading-8 font-semibold tracking-[-0.02em] text-ink">
           Set up your profile
-        </CardTitle>
-        <CardDescription className="text-base font-medium text-muted-foreground">
+        </h1>
+        <CardDescription className="text-sm text-text-secondary">
           Choose how you want to use HireEase and add your contact details.
         </CardDescription>
       </CardHeader>

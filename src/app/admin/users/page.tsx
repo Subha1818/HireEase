@@ -32,14 +32,16 @@ function buildUsersHref(page: number, q: string, role: string): string {
   return qs ? `/admin/users?${qs}` : "/admin/users";
 }
 
-function getRoleBadgeVariant(role: Role | null): "lime" | "tan" | "slate" {
+function getRoleBadgeVariant(role: Role | null): "accepted" | "pending" | "info" | "neutral" {
   switch (role) {
     case "ADMIN":
-      return "slate";
+      return "info";
     case "PROVIDER":
-      return "tan";
+      return "pending";
+    case "HIRER":
+      return "accepted";
     default:
-      return "lime";
+      return "neutral";
   }
 }
 
@@ -71,11 +73,10 @@ async function AdminUsersContent({
       <PageHeader
         title="Users directory"
         description={`${data.totalCount} ${data.totalCount === 1 ? "account" : "accounts"} across HireEase.`}
-        badge={<Badge variant="slate">Admin portal</Badge>}
       />
 
       <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
-        <div className="inline-flex flex-wrap gap-1.5 rounded-full border border-border bg-card p-1">
+        <div className="inline-flex flex-wrap gap-1 rounded-[12px] border border-border bg-card p-1">
           {roleTabs.map((tab) => {
             const active = roleFilter === tab.value;
             return (
@@ -83,10 +84,10 @@ async function AdminUsersContent({
                 key={tab.value}
                 href={buildUsersHref(1, q, tab.value)}
                 className={cn(
-                  "rounded-full px-3.5 py-1.5 text-sm font-semibold transition-colors",
+                  "rounded-[10px] px-3.5 py-1.5 text-sm font-medium transition-colors",
                   active
-                    ? "bg-lime text-ink"
-                    : "text-muted-foreground hover:text-ink"
+                    ? "bg-lime font-semibold text-ink"
+                    : "text-text-secondary hover:text-ink"
                 )}
               >
                 {tab.label}
@@ -120,7 +121,7 @@ async function AdminUsersContent({
       <Card className="overflow-hidden">
         <div className="overflow-x-auto">
           <table className="w-full text-left text-sm">
-            <thead className="sticky top-0 border-b border-border bg-inset text-xs font-bold uppercase tracking-wider text-muted-foreground">
+            <thead className="sticky top-0 border-b border-border bg-inset text-xs font-medium text-text-secondary">
               <tr>
                 <th className="px-4 py-3">User</th>
                 <th className="px-4 py-3">Email</th>

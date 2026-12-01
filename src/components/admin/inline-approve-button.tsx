@@ -29,6 +29,7 @@ export function InlineApproveButton({
   return (
     <Button
       type="button"
+      variant="default"
       size="sm"
       loading={loading}
       onClick={handleApprove}

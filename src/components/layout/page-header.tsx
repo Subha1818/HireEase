@@ -3,7 +3,6 @@ import { cn } from "@/lib/utils";
 interface PageHeaderProps {
   title: string;
   description?: string;
-  badge?: React.ReactNode;
   actions?: React.ReactNode;
   className?: string;
 }
@@ -11,7 +10,6 @@ interface PageHeaderProps {
 export function PageHeader({
   title,
   description,
-  badge,
   actions,
   className,
 }: PageHeaderProps) {
@@ -22,19 +20,20 @@ export function PageHeader({
         className
       )}
     >
-      <div className="space-y-1.5">
-        {badge && <div>{badge}</div>}
-        <h2 className="text-2xl font-semibold tracking-tight text-foreground sm:text-3xl">
+      <div className="space-y-1">
+        <h1 className="text-2xl leading-8 font-semibold tracking-[-0.02em] text-ink">
           {title}
-        </h2>
+        </h1>
         {description && (
-          <p className="text-sm font-medium text-muted-foreground">
+          <p className="text-sm leading-[22px] text-text-secondary">
             {description}
           </p>
         )}
       </div>
 
-      {actions && <div className="flex flex-wrap items-center gap-2.5">{actions}</div>}
+      {actions && (
+        <div className="flex flex-wrap items-center gap-2.5">{actions}</div>
+      )}
     </div>
   );
 }

@@ -1,6 +1,6 @@
 import type { VerificationStatus } from "@prisma/client";
 import Link from "next/link";
-import { AlertCircle, Clock, ShieldCheck } from "lucide-react";
+import { AlertCircle, Clock } from "lucide-react";
 import { Button } from "@/components/ui/button";
 
 interface VerificationStatusBannerProps {
@@ -15,32 +15,22 @@ export function VerificationStatusBanner({
   showEditButton = false,
 }: VerificationStatusBannerProps) {
   if (status === "VERIFIED") {
-    return (
-      <div className="flex items-start gap-3 rounded-2xl border border-border bg-lime p-4 text-white">
-        <ShieldCheck className="mt-0.5 h-5 w-5 shrink-0" strokeWidth={2} />
-        <div>
-          <p className="font-semibold text-sm font-extrabold">
-            Profile verified
-          </p>
-          <p className="text-xs font-medium text-white/90">
-            Your profile is live in search results and can receive hire
-            requests.
-          </p>
-        </div>
-      </div>
-    );
+    return null;
   }
 
   if (status === "REJECTED") {
     return (
-      <div className="flex flex-col gap-3 rounded-2xl border border-border bg-danger p-4 text-white sm:flex-row sm:items-center sm:justify-between">
+      <div className="flex flex-col gap-3 rounded-[14px] border border-border bg-card p-4 sm:flex-row sm:items-center sm:justify-between">
         <div className="flex items-start gap-3">
-          <AlertCircle className="mt-0.5 h-5 w-5 shrink-0" strokeWidth={2} />
-          <div>
-            <p className="font-semibold text-sm font-extrabold">
+          <AlertCircle
+            className="mt-0.5 h-4 w-4 shrink-0 text-status-danger"
+            strokeWidth={2}
+          />
+          <div className="space-y-0.5">
+            <p className="text-sm font-semibold text-ink">
               Profile needs changes
             </p>
-            <p className="text-xs font-medium text-white/95">
+            <p className="text-xs text-text-secondary">
               {rejectionReason
                 ? `Admin note: ${rejectionReason}`
                 : "Please update your profile details and resubmit for review."}
@@ -60,11 +50,14 @@ export function VerificationStatusBanner({
   }
 
   return (
-    <div className="flex items-start gap-3 rounded-2xl border border-border bg-lime p-4 text-ink">
-      <Clock className="mt-0.5 h-5 w-5 shrink-0" strokeWidth={2} />
-      <div>
-        <p className="font-semibold text-sm font-extrabold">Under review</p>
-        <p className="text-xs font-semibold text-ink/85">
+    <div className="flex items-start gap-3 rounded-[14px] border border-border bg-card p-4">
+      <Clock
+        className="mt-0.5 h-4 w-4 shrink-0 text-status-pending"
+        strokeWidth={2}
+      />
+      <div className="space-y-0.5">
+        <p className="text-sm font-semibold text-ink">Verification pending</p>
+        <p className="text-xs text-text-secondary">
           An admin will review your profile shortly. Once approved, it will
           appear in public search.
         </p>

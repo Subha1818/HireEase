@@ -143,13 +143,13 @@ export function SidebarNav({
   return (
     <nav aria-label="Sidebar navigation" className="flex flex-col gap-5">
       {groups.map((group) => (
-        <div key={group.heading} className="space-y-1.5">
+        <div key={group.heading} className="space-y-1">
           {!collapsed && (
-            <p className="px-3 text-[11px] font-semibold uppercase tracking-wider text-sidebar-muted">
+            <p className="px-3 text-xs font-medium text-text-secondary">
               {group.heading}
             </p>
           )}
-          <div className="flex flex-col gap-1">
+          <div className="flex flex-col gap-0.5">
             {group.items.map((item) => {
               const Icon = item.icon;
               const isActive =
@@ -162,11 +162,11 @@ export function SidebarNav({
                   title={collapsed ? item.label : undefined}
                   onClick={onNavigate}
                   className={cn(
-                    "relative flex items-center justify-between rounded-full px-3.5 py-2.5 text-sm font-semibold transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-lime",
+                    "relative flex items-center justify-between rounded-[10px] px-3 py-2 text-sm font-medium transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ink",
                     collapsed && "justify-center px-0",
                     isActive
-                      ? "text-ink"
-                      : "text-sidebar-foreground hover:bg-sidebar-hover hover:text-white"
+                      ? "font-semibold text-ink"
+                      : "text-text-secondary hover:bg-white/60 hover:text-ink"
                   )}
                 >
                   {isActive && (
@@ -177,12 +177,15 @@ export function SidebarNav({
                         stiffness: 420,
                         damping: 34,
                       }}
-                      className="absolute inset-0 rounded-full bg-lime"
+                      className="absolute inset-0 rounded-[10px] bg-lime"
                     />
                   )}
 
                   <span className="relative z-10 flex items-center gap-2.5">
-                    <Icon className="h-4 w-4 shrink-0" strokeWidth={1.75} />
+                    <Icon
+                      className="h-[18px] w-[18px] shrink-0"
+                      strokeWidth={1.75}
+                    />
                     {!collapsed && <span>{item.label}</span>}
                   </span>
 
@@ -191,10 +194,10 @@ export function SidebarNav({
                     item.badgeCount > 0 && (
                       <span
                         className={cn(
-                          "relative z-10 inline-flex h-5 min-w-5 items-center justify-center rounded-full px-1.5 text-xs font-bold",
+                          "relative z-10 inline-flex h-5 min-w-5 items-center justify-center rounded-full px-1.5 text-xs font-semibold tabular-nums",
                           isActive
                             ? "bg-ink text-white"
-                            : "bg-lime text-ink"
+                            : "border border-border bg-card text-ink"
                         )}
                       >
                         {item.badgeCount}

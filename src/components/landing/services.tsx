@@ -136,7 +136,7 @@ export function Services({ driversCount, maidsCount }: ServicesProps) {
 
             <div className="mt-8">
               <Link href={MAID_HREF}>
-                <Button variant="default" size="lg">
+                <Button variant="landingCta" size="lg">
                   <span>Find maids</span>
                   <ArrowRight className="h-4 w-4" strokeWidth={2} />
                 </Button>

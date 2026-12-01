@@ -139,7 +139,7 @@ export function ReviewCard({
             value={replyText}
             onChange={(e) => setReplyText(e.target.value)}
             placeholder="Write a polite reply (max 300 characters)..."
-            className="w-full rounded-2xl border border-border bg-white px-3 py-2 text-sm font-medium text-ink placeholder:text-muted-foreground/70 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-taxi"
+            className="w-full rounded-[10px] border border-border bg-card px-3 py-2 text-sm font-medium text-ink placeholder:text-muted-foreground/70 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ink"
           />
           {error && <p className="text-xs font-semibold text-danger">{error}</p>}
           <div className="flex items-center gap-2">

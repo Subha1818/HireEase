@@ -1,6 +1,7 @@
 import type { VerificationStatus } from "@prisma/client";
-import { Clock, ShieldAlert, ShieldCheck } from "lucide-react";
+import { Check } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
+import { cn } from "@/lib/utils";
 
 interface VerificationBadgeProps {
   status: VerificationStatus;
@@ -14,23 +15,36 @@ export function VerificationBadge({
   switch (status) {
     case "VERIFIED":
       return (
-        <Badge variant="lime" className={className}>
-          <ShieldCheck className="h-3.5 w-3.5" strokeWidth={1.75} />
-          Verified
-        </Badge>
+        <span
+          className={cn(
+            "inline-flex items-center gap-1 text-xs font-medium text-ink",
+            className
+          )}
+        >
+          <span className="inline-flex h-4 w-4 items-center justify-center rounded-full bg-lime text-ink">
+            <Check className="h-2.5 w-2.5" strokeWidth={3} />
+          </span>
+          <span>Verified</span>
+        </span>
       );
     case "REJECTED":
       return (
         <Badge variant="danger" className={className}>
-          <ShieldAlert className="h-3.5 w-3.5" strokeWidth={1.75} />
-          Needs review
+          <span
+            className="h-1.5 w-1.5 rounded-full bg-status-danger"
+            aria-hidden="true"
+          />
+          <span>Needs review</span>
         </Badge>
       );
     default:
       return (
-        <Badge variant="warning" className={className}>
-          <Clock className="h-3.5 w-3.5" strokeWidth={1.75} />
-          Verification pending
+        <Badge variant="pending" className={className}>
+          <span
+            className="h-1.5 w-1.5 rounded-full bg-status-pending"
+            aria-hidden="true"
+          />
+          <span>Verification pending</span>
         </Badge>
       );
   }
