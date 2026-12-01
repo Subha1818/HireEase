@@ -1,4 +1,4 @@
-import { Reveal } from "@/components/landing/reveal";
+import { FadeUp } from "@/components/motion/fade-up";
 import { Accordion, type AccordionItemData } from "@/components/ui/accordion";
 
 const faqItems: AccordionItemData[] = [
@@ -44,7 +44,7 @@ export function Faq() {
   return (
     <section className="bg-background">
       <div className="mx-auto w-full max-w-6xl px-4 py-16 sm:px-6 sm:py-24 lg:px-8">
-        <Reveal>
+        <FadeUp>
           <div className="grid grid-cols-1 gap-10 lg:grid-cols-12">
             <div className="space-y-2 lg:col-span-4">
               <h2 className="font-display text-3xl font-extrabold text-foreground sm:text-4xl">
@@ -59,7 +59,7 @@ export function Faq() {
               <Accordion items={faqItems} />
             </div>
           </div>
-        </Reveal>
+        </FadeUp>
       </div>
     </section>
   );

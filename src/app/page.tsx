@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { getLandingData } from "@/lib/landing";
+import { CoverReveal } from "@/components/landing/cover-reveal";
 import { Faq } from "@/components/landing/faq";
 import { Hero } from "@/components/landing/hero";
 import { HowItWorks } from "@/components/landing/how-it-works";
@@ -30,21 +31,22 @@ export default async function HomePage() {
     <div className="flex min-h-screen flex-col bg-background">
       <Navbar />
       <main className="flex-1">
-        <Hero />
-        <Services
-          driversCount={data.verifiedDriversCount}
-          maidsCount={data.verifiedMaidsCount}
-        />
-        <HowItWorks />
-        <TopRated
-          providers={data.topRatedProviders}
-          totalVerifiedCount={data.totalVerifiedCount}
-          citiesCount={data.citiesCount}
-          completedBookingsCount={data.completedBookingsCount}
-        />
-        <Trust />
-        <ProviderCta />
-        <Faq />
+        <CoverReveal hero={<Hero />}>
+          <Services
+            driversCount={data.verifiedDriversCount}
+            maidsCount={data.verifiedMaidsCount}
+          />
+          <HowItWorks />
+          <TopRated
+            providers={data.topRatedProviders}
+            totalVerifiedCount={data.totalVerifiedCount}
+            citiesCount={data.citiesCount}
+            completedBookingsCount={data.completedBookingsCount}
+          />
+          <Trust />
+          <ProviderCta />
+          <Faq />
+        </CoverReveal>
       </main>
       <Footer />
     </div>

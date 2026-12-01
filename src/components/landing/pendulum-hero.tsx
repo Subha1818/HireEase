@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState, type ReactNode } from "react";
-import { createPendulum, type Pendulum, type PendulumOptions } from "@/lib/pendulum/engine";
+import type { Pendulum, PendulumOptions } from "@/lib/pendulum/engine";
 import "@/lib/pendulum/pendulum.css";
 
 type Props = PendulumOptions & {
@@ -28,10 +28,43 @@ export function PendulumHero({ font, tracking, className, children, ...options }
   const latest = useRef(options);
 
   useEffect(() => {
-    if (!ref.current) return;
-    const p = createPendulum(ref.current, latest.current);
-    engine.current = p;
-    return () => { p.destroy(); engine.current = null; };
+    const el = ref.current;
+    if (!el) return;
+    let cancelled = false;
+    let timerId = 0;
+
+    const start = () => {
+      import("@/lib/pendulum/engine").then(({ createPendulum }) => {
+        if (cancelled || !ref.current) return;
+        const p = createPendulum(ref.current, latest.current);
+        engine.current = p;
+      });
+    };
+
+    // Defer heavy WebGL/Three.js shader & PMREM setup until after initial paint
+    const ric = (window as unknown as {
+      requestIdleCallback?: (cb: () => void, opts?: { timeout: number }) => number;
+      cancelIdleCallback?: (id: number) => void;
+    }).requestIdleCallback;
+
+    if (ric) {
+      timerId = ric(start, { timeout: 300 });
+    } else {
+      timerId = window.setTimeout(start, 60);
+    }
+
+    return () => {
+      cancelled = true;
+      const cic = (window as unknown as { cancelIdleCallback?: (id: number) => void })
+        .cancelIdleCallback;
+      if (ric && cic) {
+        cic(timerId);
+      } else {
+        window.clearTimeout(timerId);
+      }
+      engine.current?.destroy();
+      engine.current = null;
+    };
   }, []);
 
   // pass every change straight to the running engine
