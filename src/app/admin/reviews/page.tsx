@@ -71,9 +71,9 @@ async function AdminReviewsContent({
           ))}
         </div>
 
-        <form method="GET" className="flex items-center gap-2">
+        <form method="GET" className="flex w-full items-center gap-2 sm:w-auto">
           <input type="hidden" name="visibility" value={visibility} />
-          <div className="relative">
+          <div className="relative flex-1 sm:flex-initial">
             <Search
               className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground"
               strokeWidth={1.75}
@@ -82,7 +82,7 @@ async function AdminReviewsContent({
               name="q"
               defaultValue={q}
               placeholder="Search review, hirer, provider..."
-              className="w-60 pl-9"
+              className="w-full pl-9 sm:w-60"
             />
           </div>
           <Button type="submit" size="sm" variant="secondary">

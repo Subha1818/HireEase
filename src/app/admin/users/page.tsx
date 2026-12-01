@@ -95,11 +95,11 @@ async function AdminUsersContent({
           })}
         </div>
 
-        <form method="GET" className="flex flex-wrap items-center gap-2">
+        <form method="GET" className="flex w-full items-center gap-2 sm:w-auto">
           {roleFilter !== "ALL" && (
             <input type="hidden" name="role" value={roleFilter} />
           )}
-          <div className="relative">
+          <div className="relative flex-1 sm:flex-initial">
             <Search
               className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground"
               strokeWidth={1.75}
@@ -108,7 +108,7 @@ async function AdminUsersContent({
               name="q"
               defaultValue={q}
               placeholder="Search name, email, city..."
-              className="w-60 pl-9"
+              className="w-full pl-9 sm:w-60"
             />
           </div>
           <Button type="submit" size="sm" variant="secondary">

@@ -100,52 +100,52 @@ function SearchVignette({
       <div className="mt-4 space-y-2.5">
         <motion.div
           style={staticMode ? undefined : { opacity: row1Opacity, y: row1Y }}
-          className="flex items-center justify-between rounded-2xl border border-border bg-card p-3.5"
+          className="flex items-center justify-between gap-2 rounded-2xl border border-border bg-card p-3.5"
         >
-          <div className="flex items-center gap-3">
-            <span className="flex h-10 w-10 items-center justify-center rounded-full bg-slate-100 text-slate-700">
+          <div className="flex min-w-0 items-center gap-3">
+            <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-slate-100 text-slate-700">
               <Car className="h-4 w-4" strokeWidth={1.75} />
             </span>
-            <div>
+            <div className="min-w-0">
               <div className="flex items-center gap-2">
-                <p className="text-sm font-bold text-ink">R. Sharma</p>
-                <span className="inline-flex items-center gap-0.5 text-[11px] font-bold text-ink">
+                <p className="truncate text-sm font-bold text-ink">R. Sharma</p>
+                <span className="inline-flex shrink-0 items-center gap-0.5 text-[11px] font-bold text-ink">
                   <Star className="h-3 w-3 fill-lime text-ink" strokeWidth={1.5} />
                   4.9
                 </span>
               </div>
-              <p className="text-xs font-medium text-muted-foreground">
-                Personal Driver · Indiranagar · 8 yrs
+              <p className="truncate text-xs font-medium text-muted-foreground">
+                Driver · Indiranagar · 8 yrs
               </p>
             </div>
           </div>
-          <span className="rounded-full bg-slate-100 px-3 py-1 text-xs font-semibold text-slate-700">
+          <span className="shrink-0 rounded-full bg-slate-100 px-3 py-1 text-xs font-semibold text-slate-700">
             ₹18,000/mo
           </span>
         </motion.div>
 
         <motion.div
           style={staticMode ? undefined : { opacity: row2Opacity, y: row2Y }}
-          className="flex items-center justify-between rounded-2xl border border-border bg-card p-3.5"
+          className="flex items-center justify-between gap-2 rounded-2xl border border-border bg-card p-3.5"
         >
-          <div className="flex items-center gap-3">
-            <span className="flex h-10 w-10 items-center justify-center rounded-full bg-tan-100 text-tan-700">
+          <div className="flex min-w-0 items-center gap-3">
+            <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-tan-100 text-tan-700">
               <Home className="h-4 w-4" strokeWidth={1.75} />
             </span>
-            <div>
+            <div className="min-w-0">
               <div className="flex items-center gap-2">
-                <p className="text-sm font-bold text-ink">M. Devi</p>
-                <span className="inline-flex items-center gap-0.5 text-[11px] font-bold text-ink">
+                <p className="truncate text-sm font-bold text-ink">M. Devi</p>
+                <span className="inline-flex shrink-0 items-center gap-0.5 text-[11px] font-bold text-ink">
                   <Star className="h-3 w-3 fill-lime text-ink" strokeWidth={1.5} />
                   4.8
                 </span>
               </div>
-              <p className="text-xs font-medium text-muted-foreground">
-                Home Maid · Koramangala · 6 yrs
+              <p className="truncate text-xs font-medium text-muted-foreground">
+                Maid · Koramangala · 6 yrs
               </p>
             </div>
           </div>
-          <span className="rounded-full bg-tan-100 px-3 py-1 text-xs font-semibold text-tan-700">
+          <span className="shrink-0 rounded-full bg-tan-100 px-3 py-1 text-xs font-semibold text-tan-700">
             ₹12,000/mo
           </span>
         </motion.div>
