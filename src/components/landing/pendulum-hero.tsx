@@ -47,6 +47,12 @@ export function PendulumHero({ font, tracking, className, children, ...options }
       ref={ref}
       className={`pd pd-upper${first.wipe ? " pd-wipe-on" : ""}${className ? ` ${className}` : ""}`}
       style={{
+        "--pd-bg": first.colors.bg,
+        "--pd-bg2": first.colors.bg2,
+        "--pd-ink": first.colors.ink,
+        "--pd-paper": first.colors.paper,
+        "--pd-tile": first.colors.tile,
+        "--pd-qink": first.colors.bg,
         ...(font ? { "--pd-font": font } : {}),
         ...(tracking ? { "--pd-track": tracking } : {}),
       } as React.CSSProperties}
