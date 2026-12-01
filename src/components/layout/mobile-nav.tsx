@@ -17,19 +17,19 @@ export function MobileNav({ isLoggedIn }: MobileNavProps) {
       <button
         type="button"
         onClick={() => setOpen((prev) => !prev)}
-        className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-white/25 bg-ink text-white transition-colors hover:bg-white/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-lime cursor-pointer"
+        className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-white/25 bg-ink text-white transition-colors hover:bg-white/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-lime cursor-pointer"
         aria-label={open ? "Close navigation menu" : "Open navigation menu"}
         aria-expanded={open}
       >
         {open ? (
-          <X className="h-5 w-5" strokeWidth={1.75} />
+          <X className="h-4 w-4" strokeWidth={1.75} />
         ) : (
-          <Menu className="h-5 w-5" strokeWidth={1.75} />
+          <Menu className="h-4 w-4" strokeWidth={1.75} />
         )}
       </button>
 
       {open && (
-        <div className="absolute inset-x-0 top-[var(--nav-height)] z-40 border-b border-white/15 bg-ink px-4 py-4 text-white shadow-lg">
+        <div className="absolute inset-x-0 top-14 z-40 rounded-2xl border border-white/15 bg-ink px-4 py-4 text-white shadow-lg">
           <nav className="flex flex-col gap-1.5">
             <Link
               href="/providers"

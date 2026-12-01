@@ -1,6 +1,7 @@
 import { Suspense } from "react";
 import Link from "next/link";
 import { auth } from "@/auth";
+import { FloatingNavClient } from "@/components/layout/floating-nav-client";
 import { Logo } from "@/components/layout/logo";
 import { MobileNav } from "@/components/layout/mobile-nav";
 import { Avatar } from "@/components/ui/avatar";
@@ -12,7 +13,7 @@ async function NavbarActions() {
 
   return (
     <>
-      <div className="hidden md:flex items-center gap-3">
+      <div className="hidden md:flex items-center shrink-0">
         {user ? (
           <Link
             href="/dashboard"
@@ -36,7 +37,7 @@ async function NavbarActions() {
 
 function NavbarActionsFallback() {
   return (
-    <div className="hidden md:flex items-center gap-3">
+    <div className="hidden md:flex items-center shrink-0">
       <Link href="/login">
         <Button variant="accent" size="sm">
           Login / Sign up
@@ -48,29 +49,29 @@ function NavbarActionsFallback() {
 
 export function Navbar() {
   return (
-    <header className="sticky top-0 z-30 h-[var(--nav-height)] border-b border-white/15 bg-ink text-white">
-      <div className="mx-auto flex h-full max-w-6xl items-center justify-between px-4 sm:px-6 lg:px-8">
-        <Logo inverted />
+    <FloatingNavClient>
+      <div className="relative flex items-center justify-between gap-3">
+        <Logo inverted className="shrink-0" />
 
         <nav
           aria-label="Primary navigation"
-          className="hidden md:flex items-center gap-8"
+          className="hidden md:flex items-center gap-6"
         >
           <Link
             href="/providers"
-            className="text-sm font-medium text-white transition-colors hover:text-lime"
+            className="whitespace-nowrap text-sm font-medium text-white transition-colors hover:text-lime"
           >
             Find Providers
           </Link>
           <Link
             href="/#how-it-works"
-            className="text-sm font-medium text-white transition-colors hover:text-lime"
+            className="hx-nav-secondary text-sm font-medium text-white transition-colors hover:text-lime"
           >
             How it works
           </Link>
           <Link
             href="/#services"
-            className="text-sm font-medium text-white transition-colors hover:text-lime"
+            className="hx-nav-secondary text-sm font-medium text-white transition-colors hover:text-lime"
           >
             Services
           </Link>
@@ -80,6 +81,6 @@ export function Navbar() {
           <NavbarActions />
         </Suspense>
       </div>
-    </header>
+    </FloatingNavClient>
   );
 }

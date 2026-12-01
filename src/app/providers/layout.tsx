@@ -43,7 +43,7 @@ async function ProvidersLayoutContent({
   return (
     <div className="flex min-h-screen flex-col bg-surface">
       <Navbar />
-      <div className="flex-1">{children}</div>
+      <div className="flex-1 pt-20">{children}</div>
       <Footer />
     </div>
   );
@@ -59,7 +59,7 @@ export default function ProvidersLayout({
       fallback={
         <div className="flex min-h-screen flex-col bg-surface">
           <Navbar />
-          <div className="flex-1">{children}</div>
+          <div className="flex-1 pt-20">{children}</div>
           <Footer />
         </div>
       }

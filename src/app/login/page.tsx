@@ -28,7 +28,7 @@ async function LoginCardAction({
 
 export default function LoginPage({ searchParams }: LoginPageProps) {
   return (
-    <main className="flex min-h-screen flex-col items-center justify-center bg-surface px-4 py-12">
+    <main className="flex min-h-screen flex-col items-center justify-center bg-surface px-4 pb-12 pt-24">
       <div className="w-full max-w-md space-y-6">
         <div className="flex justify-center">
           <Logo />

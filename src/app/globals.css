@@ -15,8 +15,6 @@
   --danger: #D92D20;
   --danger-soft: #FFE4E1;
   --warning-soft: #FFEFC2;
-
-  --nav-height: 72px;
 }
 
 @theme inline {
@@ -42,6 +40,7 @@
 
 html {
   scroll-behavior: smooth;
+  scroll-padding-top: 6rem;
   color-scheme: light;
 }
 
@@ -62,9 +61,10 @@ h1, h2, h3, h4, .font-heading {
   font-family: var(--font-display);
 }
 
-/* Pendulum hero height override & namespaced hero footer pills */
+/* Pendulum hero fills the full viewport behind the floating pill */
 .pd.hx-hero {
-  height: calc(100svh - var(--nav-height));
+  height: 100vh;
+  height: 100svh;
   min-height: 560px;
 }
 
@@ -113,9 +113,90 @@ h1, h2, h3, h4, .font-heading {
   outline-offset: 2px;
 }
 
+/* Floating pill navbar */
+.hx-nav {
+  position: fixed;
+  top: 16px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 40;
+  width: calc(100vw - 24px);
+  max-width: 1180px;
+  padding: 10px 14px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background-color: color-mix(in srgb, var(--ink) 64%, transparent);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  color: #FFFFFF;
+  transition:
+    max-width 340ms cubic-bezier(0.22, 1, 0.36, 1),
+    padding 340ms cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 340ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.hx-nav[data-state="condensed"] {
+  padding: 7px 12px;
+  background-color: color-mix(in srgb, var(--ink) 88%, transparent);
+}
+
+.hx-nav-secondary {
+  max-width: 160px;
+  opacity: 1;
+  overflow: hidden;
+  white-space: nowrap;
+  transition:
+    max-width 320ms cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 220ms ease,
+    margin 320ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.hx-nav[data-state="condensed"] .hx-nav-secondary {
+  max-width: 0;
+  opacity: 0;
+  pointer-events: none;
+}
+
+@media (min-width: 768px) {
+  .hx-nav {
+    width: calc(100vw - 32px);
+    padding: 10px 18px;
+  }
+
+  .hx-nav[data-state="condensed"] {
+    max-width: 600px;
+    padding: 7px 14px;
+  }
+}
+
+/* Subtle scroll fade-up for landing sections */
+.hx-reveal {
+  opacity: 0;
+  transform: translateY(16px);
+  transition: opacity 480ms ease, transform 480ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.hx-reveal[data-visible="true"] {
+  opacity: 1;
+  transform: translateY(0);
+}
+
 @media (max-width: 700px) {
   .hx-tagline {
     font-size: 11px;
     letter-spacing: 0.06em;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hx-nav,
+  .hx-nav-secondary,
+  .hx-reveal,
+  .hx-pill {
+    transition: none !important;
+  }
+  .hx-reveal {
+    opacity: 1;
+    transform: none;
   }
 }
