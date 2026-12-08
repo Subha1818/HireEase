@@ -9,8 +9,8 @@ interface InfinityLoaderProps {
 
 const SIZE_MAP = {
   sm: "h-4 w-8",
-  md: "h-8 w-16",
-  lg: "h-[60px] w-[120px]",
+  md: "h-10 w-20",
+  lg: "h-[64px] w-[128px]",
 } as const;
 
 const FIGURE_8_PATH =
@@ -18,14 +18,14 @@ const FIGURE_8_PATH =
 
 export function InfinityLoader({
   size = "md",
-  trackTone = "dark",
+  trackTone = "light",
   className,
 }: InfinityLoaderProps) {
-  const strokeWidth = size === "sm" ? 8 : size === "md" ? 6 : 5;
+  const strokeWidth = size === "sm" ? 8 : size === "md" ? 6 : 5.5;
   const trackColor =
     trackTone === "dark"
-      ? "color-mix(in srgb, #FFFFFF 25%, transparent)"
-      : "color-mix(in srgb, var(--ink) 25%, transparent)";
+      ? "color-mix(in srgb, #FFFFFF 22%, transparent)"
+      : "color-mix(in srgb, var(--ink) 22%, transparent)";
 
   return (
     <span
@@ -49,12 +49,27 @@ export function InfinityLoader({
           fill="none"
         />
 
-        {/* 3 overlapping lime tail layers */}
+        {/* Subtle ink contrast backing on light backgrounds so neon lime pops cleanly */}
+        {trackTone === "light" && (
+          <path
+            d={FIGURE_8_PATH}
+            pathLength={100}
+            stroke="var(--ink)"
+            strokeOpacity={0.65}
+            strokeWidth={strokeWidth + 1.5}
+            strokeLinecap="round"
+            fill="none"
+            className="hx-trail"
+            style={{ "--l": 18 } as CSSProperties}
+          />
+        )}
+
+        {/* 3 overlapping neon lime tail layers */}
         <path
           d={FIGURE_8_PATH}
           pathLength={100}
           stroke="var(--lime)"
-          strokeOpacity={0.2}
+          strokeOpacity={0.3}
           strokeWidth={strokeWidth}
           strokeLinecap="round"
           fill="none"
@@ -65,7 +80,7 @@ export function InfinityLoader({
           d={FIGURE_8_PATH}
           pathLength={100}
           stroke="var(--lime)"
-          strokeOpacity={0.45}
+          strokeOpacity={0.65}
           strokeWidth={strokeWidth}
           strokeLinecap="round"
           fill="none"

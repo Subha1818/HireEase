@@ -22,6 +22,7 @@ import { AvailabilityDays } from "@/components/providers/availability-days";
 import { Avatar } from "@/components/ui/avatar";
 import { BackButton } from "@/components/ui/back-button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { DelayedLoader } from "@/components/ui/delayed-loader";
 
 interface BookingDetailPageProps {
   params: Promise<{ id: string }>;
@@ -265,15 +266,7 @@ async function BookingDetailContent({
 
 export default function BookingDetailPage({ params }: BookingDetailPageProps) {
   return (
-    <Suspense
-      fallback={
-        <div className="mx-auto max-w-4xl px-4 py-10 sm:px-6 lg:px-8">
-          <Card className="p-8 text-sm font-medium text-muted-foreground">
-            Loading booking details...
-          </Card>
-        </div>
-      }
-    >
+    <Suspense fallback={<DelayedLoader variant="route" />}>
       <BookingDetailContent params={params} />
     </Suspense>
   );

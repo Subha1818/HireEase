@@ -11,6 +11,7 @@ import { VerificationBadge } from "@/components/providers/verification-badge";
 import { Avatar } from "@/components/ui/avatar";
 import { BackButton } from "@/components/ui/back-button";
 import { Card } from "@/components/ui/card";
+import { DelayedLoader } from "@/components/ui/delayed-loader";
 
 interface RequestPageProps {
   params: Promise<{ id: string }>;
@@ -131,15 +132,7 @@ async function RequestPageContent({
 
 export default function RequestHirePage({ params }: RequestPageProps) {
   return (
-    <Suspense
-      fallback={
-        <div className="mx-auto max-w-3xl px-4 py-10 sm:px-6 lg:px-8">
-          <Card className="p-8 text-sm font-medium text-muted-foreground">
-            Loading hire request form...
-          </Card>
-        </div>
-      }
-    >
+    <Suspense fallback={<DelayedLoader variant="route" />}>
       <RequestPageContent params={params} />
     </Suspense>
   );

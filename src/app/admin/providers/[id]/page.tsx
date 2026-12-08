@@ -6,6 +6,7 @@ import { ProviderModerationActions } from "@/components/admin/provider-moderatio
 import { ProfilePreviewCard } from "@/components/provider/profile-preview-card";
 import { BackButton } from "@/components/ui/back-button";
 import { Card } from "@/components/ui/card";
+import { DelayedLoader } from "@/components/ui/delayed-loader";
 
 interface AdminProviderDetailPageProps {
   params: Promise<{ id: string }>;
@@ -69,15 +70,7 @@ export default function AdminProviderDetailPage({
   params,
 }: AdminProviderDetailPageProps) {
   return (
-    <Suspense
-      fallback={
-        <div className="mx-auto max-w-4xl px-4 py-8 sm:px-6 lg:px-8">
-          <Card className="p-8 text-sm font-medium text-muted-foreground">
-            Loading provider profile...
-          </Card>
-        </div>
-      }
-    >
+    <Suspense fallback={<DelayedLoader variant="route" />}>
       <AdminProviderDetailContent params={params} />
     </Suspense>
   );

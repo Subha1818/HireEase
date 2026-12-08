@@ -56,18 +56,14 @@ export function DelayedLoader({
   if (variant === "workspace") {
     return (
       <div className="hx-dashboard flex min-h-screen items-center justify-center bg-[var(--dash-bg)] p-6">
-        <div className="flex items-center justify-center rounded-[28px] bg-[var(--dash-ink)] p-10">
-          <InfinityLoader size="lg" trackTone="dark" />
-        </div>
+        <InfinityLoader size="lg" trackTone="light" />
       </div>
     );
   }
 
   return (
     <div className="flex min-h-[280px] items-center justify-center py-12">
-      <div className="flex items-center justify-center rounded-[24px] bg-[var(--dash-ink)] px-10 py-8">
-        <InfinityLoader size="md" trackTone="dark" />
-      </div>
+      <InfinityLoader size="md" trackTone="light" />
     </div>
   );
 }

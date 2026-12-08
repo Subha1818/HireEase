@@ -11,6 +11,7 @@ import {
   CardDescription,
   CardHeader,
 } from "@/components/ui/card";
+import { DelayedLoader } from "@/components/ui/delayed-loader";
 
 async function OnboardingContent() {
   const session = await auth();
@@ -60,13 +61,7 @@ export default function OnboardingPage() {
           <Logo />
         </div>
 
-        <Suspense
-          fallback={
-            <Card className="p-8 text-center text-sm font-medium text-muted-foreground">
-              Loading your account...
-            </Card>
-          }
-        >
+        <Suspense fallback={<DelayedLoader variant="route" />}>
           <OnboardingContent />
         </Suspense>
 

@@ -28,6 +28,7 @@ import { Avatar } from "@/components/ui/avatar";
 import { BackButton } from "@/components/ui/back-button";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader } from "@/components/ui/card";
+import { DelayedLoader } from "@/components/ui/delayed-loader";
 
 interface ProviderDetailPageProps {
   params: Promise<{ id: string }>;
@@ -445,15 +446,7 @@ export default function ProviderDetailPage({
   searchParams,
 }: ProviderDetailPageProps) {
   return (
-    <Suspense
-      fallback={
-        <div className="mx-auto max-w-4xl px-4 py-10 sm:px-6 lg:px-8">
-          <Card className="p-8 text-sm font-medium text-muted-foreground">
-            Loading provider profile...
-          </Card>
-        </div>
-      }
-    >
+    <Suspense fallback={<DelayedLoader variant="route" />}>
       <ProviderDetailContent params={params} searchParams={searchParams} />
     </Suspense>
   );
