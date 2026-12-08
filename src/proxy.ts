@@ -16,7 +16,7 @@ export const proxy = auth((req) => {
     return NextResponse.next();
   }
 
-  const isLoginPage = pathname === "/login";
+  const isAuthPage = pathname === "/login" || pathname === "/signup";
   const isOnboardingPage = pathname === "/onboarding";
   const isDashboardPage = pathname.startsWith("/dashboard");
   const isAdminPage = pathname.startsWith("/admin");
@@ -31,8 +31,8 @@ export const proxy = auth((req) => {
     return NextResponse.redirect(new URL("/dashboard", req.url));
   }
 
-  // Logged-in users visiting /login -> /admin/overview, /dashboard, or /onboarding
-  if (isLoggedIn && isLoginPage) {
+  // Logged-in users visiting /login or /signup -> /admin/overview, /dashboard, or /onboarding
+  if (isLoggedIn && isAuthPage) {
     if (role === "ADMIN") {
       return NextResponse.redirect(new URL("/admin/overview", req.url));
     }

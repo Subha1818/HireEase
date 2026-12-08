@@ -3,6 +3,7 @@
 import { redirect } from "next/navigation";
 import { z } from "zod";
 import { auth, unstable_update } from "@/auth";
+import { hashPassword } from "@/lib/password";
 import { prisma } from "@/lib/prisma";
 
 const onboardingSchema = z.object({
@@ -19,6 +20,14 @@ const onboardingSchema = z.object({
     .trim()
     .min(2, "Enter your city.")
     .max(80, "City name is too long."),
+  password: z
+    .string()
+    .optional()
+    .transform((v) => (v && v.length > 0 ? v : undefined))
+    .refine(
+      (v) => v === undefined || (v.length >= 8 && v.length <= 72),
+      "Password must be between 8 and 72 characters."
+    ),
 });
 
 export type OnboardingState = {
@@ -38,6 +47,7 @@ export async function completeOnboarding(
     role: formData.get("role"),
     phone: formData.get("phone"),
     city: formData.get("city"),
+    password: formData.get("password"),
   });
 
   if (!parsed.success) {
@@ -45,7 +55,8 @@ export async function completeOnboarding(
     return { error: firstIssue?.message ?? "Please check your details." };
   }
 
-  const { role, phone, city } = parsed.data;
+  const { role, phone, city, password } = parsed.data;
+  const passwordHash = password ? await hashPassword(password) : undefined;
 
   await prisma.user.update({
     where: { id: session.user.id },
@@ -54,6 +65,7 @@ export async function completeOnboarding(
       phone,
       city,
       onboardingComplete: true,
+      ...(passwordHash ? { passwordHash } : {}),
     },
   });
 

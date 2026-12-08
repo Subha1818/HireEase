@@ -1,7 +1,7 @@
 "use client";
 
 import { useActionState, useState } from "react";
-import { Briefcase, Check, Home, MapPin, Phone } from "lucide-react";
+import { Briefcase, Check, Home, Lock, MapPin, Phone } from "lucide-react";
 import {
   completeOnboarding,
   type OnboardingState,
@@ -15,7 +15,11 @@ type SelectableRole = "HIRER" | "PROVIDER";
 
 const initialState: OnboardingState = {};
 
-export function OnboardingForm() {
+export function OnboardingForm({
+  showPasswordField = false,
+}: {
+  showPasswordField?: boolean;
+}) {
   const [role, setRole] = useState<SelectableRole>("HIRER");
   const [state, formAction, isPending] = useActionState(
     completeOnboarding,
@@ -134,6 +138,30 @@ export function OnboardingForm() {
           </div>
         </div>
       </div>
+
+      {showPasswordField && (
+        <div className="space-y-1.5">
+          <Label htmlFor="onboarding-password">
+            Password for email login{" "}
+            <span className="font-normal text-text-secondary">(optional)</span>
+          </Label>
+          <div className="relative">
+            <Lock
+              className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-text-secondary"
+              strokeWidth={1.75}
+            />
+            <Input
+              id="onboarding-password"
+              name="password"
+              type="password"
+              autoComplete="new-password"
+              minLength={8}
+              placeholder="At least 8 characters — lets you sign in without Google"
+              className="pl-10"
+            />
+          </div>
+        </div>
+      )}
 
       {state.error && (
         <p

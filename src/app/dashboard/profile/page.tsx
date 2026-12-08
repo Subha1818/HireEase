@@ -2,6 +2,7 @@ import { Suspense } from "react";
 import { redirect } from "next/navigation";
 import { auth } from "@/auth";
 import { prisma } from "@/lib/prisma";
+import { SetPasswordCard } from "@/components/auth/set-password-card";
 import { HirerProfileForm } from "@/components/hirer/hirer-profile-form";
 import { PageHeader } from "@/components/layout/page-header";
 import { ProfileView } from "@/components/provider/profile-view";
@@ -23,6 +24,7 @@ async function ProfileContent() {
       city: true,
       defaultAddress: true,
       role: true,
+      passwordHash: true,
       onboardingComplete: true,
       providerProfile: true,
     },
@@ -51,6 +53,7 @@ async function ProfileContent() {
           userImage={user.image}
           userCity={user.city}
         />
+        <SetPasswordCard hasPassword={Boolean(user.passwordHash)} />
       </div>
     );
   }
@@ -72,6 +75,7 @@ async function ProfileContent() {
             defaultAddress: user.defaultAddress ?? "",
           }}
         />
+        <SetPasswordCard hasPassword={Boolean(user.passwordHash)} />
       </div>
     );
   }

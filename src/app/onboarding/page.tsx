@@ -1,6 +1,7 @@
 import { Suspense } from "react";
 import { redirect } from "next/navigation";
 import { auth } from "@/auth";
+import { prisma } from "@/lib/prisma";
 import { OnboardingForm } from "@/components/auth/onboarding-form";
 import { Logo } from "@/components/layout/logo";
 import { BackButton } from "@/components/ui/back-button";
@@ -23,6 +24,13 @@ async function OnboardingContent() {
     redirect("/dashboard");
   }
 
+  const dbUser = session.user.id
+    ? await prisma.user.findUnique({
+        where: { id: session.user.id },
+        select: { passwordHash: true },
+      })
+    : null;
+
   return (
     <Card>
       <CardHeader className="space-y-1.5 pt-6">
@@ -38,7 +46,7 @@ async function OnboardingContent() {
       </CardHeader>
 
       <CardContent className="pb-8">
-        <OnboardingForm />
+        <OnboardingForm showPasswordField={!dbUser?.passwordHash} />
       </CardContent>
     </Card>
   );
