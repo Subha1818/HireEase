@@ -32,6 +32,7 @@ export interface ProviderOverviewData {
     active: number;
     completed: number;
   };
+  latestPendingBookingId: string | null;
   completeness: {
     percent: number;
     items: ProfileCompletenessItem[];
@@ -147,7 +148,8 @@ export async function getProviderOverview(
       ? Math.round((doneCount / completenessItems.length) * 100)
       : 0;
 
-  const pending = bookings.filter((b) => b.status === "PENDING").length;
+  const pendingBookings = bookings.filter((b) => b.status === "PENDING");
+  const pending = pendingBookings.length;
   const accepted = bookings.filter((b) => b.status === "ACCEPTED");
   const completed = bookings.filter((b) => b.status === "COMPLETED").length;
 
@@ -171,6 +173,7 @@ export async function getProviderOverview(
       active: accepted.length,
       completed,
     },
+    latestPendingBookingId: pendingBookings[0]?.id ?? null,
     completeness: {
       percent,
       items: completenessItems,

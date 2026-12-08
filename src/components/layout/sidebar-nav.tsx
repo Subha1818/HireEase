@@ -19,7 +19,6 @@ import { cn } from "@/lib/utils";
 interface SidebarNavProps {
   role: Role;
   pendingBookingsCount: number;
-  collapsed?: boolean;
   onNavigate?: () => void;
 }
 
@@ -38,7 +37,6 @@ interface NavGroup {
 export function SidebarNav({
   role,
   pendingBookingsCount,
-  collapsed = false,
   onNavigate,
 }: SidebarNavProps) {
   const pathname = usePathname();
@@ -47,18 +45,18 @@ export function SidebarNav({
     role === "PROVIDER"
       ? [
           {
-            heading: "Work",
+            heading: "WORK",
             items: [
+              {
+                href: "/dashboard/overview",
+                label: "Overview",
+                icon: LayoutDashboard,
+              },
               {
                 href: "/dashboard/bookings",
                 label: "Bookings",
                 icon: CalendarCheck,
                 badgeCount: pendingBookingsCount,
-              },
-              {
-                href: "/dashboard/overview",
-                label: "Overview",
-                icon: LayoutDashboard,
               },
               {
                 href: "/dashboard/reviews",
@@ -68,7 +66,7 @@ export function SidebarNav({
             ],
           },
           {
-            heading: "Account",
+            heading: "ACCOUNT",
             items: [
               {
                 href: "/dashboard/profile",
@@ -81,7 +79,7 @@ export function SidebarNav({
       : role === "HIRER"
       ? [
           {
-            heading: "Home",
+            heading: "HOME",
             items: [
               {
                 href: "/dashboard/overview",
@@ -101,7 +99,7 @@ export function SidebarNav({
             ],
           },
           {
-            heading: "Account",
+            heading: "ACCOUNT",
             items: [
               {
                 href: "/dashboard/profile",
@@ -113,7 +111,7 @@ export function SidebarNav({
         ]
       : [
           {
-            heading: "Moderation",
+            heading: "MODERATION",
             items: [
               {
                 href: "/admin/overview",
@@ -141,15 +139,13 @@ export function SidebarNav({
         ];
 
   return (
-    <nav aria-label="Sidebar navigation" className="flex flex-col gap-5">
+    <nav aria-label="Sidebar navigation" className="flex flex-col gap-6">
       {groups.map((group) => (
-        <div key={group.heading} className="space-y-1">
-          {!collapsed && (
-            <p className="px-3 text-xs font-medium text-text-secondary">
-              {group.heading}
-            </p>
-          )}
-          <div className="flex flex-col gap-0.5">
+        <div key={group.heading} className="space-y-1.5">
+          <p className="px-3 text-[11px] font-semibold uppercase tracking-wider text-[var(--dash-muted)]">
+            {group.heading}
+          </p>
+          <div className="flex flex-col gap-1">
             {group.items.map((item) => {
               const Icon = item.icon;
               const isActive =
@@ -159,14 +155,12 @@ export function SidebarNav({
                 <Link
                   key={item.href}
                   href={item.href}
-                  title={collapsed ? item.label : undefined}
                   onClick={onNavigate}
                   className={cn(
-                    "relative flex items-center justify-between rounded-[10px] px-3 py-2 text-sm font-medium transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ink",
-                    collapsed && "justify-center px-0",
+                    "relative flex min-h-[40px] items-center justify-between rounded-full px-3.5 py-2 text-sm transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--dash-ink)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--dash-lime)]",
                     isActive
-                      ? "font-semibold text-ink"
-                      : "text-text-secondary hover:bg-white/60 hover:text-ink"
+                      ? "font-semibold text-[var(--dash-ink)]"
+                      : "font-medium text-[var(--dash-muted)] hover:bg-[var(--dash-bg)] hover:text-[var(--dash-ink)]"
                   )}
                 >
                   {isActive && (
@@ -177,32 +171,27 @@ export function SidebarNav({
                         stiffness: 420,
                         damping: 34,
                       }}
-                      className="absolute inset-0 rounded-[10px] bg-lime"
+                      className="absolute inset-0 rounded-full bg-[var(--dash-lime)]"
                     />
                   )}
 
                   <span className="relative z-10 flex items-center gap-2.5">
-                    <Icon
-                      className="h-[18px] w-[18px] shrink-0"
-                      strokeWidth={1.75}
-                    />
-                    {!collapsed && <span>{item.label}</span>}
+                    <Icon className="h-5 w-5 shrink-0" strokeWidth={1.75} />
+                    <span>{item.label}</span>
                   </span>
 
-                  {!collapsed &&
-                    item.badgeCount !== undefined &&
-                    item.badgeCount > 0 && (
-                      <span
-                        className={cn(
-                          "relative z-10 inline-flex h-5 min-w-5 items-center justify-center rounded-full px-1.5 text-xs font-semibold tabular-nums",
-                          isActive
-                            ? "bg-ink text-white"
-                            : "border border-border bg-card text-ink"
-                        )}
-                      >
-                        {item.badgeCount}
-                      </span>
-                    )}
+                  {item.badgeCount !== undefined && item.badgeCount > 0 && (
+                    <span
+                      className={cn(
+                        "relative z-10 inline-flex h-5 min-w-5 items-center justify-center rounded-full px-1.5 text-xs font-semibold tabular-nums",
+                        isActive
+                          ? "bg-[var(--dash-ink)] text-white"
+                          : "bg-[var(--dash-bg)] text-[var(--dash-ink)]"
+                      )}
+                    >
+                      {item.badgeCount}
+                    </span>
+                  )}
                 </Link>
               );
             })}

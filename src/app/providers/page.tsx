@@ -1,10 +1,8 @@
 import { Suspense } from "react";
 import { getFilterOptions, getProviders } from "@/lib/providers";
 import { PageHeader } from "@/components/layout/page-header";
-import { Stagger, StaggerItem } from "@/components/motion/stagger";
-import { FilterChips } from "@/components/providers/filter-chips";
+import { DashboardProviderCard } from "@/components/providers/dashboard-provider-card";
 import { Pagination } from "@/components/providers/pagination";
-import { ProviderCard } from "@/components/providers/provider-card";
 import { ProviderFilters } from "@/components/providers/provider-filters";
 import { ProviderSortSelect } from "@/components/providers/provider-sort-select";
 import { ProviderTypeTabs } from "@/components/providers/provider-type-tabs";
@@ -25,73 +23,63 @@ async function ProvidersCatalog({
 
   return (
     <div className="space-y-6">
-      <div className="flex flex-col gap-4 border-b border-border pb-5 sm:flex-row sm:items-center sm:justify-between">
-        <ProviderTypeTabs filters={filters} />
-        <div className="flex flex-wrap items-center gap-4">
-          <p className="text-sm font-medium text-text-secondary tabular-nums">
-            {totalCount} {totalCount === 1 ? "provider" : "providers"}
-          </p>
+      <PageHeader
+        title="Find drivers & maids"
+        description={`${totalCount} verified ${
+          totalCount === 1 ? "provider" : "providers"
+        } in your city`}
+      />
+
+      <div className="space-y-4">
+        {/* Toolbar row */}
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <ProviderTypeTabs filters={filters} />
           <ProviderSortSelect filters={filters} />
         </div>
+
+        {/* Horizontal chip bar (desktop) / bottom sheet trigger (mobile) */}
+        <ProviderFilters filters={filters} cities={cities} />
       </div>
 
-      <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
-        <div className="lg:col-span-3">
-          <ProviderFilters filters={filters} cities={cities} />
-        </div>
+      {items.length === 0 ? (
+        <ProvidersEmptyState />
+      ) : (
+        <>
+          <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
+            {items.map((provider) => (
+              <DashboardProviderCard key={provider.id} provider={provider} />
+            ))}
+          </div>
 
-        <div className="space-y-5 lg:col-span-9">
-          <FilterChips filters={filters} />
-
-          {items.length === 0 ? (
-            <ProvidersEmptyState />
-          ) : (
-            <>
-              <Stagger
-                key={JSON.stringify(filters)}
-                className="grid grid-cols-1 gap-5 md:grid-cols-2 xl:grid-cols-3"
-              >
-                {items.map((provider, index) => (
-                  <StaggerItem key={provider.id} index={index}>
-                    <ProviderCard provider={provider} />
-                  </StaggerItem>
-                ))}
-              </Stagger>
-
-              <Pagination
-                page={page}
-                totalPages={totalPages}
-                filters={filters}
-              />
-            </>
-          )}
-        </div>
-      </div>
+          <Pagination
+            page={page}
+            totalPages={totalPages}
+            filters={filters}
+          />
+        </>
+      )}
     </div>
   );
 }
 
 function ProvidersLoadingGrid() {
   return (
-    <div className="grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3">
-      {Array.from({ length: 6 }).map((_, idx) => (
-        <div key={idx} className="hx-skeleton h-64 rounded-[14px]" />
-      ))}
+    <div className="space-y-6">
+      <div className="hx-skeleton h-16 w-72 rounded-2xl" />
+      <div className="hx-skeleton h-10 w-full rounded-full" />
+      <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
+        {Array.from({ length: 4 }).map((_, idx) => (
+          <div key={idx} className="hx-skeleton h-64 rounded-[24px]" />
+        ))}
+      </div>
     </div>
   );
 }
 
 export default function ProvidersPage({ searchParams }: ProvidersPageProps) {
   return (
-    <div className="space-y-6">
-      <PageHeader
-        title="Drivers & Maids"
-        description="Filter by city, locality, expected rate, experience, languages, and weekly availability."
-      />
-
-      <Suspense fallback={<ProvidersLoadingGrid />}>
-        <ProvidersCatalog searchParams={searchParams} />
-      </Suspense>
-    </div>
+    <Suspense fallback={<ProvidersLoadingGrid />}>
+      <ProvidersCatalog searchParams={searchParams} />
+    </Suspense>
   );
 }

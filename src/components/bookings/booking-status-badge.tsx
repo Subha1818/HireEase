@@ -1,5 +1,5 @@
 import type { BookingStatus } from "@prisma/client";
-import { Badge } from "@/components/ui/badge";
+import { cn } from "@/lib/utils";
 
 interface BookingStatusBadgeProps {
   status: BookingStatus;
@@ -10,34 +10,31 @@ const statusMeta: Record<
   BookingStatus,
   {
     label: string;
-    dotClass: string;
-    variant: "pending" | "accepted" | "completed" | "danger";
+    classes: string;
   }
 > = {
   PENDING: {
     label: "Pending",
-    dotClass: "bg-status-pending",
-    variant: "pending",
+    classes:
+      "bg-[var(--dash-warning-bg,var(--status-pending-bg))] text-[var(--dash-warning-text,var(--status-pending))]",
   },
   ACCEPTED: {
     label: "Accepted",
-    dotClass: "bg-status-accepted",
-    variant: "accepted",
+    classes:
+      "bg-[var(--dash-success-bg,var(--status-accepted-bg))] text-[var(--dash-success-text,var(--status-accepted))]",
   },
   REJECTED: {
     label: "Rejected",
-    dotClass: "bg-status-danger",
-    variant: "danger",
+    classes: "bg-status-danger-bg text-status-danger",
   },
   CANCELLED: {
     label: "Cancelled",
-    dotClass: "bg-status-danger",
-    variant: "danger",
+    classes: "bg-status-danger-bg text-status-danger",
   },
   COMPLETED: {
     label: "Completed",
-    dotClass: "bg-status-completed",
-    variant: "completed",
+    classes:
+      "bg-[var(--dash-border,var(--status-completed-bg))] text-[var(--dash-ink,var(--status-completed))]",
   },
 };
 
@@ -47,12 +44,14 @@ export function BookingStatusBadge({
 }: BookingStatusBadgeProps) {
   const meta = statusMeta[status];
   return (
-    <Badge variant={meta.variant} className={className}>
-      <span
-        className={`h-1.5 w-1.5 rounded-full ${meta.dotClass}`}
-        aria-hidden="true"
-      />
-      <span>{meta.label}</span>
-    </Badge>
+    <span
+      className={cn(
+        "inline-flex items-center rounded-full px-3 py-1 text-xs font-semibold leading-none",
+        meta.classes,
+        className
+      )}
+    >
+      {meta.label}
+    </span>
   );
 }

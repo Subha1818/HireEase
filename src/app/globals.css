@@ -288,6 +288,31 @@ h1, h2, h3, h4, .font-heading {
   box-shadow: 0 12px 32px rgba(15, 20, 0, 0.08);
 }
 
+/* Scoped Dashboard Design System (does not affect landing page '/') */
+.hx-dashboard {
+  --dash-bg: #F1F0E8;
+  --dash-surface: #FFFFFF;
+  --dash-border: #E3E2D8;
+  --dash-border-strong: #CFCEC4;
+  --dash-ink: #11140A;
+  --dash-muted: #5B5E50;
+  --dash-lime: #C6FF3D;
+  --dash-lime-hover: #B5F02A;
+  --dash-success: #1FA64A;
+  --dash-success-text: #12692F;
+  --dash-success-bg: #CDF5D8;
+  --dash-warning-bg: #FFE9A8;
+  --dash-warning-text: #5C4300;
+  --dash-radius-card: 24px;
+  --dash-radius-hero: 28px;
+  --dash-radius-pill: 999px;
+}
+
+.hx-focus-ring:focus-visible {
+  outline: 2px solid var(--dash-ink, var(--ink));
+  outline-offset: 2px;
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;

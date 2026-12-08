@@ -4,6 +4,7 @@ import { ArrowRight, MapPin, ShieldCheck } from "lucide-react";
 import { getAdminOverviewStats } from "@/lib/admin";
 import { RATE_UNIT_LABELS } from "@/lib/validations/provider-profile";
 import { InlineApproveButton } from "@/components/admin/inline-approve-button";
+import { StatCard } from "@/components/dashboard/stat-card";
 import { PageHeader } from "@/components/layout/page-header";
 import { Avatar } from "@/components/ui/avatar";
 import { Button } from "@/components/ui/button";
@@ -24,22 +25,22 @@ async function AdminOverviewContent() {
       key: "PENDING",
       label: "Pending",
       count: stats.bookingStatusCounts.PENDING,
-      barClass: "bg-status-pending",
-      dotClass: "bg-status-pending",
+      barClass: "bg-[var(--dash-warning-text)]",
+      dotClass: "bg-[var(--dash-warning-text)]",
     },
     {
       key: "ACCEPTED",
       label: "Accepted",
       count: stats.bookingStatusCounts.ACCEPTED,
-      barClass: "bg-lime-text",
-      dotClass: "bg-lime-text",
+      barClass: "bg-[var(--dash-success)]",
+      dotClass: "bg-[var(--dash-success)]",
     },
     {
       key: "COMPLETED",
       label: "Completed",
       count: stats.bookingStatusCounts.COMPLETED,
-      barClass: "bg-ink",
-      dotClass: "bg-ink",
+      barClass: "bg-[var(--dash-ink)]",
+      dotClass: "bg-[var(--dash-ink)]",
     },
     {
       key: "REJECTED",
@@ -52,8 +53,8 @@ async function AdminOverviewContent() {
       key: "CANCELLED",
       label: "Cancelled",
       count: stats.bookingStatusCounts.CANCELLED,
-      barClass: "bg-border-strong",
-      dotClass: "bg-border-strong",
+      barClass: "bg-[var(--dash-border-strong)]",
+      dotClass: "bg-[var(--dash-border-strong)]",
     },
   ];
 
@@ -64,7 +65,7 @@ async function AdminOverviewContent() {
         description="Monitor signups, verification queue, bookings, and platform health."
         actions={
           <Link href="/admin/providers?status=PENDING">
-            <Button variant="secondary" size="sm">
+            <Button variant="secondary" size="sm" className="rounded-full">
               <ShieldCheck className="h-4 w-4" strokeWidth={1.75} />
               <span>Verification queue</span>
             </Button>
@@ -72,91 +73,59 @@ async function AdminOverviewContent() {
         }
       />
 
-      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
-        <Card className="p-5">
-          <p className="text-xs leading-4 font-medium text-text-secondary">
-            Users
-          </p>
-          <p className="mt-2 text-[28px] leading-8 font-semibold text-ink tabular-nums">
-            {stats.totalUsers.toLocaleString("en-IN")}
-          </p>
-          <p className="mt-1.5 text-xs text-text-secondary">
-            {stats.totalHirers} hirers registered
-          </p>
-        </Card>
-
-        <Card className="p-5">
-          <p className="text-xs leading-4 font-medium text-text-secondary">
-            Providers
-          </p>
-          <p className="mt-2 text-[28px] leading-8 font-semibold text-ink tabular-nums">
-            {stats.totalProviders.toLocaleString("en-IN")}
-          </p>
-          <p className="mt-1.5 text-xs text-text-secondary">
-            {stats.platformRatingCount > 0
-              ? `${stats.platformRatingAvg.toFixed(1)} avg (${stats.platformRatingCount} reviews)`
-              : "No public reviews yet"}
-          </p>
-        </Card>
-
-        <Card className="p-5">
-          <p className="text-xs leading-4 font-medium text-text-secondary">
-            Bookings
-          </p>
-          <p className="mt-2 text-[28px] leading-8 font-semibold text-ink tabular-nums">
-            {stats.totalBookings.toLocaleString("en-IN")}
-          </p>
-          <p className="mt-1.5 text-xs text-text-secondary">
-            {stats.completedBookings} completed
-          </p>
-        </Card>
-
-        <Card className="p-5">
-          <div className="flex items-center justify-between">
-            <p className="text-xs leading-4 font-medium text-text-secondary">
-              Pending verifications
-            </p>
-            {stats.pendingVerifications > 0 && (
-              <span
-                className="h-2 w-2 rounded-full bg-lime ring-1 ring-ink/20"
-                aria-hidden="true"
-              />
-            )}
-          </div>
-          <p className="mt-2 text-[28px] leading-8 font-semibold text-ink tabular-nums">
-            {stats.pendingVerifications.toLocaleString("en-IN")}
-          </p>
-          <Link
-            href="/admin/providers?status=PENDING"
-            className="mt-1.5 inline-flex items-center gap-1 text-xs font-medium text-ink underline-offset-4 hover:underline"
-          >
-            <span>Review queue</span>
-            <ArrowRight className="h-3 w-3" strokeWidth={2} />
-          </Link>
-        </Card>
+      <div className="grid grid-cols-2 gap-4 lg:grid-cols-4">
+        <StatCard
+          label={`${stats.totalHirers} hirers registered`}
+          value={stats.totalUsers.toLocaleString("en-IN")}
+        />
+        <StatCard
+          label="Total providers"
+          value={stats.totalProviders.toLocaleString("en-IN")}
+        />
+        <StatCard
+          label={`${stats.completedBookings} completed`}
+          value={stats.totalBookings.toLocaleString("en-IN")}
+        />
+        <StatCard
+          label="Pending verifications"
+          value={stats.pendingVerifications.toLocaleString("en-IN")}
+          highlight={stats.pendingVerifications > 0}
+          actions={
+            <Link href="/admin/providers?status=PENDING">
+              <Button
+                variant={stats.pendingVerifications > 0 ? "default" : "secondary"}
+                size="sm"
+                className="rounded-full"
+              >
+                <span>Review queue</span>
+                <ArrowRight className="h-3.5 w-3.5" strokeWidth={2} />
+              </Button>
+            </Link>
+          }
+        />
       </div>
 
       <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
         {/* Needs attention */}
         <section className="space-y-3 lg:col-span-7">
           <div className="flex items-center justify-between">
-            <h2 className="text-[15px] leading-[22px] font-semibold text-ink">
+            <h2 className="text-base font-semibold text-[var(--dash-ink)]">
               Needs attention
             </h2>
             <Link
               href="/admin/providers?status=PENDING"
-              className="text-xs font-medium text-text-secondary hover:text-ink"
+              className="text-xs font-medium text-[var(--dash-muted)] hover:text-[var(--dash-ink)]"
             >
-              View all ({stats.pendingVerifications})
+              View all ({stats.pendingVerifications}) →
             </Link>
           </div>
 
           {stats.pendingProviders.length === 0 ? (
-            <Card className="p-6 text-center text-sm text-text-secondary">
+            <Card className="p-6 text-center text-sm text-[var(--dash-muted)]">
               Verification queue is clear — no pending providers right now.
             </Card>
           ) : (
-            <Card className="divide-y divide-border overflow-hidden">
+            <Card className="divide-y divide-[var(--dash-border)] overflow-hidden">
               {stats.pendingProviders.map((p) => {
                 const isDriver = p.type === "DRIVER";
                 return (
@@ -172,22 +141,14 @@ async function AdminOverviewContent() {
                       />
                       <div className="min-w-0">
                         <div className="flex flex-wrap items-center gap-2">
-                          <span className="truncate text-sm font-semibold text-ink">
+                          <span className="truncate text-sm font-semibold text-[var(--dash-ink)]">
                             {p.user.name}
                           </span>
-                          <span className="inline-flex items-center gap-1.5 text-xs font-medium text-text-secondary">
-                            <span
-                              className={`h-1.5 w-1.5 rounded-full ${
-                                isDriver
-                                  ? "bg-category-driver"
-                                  : "bg-category-maid"
-                              }`}
-                              aria-hidden="true"
-                            />
-                            <span>{isDriver ? "Driver" : "Maid"}</span>
+                          <span className="text-xs font-medium text-[var(--dash-muted)]">
+                            {isDriver ? "Driver" : "Maid"}
                           </span>
                         </div>
-                        <p className="mt-0.5 flex flex-wrap items-center gap-x-2 text-xs text-text-secondary">
+                        <p className="mt-0.5 flex flex-wrap items-center gap-x-2 text-xs text-[var(--dash-muted)]">
                           <span className="inline-flex items-center gap-1">
                             <MapPin className="h-3 w-3" strokeWidth={1.75} />
                             {p.locality}, {p.city}
@@ -204,7 +165,11 @@ async function AdminOverviewContent() {
                     <div className="flex shrink-0 items-center gap-2">
                       <InlineApproveButton providerProfileId={p.id} />
                       <Link href={`/admin/providers/${p.id}`}>
-                        <Button variant="secondary" size="sm">
+                        <Button
+                          variant="secondary"
+                          size="sm"
+                          className="rounded-full"
+                        >
                           <span>Review</span>
                           <ArrowRight
                             className="h-3.5 w-3.5"
@@ -222,23 +187,23 @@ async function AdminOverviewContent() {
 
         {/* Booking status distribution */}
         <section className="space-y-3 lg:col-span-5">
-          <h2 className="text-[15px] leading-[22px] font-semibold text-ink">
+          <h2 className="text-base font-semibold text-[var(--dash-ink)]">
             Booking status distribution
           </h2>
-          <Card className="space-y-5 p-5">
+          <Card className="space-y-5 p-6">
             <div className="flex items-baseline justify-between">
-              <span className="text-xs font-medium text-text-secondary">
+              <span className="text-xs font-medium text-[var(--dash-muted)]">
                 All-time requests
               </span>
-              <span className="text-xl font-semibold text-ink tabular-nums">
+              <span className="font-display text-2xl font-extrabold text-[var(--dash-ink)] tabular-nums">
                 {totalDist}
               </span>
             </div>
 
             {totalDist === 0 ? (
-              <div className="h-2.5 w-full rounded-full bg-inset" />
+              <div className="h-2.5 w-full rounded-full bg-[var(--dash-bg)]" />
             ) : (
-              <div className="flex h-2.5 w-full overflow-hidden rounded-full bg-inset">
+              <div className="flex h-2.5 w-full overflow-hidden rounded-full bg-[var(--dash-bg)]">
                 {segments.map((seg) => {
                   const pct = (seg.count / totalDist) * 100;
                   if (pct <= 0) return null;
@@ -265,14 +230,14 @@ async function AdminOverviewContent() {
                     key={seg.key}
                     className="flex items-center justify-between text-sm"
                   >
-                    <span className="flex items-center gap-2 font-medium text-ink">
+                    <span className="flex items-center gap-2 font-medium text-[var(--dash-ink)]">
                       <span
                         className={`h-2 w-2 rounded-full ${seg.dotClass}`}
                         aria-hidden="true"
                       />
                       {seg.label}
                     </span>
-                    <span className="text-xs font-medium text-text-secondary tabular-nums">
+                    <span className="text-xs font-medium text-[var(--dash-muted)] tabular-nums">
                       {seg.count} ({pct}%)
                     </span>
                   </li>
@@ -291,13 +256,13 @@ export default function AdminOverviewPage() {
     <Suspense
       fallback={
         <div className="space-y-6">
-          <div className="hx-skeleton h-14 w-64 rounded-[14px]" />
-          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          <div className="hx-skeleton h-14 w-64 rounded-2xl" />
+          <div className="grid grid-cols-2 gap-4 lg:grid-cols-4">
             {Array.from({ length: 4 }).map((_, idx) => (
-              <div key={idx} className="hx-skeleton h-28 rounded-[14px]" />
+              <div key={idx} className="hx-skeleton h-28 rounded-[24px]" />
             ))}
           </div>
-          <div className="hx-skeleton h-64 rounded-[14px]" />
+          <div className="hx-skeleton h-64 rounded-[24px]" />
         </div>
       }
     >

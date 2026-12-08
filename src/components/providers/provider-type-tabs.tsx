@@ -1,8 +1,6 @@
 "use client";
 
 import { useRouter } from "next/navigation";
-import { motion } from "motion/react";
-import { Car, Home, Users } from "lucide-react";
 import type { ProviderFiltersState } from "@/lib/providers";
 import { buildProviderHref } from "@/lib/provider-url";
 import { cn } from "@/lib/utils";
@@ -12,9 +10,9 @@ interface ProviderTypeTabsProps {
 }
 
 const tabs = [
-  { value: "ALL", label: "All", icon: Users },
-  { value: "DRIVER", label: "Drivers", icon: Car },
-  { value: "MAID", label: "Maids", icon: Home },
+  { value: "ALL", label: "All" },
+  { value: "DRIVER", label: "Drivers" },
+  { value: "MAID", label: "Maids" },
 ] as const;
 
 export function ProviderTypeTabs({ filters }: ProviderTypeTabsProps) {
@@ -37,10 +35,9 @@ export function ProviderTypeTabs({ filters }: ProviderTypeTabsProps) {
     <div
       role="tablist"
       aria-label="Provider type"
-      className="inline-flex flex-wrap gap-1 rounded-[12px] border border-border bg-card p-1"
+      className="inline-flex flex-wrap items-center gap-2"
     >
       {tabs.map((tab) => {
-        const Icon = tab.icon;
         const active = filters.type === tab.value;
         return (
           <button
@@ -50,21 +47,13 @@ export function ProviderTypeTabs({ filters }: ProviderTypeTabsProps) {
             aria-selected={active}
             onClick={() => selectType(tab.value)}
             className={cn(
-              "relative inline-flex items-center gap-2 rounded-[10px] px-3.5 py-1.5 text-sm font-medium transition-colors cursor-pointer",
+              "inline-flex min-h-[38px] items-center rounded-full px-4 py-1.5 text-sm font-semibold transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--dash-ink,var(--ink))] focus-visible:ring-offset-2 cursor-pointer",
               active
-                ? "font-semibold text-ink"
-                : "text-text-secondary hover:text-ink"
+                ? "bg-[var(--dash-ink,var(--ink))] text-white"
+                : "border border-[var(--dash-border,var(--border))] bg-[var(--dash-surface,var(--card))] text-[var(--dash-ink,var(--ink))] hover:border-[var(--dash-border-strong,var(--border-strong))]"
             )}
           >
-            {active && (
-              <motion.span
-                layoutId="provider-type-pill"
-                transition={{ type: "spring", stiffness: 420, damping: 34 }}
-                className="absolute inset-0 rounded-[10px] bg-lime"
-              />
-            )}
-            <Icon className="relative z-10 h-4 w-4" strokeWidth={1.75} />
-            <span className="relative z-10">{tab.label}</span>
+            {tab.label}
           </button>
         );
       })}

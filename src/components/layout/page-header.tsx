@@ -16,16 +16,16 @@ export function PageHeader({
   return (
     <div
       className={cn(
-        "flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between",
+        "flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between",
         className
       )}
     >
       <div className="space-y-1">
-        <h1 className="text-2xl leading-8 font-semibold tracking-[-0.02em] text-ink">
+        <h1 className="font-display text-2xl leading-tight font-extrabold tracking-[-0.03em] text-[var(--dash-ink,var(--ink))] sm:text-[32px]">
           {title}
         </h1>
         {description && (
-          <p className="text-sm leading-[22px] text-text-secondary">
+          <p className="text-sm font-normal text-[var(--dash-muted,var(--text-secondary))]">
             {description}
           </p>
         )}

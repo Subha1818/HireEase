@@ -1,22 +1,17 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { useRouter } from "next/navigation";
-import { Search, SlidersHorizontal, X } from "lucide-react";
-import { type ProviderFiltersState } from "@/lib/providers";
+import { ChevronDown, SlidersHorizontal, X } from "lucide-react";
+import { AnimatePresence, motion } from "motion/react";
+import type { ProviderFiltersState } from "@/lib/providers";
 import { buildProviderHref } from "@/lib/provider-url";
 import {
-  DAY_OPTIONS,
-  LANGUAGE_OPTIONS,
   MAID_SERVICE_OPTIONS,
   TRANSMISSION_OPTIONS,
-  VEHICLE_TYPE_OPTIONS,
 } from "@/lib/validations/provider-profile";
 import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
-import { Label } from "@/components/ui/label";
-import { Select } from "@/components/ui/select";
-import { cn } from "@/lib/utils";
+import { Chip } from "@/components/ui/chip";
 
 interface ProviderFiltersProps {
   filters: ProviderFiltersState;
@@ -31,470 +26,258 @@ function toggleItem(list: string[], value: string): string[] {
 
 export function ProviderFilters({ filters, cities }: ProviderFiltersProps) {
   const router = useRouter();
-  const [mobileOpen, setMobileOpen] = useState(false);
+  const [sheetOpen, setSheetOpen] = useState(false);
 
-  const [searchText, setSearchText] = useState(filters.q);
-  const [prevQ, setPrevQ] = useState(filters.q);
-  if (filters.q !== prevQ) {
-    setPrevQ(filters.q);
-    setSearchText(filters.q);
+  function apply(partial: Partial<ProviderFiltersState>) {
+    router.push(buildProviderHref({ ...filters, ...partial, page: 1 }));
   }
 
-  const [localityText, setLocalityText] = useState(filters.locality);
-  const [prevLocality, setPrevLocality] = useState(filters.locality);
-  if (filters.locality !== prevLocality) {
-    setPrevLocality(filters.locality);
-    setLocalityText(filters.locality);
+  function clearAll() {
+    router.push("/providers");
   }
 
-  const [rateMinText, setRateMinText] = useState(
-    filters.rateMin !== undefined ? String(filters.rateMin) : ""
-  );
-  const [rateMaxText, setRateMaxText] = useState(
-    filters.rateMax !== undefined ? String(filters.rateMax) : ""
-  );
-  const [prevRateMin, setPrevRateMin] = useState(filters.rateMin);
-  const [prevRateMax, setPrevRateMax] = useState(filters.rateMax);
-  if (filters.rateMin !== prevRateMin || filters.rateMax !== prevRateMax) {
-    setPrevRateMin(filters.rateMin);
-    setPrevRateMax(filters.rateMax);
-    setRateMinText(filters.rateMin !== undefined ? String(filters.rateMin) : "");
-    setRateMaxText(filters.rateMax !== undefined ? String(filters.rateMax) : "");
-  }
+  const hasActiveFilters =
+    filters.verifiedOnly ||
+    filters.availableOnly ||
+    filters.liveIn !== "ALL" ||
+    Boolean(filters.city) ||
+    Boolean(filters.q) ||
+    filters.rateUnit !== "ALL" ||
+    filters.rateMax !== undefined ||
+    filters.minExp !== undefined ||
+    filters.services.length > 0 ||
+    filters.transmission.length > 0;
 
-  function apply(patch: Partial<ProviderFiltersState>) {
-    const next: ProviderFiltersState = {
-      ...filters,
-      ...patch,
-      page: 1,
-    };
-    router.push(buildProviderHref(next));
-  }
+  const skillChips =
+    filters.type === "DRIVER"
+      ? TRANSMISSION_OPTIONS.slice(0, 2)
+      : MAID_SERVICE_OPTIONS.slice(0, 2);
 
-  // Debounce text search (400ms)
-  useEffect(() => {
-    if (searchText === filters.q) return;
-    const timer = setTimeout(() => {
-      router.push(buildProviderHref({ ...filters, q: searchText.trim(), page: 1 }));
-    }, 400);
-    return () => clearTimeout(timer);
-  }, [searchText, filters, router]);
+  const chipBar = (
+    <div className="flex flex-wrap items-center gap-2">
+      {/* Verified */}
+      <Chip
+        variant={filters.verifiedOnly ? "lime" : "default"}
+        onClick={() => apply({ verifiedOnly: !filters.verifiedOnly })}
+      >
+        <span>Verified</span>
+        {filters.verifiedOnly && <X className="h-3.5 w-3.5" strokeWidth={2.25} />}
+      </Chip>
 
-  // Debounce locality search (400ms)
-  useEffect(() => {
-    if (localityText === filters.locality) return;
-    const timer = setTimeout(() => {
-      router.push(
-        buildProviderHref({ ...filters, locality: localityText.trim(), page: 1 })
-      );
-    }, 400);
-    return () => clearTimeout(timer);
-  }, [localityText, filters, router]);
+      {/* Available now */}
+      <Chip
+        variant={filters.availableOnly ? "lime" : "default"}
+        onClick={() => apply({ availableOnly: !filters.availableOnly })}
+      >
+        <span>Available now</span>
+        {filters.availableOnly && <X className="h-3.5 w-3.5" strokeWidth={2.25} />}
+      </Chip>
 
-  function applyRateRange(minStr: string, maxStr: string) {
-    const minVal = minStr.trim() ? Number(minStr) : undefined;
-    const maxVal = maxStr.trim() ? Number(maxStr) : undefined;
-    apply({
-      rateMin: Number.isFinite(minVal) ? minVal : undefined,
-      rateMax: Number.isFinite(maxVal) ? maxVal : undefined,
-    });
-  }
-
-  const filterFormContent = (
-    <div className="space-y-6">
-      <div className="space-y-2">
-        <Label htmlFor="filter-q">Search</Label>
-        <div className="relative">
-          <Search
-            className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-ink"
-            strokeWidth={2}
-          />
-          <Input
-            id="filter-q"
-            value={searchText}
-            onChange={(e) => setSearchText(e.target.value)}
-            placeholder="Name, locality, skill..."
-            className="pl-9"
-          />
-        </div>
-      </div>
-
-      <div className="space-y-3 border-t border-border pt-4">
-        <label className="flex cursor-pointer items-center justify-between gap-3">
-          <span className="text-sm font-bold text-ink">Verified only</span>
-          <input
-            type="checkbox"
-            checked={filters.verifiedOnly}
-            onChange={(e) => apply({ verifiedOnly: e.target.checked })}
-            className="h-4 w-4 accent-ink cursor-pointer"
-          />
-        </label>
-        <label className="flex cursor-pointer items-center justify-between gap-3">
-          <span className="text-sm font-bold text-ink">Available now</span>
-          <input
-            type="checkbox"
-            checked={filters.availableOnly}
-            onChange={(e) => apply({ availableOnly: e.target.checked })}
-            className="h-4 w-4 accent-ink cursor-pointer"
-          />
-        </label>
-      </div>
-
-      <div className="space-y-3 border-t border-border pt-4">
-        <div className="space-y-2">
-          <Label htmlFor="filter-city">City</Label>
-          <Select
-            id="filter-city"
-            value={filters.city}
-            onChange={(e) => apply({ city: e.target.value })}
-          >
-            <option value="">All cities</option>
-            {cities.map((c) => (
-              <option key={c} value={c}>
-                {c}
-              </option>
-            ))}
-          </Select>
-        </div>
-
-        <div className="space-y-2">
-          <Label htmlFor="filter-locality">Locality</Label>
-          <Input
-            id="filter-locality"
-            value={localityText}
-            onChange={(e) => setLocalityText(e.target.value)}
-            placeholder="e.g. Indiranagar"
-          />
-        </div>
-      </div>
-
-      <div className="space-y-3 border-t border-border pt-4">
-        <div className="space-y-2">
-          <Label htmlFor="filter-rate-unit">Rate unit</Label>
-          <Select
-            id="filter-rate-unit"
-            value={filters.rateUnit}
-            onChange={(e) => {
-              const unit = e.target.value as ProviderFiltersState["rateUnit"];
-              apply({
-                rateUnit: unit,
-                rateMin: unit === "ALL" ? undefined : filters.rateMin,
-                rateMax: unit === "ALL" ? undefined : filters.rateMax,
-              });
-            }}
-          >
-            <option value="ALL">Any unit</option>
-            <option value="HOUR">Per hour</option>
-            <option value="DAY">Per day</option>
-            <option value="MONTH">Per month</option>
-          </Select>
-        </div>
-
-        {filters.rateUnit !== "ALL" && (
-          <div className="grid grid-cols-2 gap-2">
-            <div className="space-y-1">
-              <Label htmlFor="filter-rate-min" className="text-xs">
-                Min (₹)
-              </Label>
-              <Input
-                id="filter-rate-min"
-                type="number"
-                min={0}
-                value={rateMinText}
-                onChange={(e) => setRateMinText(e.target.value)}
-                onBlur={() => applyRateRange(rateMinText, rateMaxText)}
-                onKeyDown={(e) => {
-                  if (e.key === "Enter") applyRateRange(rateMinText, rateMaxText);
-                }}
-                placeholder="0"
-              />
-            </div>
-            <div className="space-y-1">
-              <Label htmlFor="filter-rate-max" className="text-xs">
-                Max (₹)
-              </Label>
-              <Input
-                id="filter-rate-max"
-                type="number"
-                min={0}
-                value={rateMaxText}
-                onChange={(e) => setRateMaxText(e.target.value)}
-                onBlur={() => applyRateRange(rateMinText, rateMaxText)}
-                onKeyDown={(e) => {
-                  if (e.key === "Enter") applyRateRange(rateMinText, rateMaxText);
-                }}
-                placeholder="30000"
-              />
-            </div>
-          </div>
-        )}
-      </div>
-
-      <div className="space-y-2 border-t border-border pt-4">
-        <Label htmlFor="filter-min-exp">Minimum experience (years)</Label>
-        <Select
-          id="filter-min-exp"
-          value={filters.minExp !== undefined ? String(filters.minExp) : ""}
-          onChange={(e) =>
-            apply({ minExp: e.target.value ? Number(e.target.value) : undefined })
+      {/* Live-in (shown for All or Maids) */}
+      {filters.type !== "DRIVER" && (
+        <Chip
+          variant={filters.liveIn === "YES" ? "lime" : "default"}
+          onClick={() =>
+            apply({ liveIn: filters.liveIn === "YES" ? "ALL" : "YES" })
           }
         >
-          <option value="">Any experience</option>
-          <option value="1">1+ years</option>
-          <option value="3">3+ years</option>
-          <option value="5">5+ years</option>
-          <option value="8">8+ years</option>
-          <option value="10">10+ years</option>
-        </Select>
+          <span>Live-in</span>
+          {filters.liveIn === "YES" && (
+            <X className="h-3.5 w-3.5" strokeWidth={2.25} />
+          )}
+        </Chip>
+      )}
+
+      {/* Skill chips */}
+      {skillChips.map((skill) => {
+        const isDriverSkill = filters.type === "DRIVER";
+        const active = isDriverSkill
+          ? filters.transmission.includes(skill)
+          : filters.services.includes(skill);
+
+        return (
+          <Chip
+            key={skill}
+            variant={active ? "lime" : "default"}
+            onClick={() =>
+              isDriverSkill
+                ? apply({
+                    transmission: toggleItem(filters.transmission, skill),
+                  })
+                : apply({ services: toggleItem(filters.services, skill) })
+            }
+          >
+            <span>{skill}</span>
+            {active && <X className="h-3.5 w-3.5" strokeWidth={2.25} />}
+          </Chip>
+        );
+      })}
+
+      {/* City dropdown pill */}
+      <div className="relative">
+        <select
+          aria-label="Filter by city"
+          value={filters.city}
+          onChange={(e) => apply({ city: e.target.value })}
+          className={
+            filters.city
+              ? "h-9 appearance-none rounded-full bg-[var(--dash-lime,var(--lime))] pl-3.5 pr-8 text-[13px] font-semibold text-[var(--dash-ink,var(--ink))] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--dash-ink,var(--ink))] cursor-pointer"
+              : "h-9 appearance-none rounded-full border border-[var(--dash-border,var(--border))] bg-[var(--dash-surface,var(--card))] pl-3.5 pr-8 text-[13px] font-medium text-[var(--dash-ink,var(--ink))] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--dash-ink,var(--ink))] cursor-pointer"
+          }
+        >
+          <option value="">City</option>
+          {cities.map((c) => (
+            <option key={c} value={c}>
+              City: {c}
+            </option>
+          ))}
+        </select>
+        <ChevronDown
+          className="pointer-events-none absolute right-2.5 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-[var(--dash-ink,var(--ink))]"
+          strokeWidth={2}
+        />
       </div>
 
-      <div className="space-y-2 border-t border-border pt-4">
-        <Label htmlFor="filter-rating-min">Minimum rating</Label>
-        <Select
-          id="filter-rating-min"
-          value={filters.ratingMin}
+      {/* Rate dropdown pill */}
+      <div className="relative">
+        <select
+          aria-label="Filter by rate unit"
+          value={filters.rateUnit}
           onChange={(e) =>
             apply({
-              ratingMin: e.target.value as ProviderFiltersState["ratingMin"],
+              rateUnit: e.target.value as ProviderFiltersState["rateUnit"],
             })
           }
+          className={
+            filters.rateUnit !== "ALL"
+              ? "h-9 appearance-none rounded-full bg-[var(--dash-lime,var(--lime))] pl-3.5 pr-8 text-[13px] font-semibold text-[var(--dash-ink,var(--ink))] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--dash-ink,var(--ink))] cursor-pointer"
+              : "h-9 appearance-none rounded-full border border-[var(--dash-border,var(--border))] bg-[var(--dash-surface,var(--card))] pl-3.5 pr-8 text-[13px] font-medium text-[var(--dash-ink,var(--ink))] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--dash-ink,var(--ink))] cursor-pointer"
+          }
         >
-          <option value="ALL">Any rating</option>
-          <option value="3">3+ stars</option>
-          <option value="4">4+ stars</option>
-        </Select>
+          <option value="ALL">Rate</option>
+          <option value="MONTH">Per month</option>
+          <option value="DAY">Per day</option>
+          <option value="HOUR">Per hour</option>
+        </select>
+        <ChevronDown
+          className="pointer-events-none absolute right-2.5 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-[var(--dash-ink,var(--ink))]"
+          strokeWidth={2}
+        />
       </div>
 
-      <div className="space-y-2 border-t border-border pt-4">
-        <Label>Languages</Label>
-        <div className="flex flex-wrap gap-1.5">
-          {LANGUAGE_OPTIONS.map((lang) => {
-            const active = filters.languages.includes(lang);
-            return (
-              <button
-                key={lang}
-                type="button"
-                aria-pressed={active}
-                onClick={() =>
-                  apply({ languages: toggleItem(filters.languages, lang) })
-                }
-                className={cn(
-                  "rounded-full border border-border px-2.5 py-1 text-xs font-bold transition-colors cursor-pointer",
-                  active ? "bg-lime text-ink" : "bg-white text-ink hover:bg-canvas"
-                )}
-              >
-                {lang}
-              </button>
-            );
-          })}
-        </div>
+      {/* Experience dropdown pill */}
+      <div className="relative">
+        <select
+          aria-label="Filter by minimum experience"
+          value={filters.minExp ?? ""}
+          onChange={(e) =>
+            apply({
+              minExp: e.target.value ? Number(e.target.value) : undefined,
+            })
+          }
+          className={
+            filters.minExp !== undefined
+              ? "h-9 appearance-none rounded-full bg-[var(--dash-lime,var(--lime))] pl-3.5 pr-8 text-[13px] font-semibold text-[var(--dash-ink,var(--ink))] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--dash-ink,var(--ink))] cursor-pointer"
+              : "h-9 appearance-none rounded-full border border-[var(--dash-border,var(--border))] bg-[var(--dash-surface,var(--card))] pl-3.5 pr-8 text-[13px] font-medium text-[var(--dash-ink,var(--ink))] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--dash-ink,var(--ink))] cursor-pointer"
+          }
+        >
+          <option value="">Experience</option>
+          <option value="1">1+ yrs exp</option>
+          <option value="3">3+ yrs exp</option>
+          <option value="5">5+ yrs exp</option>
+          <option value="10">10+ yrs exp</option>
+        </select>
+        <ChevronDown
+          className="pointer-events-none absolute right-2.5 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-[var(--dash-ink,var(--ink))]"
+          strokeWidth={2}
+        />
       </div>
 
-      <div className="space-y-2 border-t border-border pt-4">
-        <Label>Available on day</Label>
-        <div className="flex flex-wrap gap-1.5">
-          {DAY_OPTIONS.map((day) => {
-            const active = filters.days.includes(day.value);
-            return (
-              <button
-                key={day.value}
-                type="button"
-                aria-pressed={active}
-                onClick={() =>
-                  apply({ days: toggleItem(filters.days, day.value) })
-                }
-                className={cn(
-                  "rounded-full border border-border px-2.5 py-1 text-xs font-bold transition-colors cursor-pointer",
-                  active ? "bg-lime text-ink" : "bg-white text-ink hover:bg-canvas"
-                )}
-              >
-                {day.label}
-              </button>
-            );
-          })}
-        </div>
-      </div>
-
-      {filters.type === "DRIVER" && (
-        <div className="space-y-4 border-t border-border pt-4">
-          <div className="space-y-2">
-            <Label>Transmission</Label>
-            <div className="flex flex-wrap gap-1.5">
-              {TRANSMISSION_OPTIONS.map((t) => {
-                const active = filters.transmission.includes(t);
-                return (
-                  <button
-                    key={t}
-                    type="button"
-                    aria-pressed={active}
-                    onClick={() =>
-                      apply({
-                        transmission: toggleItem(filters.transmission, t),
-                      })
-                    }
-                    className={cn(
-                      "rounded-full border border-border px-2.5 py-1 text-xs font-bold transition-colors cursor-pointer",
-                      active ? "bg-canvas text-ink" : "bg-white text-ink hover:bg-canvas"
-                    )}
-                  >
-                    {t}
-                  </button>
-                );
-              })}
-            </div>
-          </div>
-
-          <div className="space-y-2">
-            <Label>Vehicle types</Label>
-            <div className="flex flex-wrap gap-1.5">
-              {VEHICLE_TYPE_OPTIONS.map((v) => {
-                const active = filters.vehicleTypes.includes(v);
-                return (
-                  <button
-                    key={v}
-                    type="button"
-                    aria-pressed={active}
-                    onClick={() =>
-                      apply({
-                        vehicleTypes: toggleItem(filters.vehicleTypes, v),
-                      })
-                    }
-                    className={cn(
-                      "rounded-full border border-border px-2.5 py-1 text-xs font-bold transition-colors cursor-pointer",
-                      active
-                        ? "bg-danger-soft text-danger"
-                        : "bg-white text-ink hover:bg-canvas"
-                    )}
-                  >
-                    {v}
-                  </button>
-                );
-              })}
-            </div>
-          </div>
-        </div>
-      )}
-
-      {filters.type === "MAID" && (
-        <div className="space-y-4 border-t border-border pt-4">
-          <div className="space-y-2">
-            <Label>Services</Label>
-            <div className="flex flex-wrap gap-1.5">
-              {MAID_SERVICE_OPTIONS.map((svc) => {
-                const active = filters.services.includes(svc);
-                return (
-                  <button
-                    key={svc}
-                    type="button"
-                    aria-pressed={active}
-                    onClick={() =>
-                      apply({ services: toggleItem(filters.services, svc) })
-                    }
-                    className={cn(
-                      "rounded-full border border-border px-2.5 py-1 text-xs font-bold transition-colors cursor-pointer",
-                      active
-                        ? "bg-lime text-ink"
-                        : "bg-white text-ink hover:bg-canvas"
-                    )}
-                  >
-                    {svc}
-                  </button>
-                );
-              })}
-            </div>
-          </div>
-
-          <div className="space-y-2">
-            <Label htmlFor="filter-livein">Live-in preference</Label>
-            <Select
-              id="filter-livein"
-              value={filters.liveIn}
-              onChange={(e) =>
-                apply({
-                  liveIn: e.target.value as ProviderFiltersState["liveIn"],
-                })
-              }
-            >
-              <option value="ALL">Any</option>
-              <option value="YES">Live-in only</option>
-              <option value="NO">Day visits only</option>
-            </Select>
-          </div>
-        </div>
-      )}
-
-      <div className="border-t border-border pt-4">
-        <Button
+      {hasActiveFilters && (
+        <button
           type="button"
-          variant="secondary"
-          size="sm"
-          className="w-full"
-          onClick={() => {
-            router.push("/providers");
-            setMobileOpen(false);
-          }}
+          onClick={clearAll}
+          className="px-2 py-1 text-[13px] font-medium text-[var(--dash-muted,var(--text-secondary))] hover:text-[var(--dash-ink,var(--ink))] cursor-pointer"
         >
-          Clear all filters
-        </Button>
-      </div>
+          Clear all
+        </button>
+      )}
     </div>
   );
 
   return (
     <>
-      {/* Mobile filter drawer trigger */}
-      <div className="lg:hidden">
+      {/* Desktop & tablet horizontal chip bar */}
+      <div className="hidden md:block">{chipBar}</div>
+
+      {/* Mobile filter trigger + bottom sheet */}
+      <div className="flex items-center justify-between gap-2 md:hidden">
         <Button
           type="button"
           variant="secondary"
           size="sm"
-          onClick={() => setMobileOpen(true)}
+          className="rounded-full"
+          onClick={() => setSheetOpen(true)}
         >
-          <SlidersHorizontal className="h-4 w-4" strokeWidth={2} />
-          <span>Filters &amp; Sort</span>
+          <SlidersHorizontal className="h-4 w-4" strokeWidth={1.75} />
+          <span>Filters</span>
         </Button>
+
+        {hasActiveFilters && (
+          <button
+            type="button"
+            onClick={clearAll}
+            className="text-xs font-medium text-[var(--dash-muted,var(--text-secondary))] underline underline-offset-4"
+          >
+            Clear all
+          </button>
+        )}
       </div>
 
-      {/* Mobile slide-over drawer */}
-      {mobileOpen && (
-        <div
-          className="fixed inset-0 z-50 flex justify-end bg-ink/40 lg:hidden"
-          role="dialog"
-          aria-modal="true"
-          aria-label="Provider filters"
-          onClick={() => setMobileOpen(false)}
-        >
-          <div
-            className="h-full w-full max-w-sm overflow-y-auto border-l border-border bg-canvas p-5"
-            onClick={(e) => e.stopPropagation()}
+      <AnimatePresence>
+        {sheetOpen && (
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.18 }}
+            className="fixed inset-0 z-50 flex items-end bg-ink/40 md:hidden"
+            onClick={() => setSheetOpen(false)}
           >
-            <div className="mb-5 flex items-center justify-between border-b border-border pb-3">
-              <h2 className="font-semibold text-lg font-extrabold text-ink">
-                Filters
-              </h2>
-              <button
+            <motion.div
+              initial={{ y: "100%" }}
+              animate={{ y: 0 }}
+              exit={{ y: "100%" }}
+              transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
+              onClick={(e) => e.stopPropagation()}
+              className="w-full rounded-t-[24px] border-t border-[var(--dash-border,var(--border))] bg-[var(--dash-surface,var(--card))] p-6 pb-8 space-y-5"
+            >
+              <div className="flex items-center justify-between">
+                <h2 className="text-base font-semibold text-[var(--dash-ink,var(--ink))]">
+                  Filters
+                </h2>
+                <button
+                  type="button"
+                  onClick={() => setSheetOpen(false)}
+                  aria-label="Close filters"
+                  className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-[var(--dash-border,var(--border))] text-[var(--dash-ink,var(--ink))]"
+                >
+                  <X className="h-4 w-4" strokeWidth={1.75} />
+                </button>
+              </div>
+              {chipBar}
+              <Button
                 type="button"
-                onClick={() => setMobileOpen(false)}
-                aria-label="Close filters"
-                className="inline-flex h-8 w-8 items-center justify-center rounded-full border border-border bg-white text-ink cursor-pointer"
+                variant="default"
+                className="w-full rounded-full"
+                onClick={() => setSheetOpen(false)}
               >
-                <X className="h-4 w-4" strokeWidth={2} />
-              </button>
-            </div>
-            {filterFormContent}
-          </div>
-        </div>
-      )}
-
-      {/* Desktop sticky sidebar */}
-      <aside className="hidden lg:sticky lg:top-24 lg:block">
-        <div className="rounded-[20px] border border-border bg-card p-5">
-          <h2 className="mb-4 border-b border-border pb-3 text-base font-semibold text-foreground">
-            Filters
-          </h2>
-          {filterFormContent}
-        </div>
-      </aside>
+                Show results
+              </Button>
+            </motion.div>
+          </motion.div>
+        )}
+      </AnimatePresence>
     </>
   );
 }

@@ -42,7 +42,7 @@ async function AdminProvidersContent({
       />
 
       <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
-        <div className="inline-flex flex-wrap gap-1 rounded-[12px] border border-border bg-card p-1">
+        <div className="inline-flex flex-wrap gap-2">
           {TABS.map((tab) => {
             const active = tab.status === status;
             return (
@@ -52,17 +52,19 @@ async function AdminProvidersContent({
                   q ? `&q=${encodeURIComponent(q)}` : ""
                 }`}
                 className={cn(
-                  "inline-flex items-center gap-2 rounded-[10px] px-3.5 py-1.5 text-sm font-medium transition-colors",
+                  "inline-flex min-h-[38px] items-center gap-2 rounded-full px-4 py-1.5 text-sm font-semibold transition-colors",
                   active
-                    ? "bg-lime font-semibold text-ink"
-                    : "text-text-secondary hover:text-ink"
+                    ? "bg-[var(--dash-ink)] text-white"
+                    : "border border-[var(--dash-border)] bg-[var(--dash-surface)] text-[var(--dash-ink)] hover:border-[var(--dash-border-strong)]"
                 )}
               >
                 <span>{tab.label}</span>
                 <span
                   className={cn(
                     "rounded-full px-2 py-0.5 text-xs font-semibold tabular-nums",
-                    active ? "bg-ink/10 text-ink" : "bg-inset text-ink"
+                    active
+                      ? "bg-white/20 text-white"
+                      : "bg-[var(--dash-bg)] text-[var(--dash-ink)]"
                   )}
                 >
                   {counts[tab.status]}
@@ -76,17 +78,17 @@ async function AdminProvidersContent({
           <input type="hidden" name="status" value={status} />
           <div className="relative flex-1 sm:flex-initial">
             <Search
-              className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground"
+              className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-[var(--dash-muted)]"
               strokeWidth={1.75}
             />
             <Input
               name="q"
               defaultValue={q}
               placeholder="Search name or city..."
-              className="w-full pl-9 sm:w-56"
+              className="w-full rounded-full pl-9 sm:w-56"
             />
           </div>
-          <Button type="submit" size="sm" variant="secondary">
+          <Button type="submit" size="sm" variant="secondary" className="rounded-full">
             Search
           </Button>
         </form>
