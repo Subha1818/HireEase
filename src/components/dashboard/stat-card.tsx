@@ -18,7 +18,7 @@ export function StatCard({
   return (
     <div
       className={cn(
-        "flex flex-col justify-between rounded-[var(--dash-radius-card,24px)] border p-6 transition-colors duration-150",
+        "flex flex-col justify-between rounded-[var(--dash-radius-card,24px)] border p-4 transition-colors duration-150 sm:p-6",
         highlight
           ? "border-[var(--dash-ink,var(--ink))]/15 bg-[var(--dash-lime,var(--lime))] text-[var(--dash-ink,var(--ink))]"
           : "border-[var(--dash-border,var(--border))] bg-[var(--dash-surface,var(--card))] text-[var(--dash-ink,var(--ink))]",

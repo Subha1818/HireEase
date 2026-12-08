@@ -3,6 +3,7 @@ import { redirect } from "next/navigation";
 import { auth } from "@/auth";
 import { prisma } from "@/lib/prisma";
 import { SetPasswordCard } from "@/components/auth/set-password-card";
+import { SignOutCard } from "@/components/auth/sign-out-card";
 import { HirerProfileForm } from "@/components/hirer/hirer-profile-form";
 import { PageHeader } from "@/components/layout/page-header";
 import { ProfileView } from "@/components/provider/profile-view";
@@ -54,6 +55,7 @@ async function ProfileContent() {
           userCity={user.city}
         />
         <SetPasswordCard hasPassword={Boolean(user.passwordHash)} />
+        <SignOutCard />
       </div>
     );
   }
@@ -76,6 +78,7 @@ async function ProfileContent() {
           }}
         />
         <SetPasswordCard hasPassword={Boolean(user.passwordHash)} />
+        <SignOutCard />
       </div>
     );
   }

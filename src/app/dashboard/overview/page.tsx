@@ -102,6 +102,9 @@ async function OverviewContent() {
             label="New requests"
             value={data.stats.pending}
             highlight={data.stats.pending > 0}
+            className={
+              data.stats.pending > 0 ? "col-span-2 sm:col-span-1" : undefined
+            }
             actions={
               data.stats.pending > 0 && data.latestPendingBookingId ? (
                 <InlineBookingResponse

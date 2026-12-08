@@ -46,7 +46,9 @@ export function DashboardShellClient({
   const pathname = usePathname();
   const [scrolled, setScrolled] = useState(false);
   const [sidebarMenuOpen, setSidebarMenuOpen] = useState(false);
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const sidebarMenuRef = useRef<HTMLDivElement>(null);
+  const mobileMenuRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     const onScroll = () => {
@@ -65,6 +67,12 @@ export function DashboardShellClient({
         !sidebarMenuRef.current.contains(e.target as Node)
       ) {
         setSidebarMenuOpen(false);
+      }
+      if (
+        mobileMenuRef.current &&
+        !mobileMenuRef.current.contains(e.target as Node)
+      ) {
+        setMobileMenuOpen(false);
       }
     };
     document.addEventListener("mousedown", onDocClick);
@@ -186,19 +194,66 @@ export function DashboardShellClient({
               <Logo />
             </div>
 
-            <Link
-              href={notificationHref}
-              aria-label={notificationLabel}
-              title={notificationLabel}
-              className="relative inline-flex h-10 w-10 items-center justify-center rounded-full border border-[var(--dash-border)] bg-[var(--dash-surface)] text-[var(--dash-ink)] transition-colors hover:border-[var(--dash-border-strong)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--dash-ink)]"
-            >
-              <Bell className="h-5 w-5" strokeWidth={1.75} />
-              {pendingCount > 0 && (
-                <span className="absolute -right-1 -top-1 flex h-5 min-w-5 items-center justify-center rounded-full bg-[var(--dash-lime)] px-1 text-[11px] font-bold text-[var(--dash-ink)] tabular-nums">
-                  {pendingCount}
-                </span>
-              )}
-            </Link>
+            <div className="flex items-center gap-2">
+              <Link
+                href={notificationHref}
+                aria-label={notificationLabel}
+                title={notificationLabel}
+                className="relative inline-flex h-11 w-11 items-center justify-center rounded-full border border-[var(--dash-border)] bg-[var(--dash-surface)] text-[var(--dash-ink)] transition-colors hover:border-[var(--dash-border-strong)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--dash-ink)] md:h-10 md:w-10"
+              >
+                <Bell className="h-5 w-5" strokeWidth={1.75} />
+                {pendingCount > 0 && (
+                  <span className="absolute -right-1 -top-1 flex h-5 min-w-5 items-center justify-center rounded-full bg-[var(--dash-lime)] px-1 text-[11px] font-bold text-[var(--dash-ink)] tabular-nums">
+                    {pendingCount}
+                  </span>
+                )}
+              </Link>
+
+              {/* Mobile-only account menu with Sign out */}
+              <div ref={mobileMenuRef} className="relative md:hidden">
+                <button
+                  type="button"
+                  onClick={() => setMobileMenuOpen((p) => !p)}
+                  aria-label="Account menu"
+                  aria-expanded={mobileMenuOpen}
+                  className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-[var(--dash-border)] bg-[var(--dash-surface)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--dash-ink)] cursor-pointer"
+                >
+                  <Avatar src={user.image} name={user.name} size="sm" />
+                </button>
+
+                {mobileMenuOpen && (
+                  <div className="hx-floating-shadow absolute right-0 mt-2 w-48 rounded-2xl border border-[var(--dash-border)] bg-[var(--dash-surface)] p-1.5">
+                    <div className="border-b border-[var(--dash-border)] px-3 py-2">
+                      <p className="truncate text-sm font-semibold text-[var(--dash-ink)]">
+                        {user.name ?? "User"}
+                      </p>
+                      <p className="text-xs text-[var(--dash-muted)]">
+                        {roleLabel}
+                      </p>
+                    </div>
+                    {user.role !== "ADMIN" && (
+                      <Link
+                        href="/dashboard/profile"
+                        onClick={() => setMobileMenuOpen(false)}
+                        className="mt-1 flex min-h-[40px] items-center gap-2 rounded-xl px-3 py-2 text-sm font-medium text-[var(--dash-ink)] hover:bg-[var(--dash-bg)]"
+                      >
+                        <UserCircle className="h-4 w-4" strokeWidth={1.75} />
+                        <span>My Profile</span>
+                      </Link>
+                    )}
+                    <form action={signOutUser}>
+                      <button
+                        type="submit"
+                        className="mt-0.5 flex min-h-[40px] w-full items-center gap-2 rounded-xl px-3 py-2 text-left text-sm font-medium text-status-danger hover:bg-status-danger-bg cursor-pointer"
+                      >
+                        <LogOut className="h-4 w-4" strokeWidth={1.75} />
+                        <span>Sign out</span>
+                      </button>
+                    </form>
+                  </div>
+                )}
+              </div>
+            </div>
           </div>
         </header>
 

@@ -33,7 +33,7 @@ export function DashboardProviderCard({ provider }: DashboardProviderCardProps) 
           router.push(profileHref);
         }
       }}
-      className="flex h-full flex-col justify-between rounded-[var(--dash-radius-card,24px)] border border-[var(--dash-border,var(--border))] bg-[var(--dash-surface,var(--card))] p-6 transition-colors duration-150 hover:border-[var(--dash-border-strong,var(--border-strong))] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--dash-ink,var(--ink))] cursor-pointer"
+      className="flex h-full flex-col justify-between rounded-[var(--dash-radius-card,24px)] border border-[var(--dash-border,var(--border))] bg-[var(--dash-surface,var(--card))] p-5 transition-colors duration-150 hover:border-[var(--dash-border-strong,var(--border-strong))] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--dash-ink,var(--ink))] sm:p-6 cursor-pointer"
     >
       <div className="space-y-5">
         {/* Top row: 64px avatar + green online dot, Name, Locality+City, Verified, Rating/New */}
