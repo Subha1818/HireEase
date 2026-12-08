@@ -96,6 +96,9 @@ export async function signUpWithEmail(
   }
 
   const { name, email, password } = parsed.data;
+  const rawRole = formData.get("role");
+  const intendedRole =
+    rawRole === "HIRER" || rawRole === "PROVIDER" ? rawRole : undefined;
 
   const existing = await prisma.user.findUnique({
     where: { email },
@@ -121,6 +124,7 @@ export async function signUpWithEmail(
       name,
       email,
       passwordHash,
+      role: intendedRole,
       onboardingComplete: false,
     },
   });

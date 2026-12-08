@@ -105,8 +105,15 @@ export function DashboardShellClient({
       {/* Desktop & tablet fixed white sidebar (232px) */}
       <aside className="hidden md:fixed md:inset-y-0 md:left-0 md:z-30 md:flex md:w-[232px] md:flex-col md:border-r md:border-[var(--dash-border)] md:bg-[var(--dash-surface)]">
         <div className="flex h-full flex-col">
-          <div className="px-5 py-6">
+          <div className="space-y-3 px-5 pb-4 pt-6">
             <Logo />
+            <Link
+              href="/"
+              className="inline-flex min-h-[36px] w-full items-center gap-2 rounded-full px-3 py-1.5 text-xs font-medium text-[var(--dash-muted)] transition-colors duration-150 hover:bg-[var(--dash-bg)] hover:text-[var(--dash-ink)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--dash-ink)]"
+            >
+              <ArrowLeft className="h-4 w-4 shrink-0" strokeWidth={1.75} />
+              <span>Back to home</span>
+            </Link>
           </div>
 
           <div className="flex-1 overflow-y-auto px-3 py-1">
@@ -140,14 +147,6 @@ export function DashboardShellClient({
 
             {sidebarMenuOpen && (
               <div className="hx-floating-shadow absolute bottom-20 left-3 right-3 z-40 rounded-2xl border border-[var(--dash-border)] bg-[var(--dash-surface)] p-1.5">
-                <Link
-                  href="/"
-                  onClick={() => setSidebarMenuOpen(false)}
-                  className="flex min-h-[40px] items-center gap-2 rounded-xl px-3 py-2 text-sm font-medium text-[var(--dash-ink)] hover:bg-[var(--dash-bg)]"
-                >
-                  <ArrowLeft className="h-4 w-4" strokeWidth={1.75} />
-                  <span>Back to home</span>
-                </Link>
                 <form action={signOutUser}>
                   <button
                     type="submit"
@@ -175,7 +174,15 @@ export function DashboardShellClient({
           )}
         >
           <div className="mx-auto flex h-14 w-full max-w-[1200px] items-center justify-between px-5 md:justify-end md:px-10">
-            <div className="md:hidden">
+            <div className="flex items-center gap-2 md:hidden">
+              <Link
+                href="/"
+                aria-label="Back to home"
+                title="Back to home"
+                className="inline-flex h-11 w-11 items-center justify-center rounded-full text-[var(--dash-muted)] transition-colors hover:bg-[var(--dash-surface)] hover:text-[var(--dash-ink)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--dash-ink)]"
+              >
+                <ArrowLeft className="h-5 w-5" strokeWidth={1.75} />
+              </Link>
               <Logo />
             </div>
 

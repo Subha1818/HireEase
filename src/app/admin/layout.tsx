@@ -3,7 +3,7 @@ import { redirect } from "next/navigation";
 import { auth } from "@/auth";
 import { prisma } from "@/lib/prisma";
 import { DashboardShell } from "@/components/layout/dashboard-shell";
-import { Card } from "@/components/ui/card";
+import { DelayedLoader } from "@/components/ui/delayed-loader";
 
 async function AdminLayoutContent({
   children,
@@ -49,15 +49,7 @@ export default function AdminLayout({
   children: React.ReactNode;
 }) {
   return (
-    <Suspense
-      fallback={
-        <div className="min-h-screen bg-canvas p-6">
-          <Card className="mx-auto max-w-4xl p-8 text-sm font-medium text-muted-foreground">
-            Loading admin workspace...
-          </Card>
-        </div>
-      }
-    >
+    <Suspense fallback={<DelayedLoader variant="workspace" />}>
       <AdminLayoutContent>{children}</AdminLayoutContent>
     </Suspense>
   );

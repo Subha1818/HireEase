@@ -1,6 +1,6 @@
 import * as React from "react";
 import { cva, type VariantProps } from "class-variance-authority";
-import { Loader2 } from "lucide-react";
+import { InfinityLoader } from "@/components/ui/infinity-loader";
 import { cn } from "@/lib/utils";
 
 const buttonVariants = cva(
@@ -61,7 +61,17 @@ const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
         {...props}
       >
         {loading && (
-          <Loader2 className="h-4 w-4 animate-spin" strokeWidth={2} />
+          <InfinityLoader
+            size="sm"
+            trackTone={
+              variant === "secondary" ||
+              variant === "outline" ||
+              variant === "accent" ||
+              variant === "ghost"
+                ? "light"
+                : "dark"
+            }
+          />
         )}
         {children}
       </button>

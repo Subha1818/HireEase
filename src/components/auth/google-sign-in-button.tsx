@@ -10,9 +10,8 @@ function SubmitButton() {
     <Button
       type="submit"
       variant="secondary"
-      size="lg"
       loading={pending}
-      className="w-full"
+      className="h-[52px] w-full rounded-full font-semibold"
     >
       <svg className="h-5 w-5 shrink-0" viewBox="0 0 24 24" aria-hidden="true">
         <path

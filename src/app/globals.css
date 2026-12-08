@@ -313,6 +313,43 @@ h1, h2, h3, h4, .font-heading {
   outline-offset: 2px;
 }
 
+/* Infinity-trail SVG loader */
+.hx-trail {
+  stroke-dasharray: var(--l) calc(100 - var(--l));
+  animation: hx-trail-loop 1.6s linear infinite;
+}
+
+@keyframes hx-trail-loop {
+  from {
+    stroke-dashoffset: var(--l);
+  }
+  to {
+    stroke-dashoffset: calc(var(--l) - 100);
+  }
+}
+
+@keyframes hx-float-subtle {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+.hx-float-subtle {
+  animation: hx-float-subtle 6s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hx-trail {
+    animation-duration: 4s;
+  }
+  .hx-float-subtle {
+    animation: none;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
