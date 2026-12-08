@@ -4,13 +4,10 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import {
   AlertCircle,
-  Briefcase,
   Calendar,
-  Car,
   ChevronLeft,
   ChevronRight,
   Clock,
-  Home,
   Languages,
   Lock,
   MapPin,
@@ -21,7 +18,6 @@ import { getProviderById } from "@/lib/providers";
 import { getProviderReviews } from "@/lib/reviews";
 import { RATE_UNIT_LABELS } from "@/lib/validations/provider-profile";
 import { AvailabilityDays } from "@/components/providers/availability-days";
-import { VerificationBadge } from "@/components/providers/verification-badge";
 import { RatingBreakdown } from "@/components/reviews/rating-breakdown";
 import { ReviewCard } from "@/components/reviews/review-card";
 import { Avatar } from "@/components/ui/avatar";
@@ -72,7 +68,7 @@ async function RequestToHireButton({
   if (!user) {
     if (!isAvailable || !isVerified) {
       return (
-        <span className="inline-block rounded-2xl border border-border bg-canvas px-4 py-2.5 text-sm font-bold text-muted-foreground">
+        <span className="inline-flex items-center rounded-full border border-[var(--dash-border,var(--border))] bg-[var(--dash-bg,var(--canvas))] px-4 py-2 text-sm font-medium text-[var(--dash-muted,var(--text-secondary))]">
           Currently unavailable
         </span>
       );
@@ -81,7 +77,13 @@ async function RequestToHireButton({
       <Link
         href={`/login?callbackUrl=${encodeURIComponent(`/providers/${providerId}`)}`}
       >
-        <Button size="lg">Request to hire</Button>
+        <Button
+          variant="accent"
+          size="lg"
+          className="min-h-[44px] rounded-full px-6 font-semibold"
+        >
+          Request to hire
+        </Button>
       </Link>
     );
   }
@@ -95,7 +97,11 @@ async function RequestToHireButton({
     if (activeBooking) {
       return (
         <Link href={`/dashboard/bookings/${activeBooking.id}`}>
-          <Button variant="secondary" size="lg">
+          <Button
+            variant="secondary"
+            size="lg"
+            className="min-h-[44px] rounded-full px-5 font-semibold"
+          >
             View active request ({activeBooking.status.toLowerCase()})
           </Button>
         </Link>
@@ -104,7 +110,7 @@ async function RequestToHireButton({
 
     if (!isAvailable || !isVerified) {
       return (
-        <span className="inline-block rounded-2xl border border-border bg-canvas px-4 py-2.5 text-sm font-bold text-muted-foreground">
+        <span className="inline-flex items-center rounded-full border border-[var(--dash-border,var(--border))] bg-[var(--dash-bg,var(--canvas))] px-4 py-2 text-sm font-medium text-[var(--dash-muted,var(--text-secondary))]">
           Currently unavailable
         </span>
       );
@@ -112,7 +118,13 @@ async function RequestToHireButton({
 
     return (
       <Link href={`/providers/${providerId}/request`}>
-        <Button size="lg">Request to hire</Button>
+        <Button
+          variant="accent"
+          size="lg"
+          className="min-h-[44px] rounded-full px-6 font-semibold"
+        >
+          Request to hire
+        </Button>
       </Link>
     );
   }
@@ -151,21 +163,29 @@ async function ProviderDetailContent({
 
   const isDriver = provider.type === "DRIVER";
   const displayName = provider.user.name ?? "Service Provider";
+  const unitLabel = RATE_UNIT_LABELS[provider.rateUnit].replace("per ", "/ ");
 
   return (
-    <div className="mx-auto w-full max-w-4xl space-y-6 px-4 py-10 sm:px-6 lg:px-8">
+    <div className="space-y-6">
       <div>
-        <BackButton fallbackHref="/providers" label="Back to providers" />
+        <BackButton
+          fallbackHref="/providers"
+          label="Back to providers"
+          className="rounded-full"
+        />
       </div>
 
       {!isVerified && (isOwner || isAdmin) && (
-        <div className="flex items-start gap-3 rounded-2xl border border-border bg-lime p-4">
-          <AlertCircle className="mt-0.5 h-5 w-5 shrink-0 text-ink" strokeWidth={2} />
+        <div className="flex items-start gap-3 rounded-[var(--dash-radius-card,24px)] border border-[var(--dash-border,var(--border))] bg-[var(--dash-surface,var(--card))] p-5">
+          <AlertCircle
+            className="mt-0.5 h-5 w-5 shrink-0 text-[var(--dash-warning-text,var(--status-pending))]"
+            strokeWidth={1.75}
+          />
           <div>
-            <p className="font-semibold text-sm font-extrabold text-ink">
+            <p className="text-sm font-semibold text-[var(--dash-ink,var(--ink))]">
               Not public yet
             </p>
-            <p className="text-xs font-semibold text-ink/85">
+            <p className="text-xs text-[var(--dash-muted,var(--text-secondary))]">
               This profile is currently {provider.verificationStatus.toLowerCase()} and is only visible to you and administrators.
             </p>
           </div>
@@ -173,43 +193,45 @@ async function ProviderDetailContent({
       )}
 
       <Card className="overflow-hidden">
-        <div
-          className={`flex items-center justify-between border-b border-border px-6 py-3 ${
-            isDriver ? "bg-ink text-white" : "bg-canvas text-ink"
-          }`}
-        >
-          <span className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wide">
-            {isDriver ? (
-              <Car className="h-4 w-4" strokeWidth={2} />
-            ) : (
-              <Home className="h-4 w-4" strokeWidth={2} />
-            )}
-            {isDriver ? "Personal Driver" : "Home Maid"}
-          </span>
-
-          <span className="rounded-full border border-border bg-white px-2.5 py-0.5 text-xs font-bold text-ink">
-            {provider.isAvailable ? "Available now" : "Currently paused"}
-          </span>
-        </div>
-
-        <CardHeader className="gap-5 border-b border-border pb-6">
+        <CardHeader className="gap-6 border-b border-[var(--dash-border,var(--border))] p-6 sm:p-8">
           <div className="flex flex-col gap-5 sm:flex-row sm:items-start sm:justify-between">
             <div className="flex items-start gap-4">
               <Avatar
                 src={provider.user.image}
                 name={displayName}
-                size="lg"
+                size="xl"
+                onlineDot={provider.isAvailable}
               />
-              <div className="space-y-2">
+              <div className="min-w-0 space-y-1.5">
                 <div className="flex flex-wrap items-center gap-2.5">
-                  <h1 className="font-semibold text-2xl font-extrabold text-ink sm:text-3xl">
+                  <h1 className="font-display text-2xl leading-tight font-extrabold tracking-[-0.03em] text-[var(--dash-ink,var(--ink))] sm:text-[32px]">
                     {displayName}
                   </h1>
-                  <VerificationBadge status={provider.verificationStatus} />
+                  {isVerified && (
+                    <span className="inline-flex items-center rounded-full bg-[var(--dash-success-bg,var(--status-accepted-bg))] px-2.5 py-0.5 text-xs font-semibold text-[var(--dash-success-text,var(--status-accepted))]">
+                      Verified
+                    </span>
+                  )}
                 </div>
-                <p className="text-base font-semibold text-muted-foreground">
+
+                <p className="text-sm font-medium text-[var(--dash-ink,var(--ink))]">
                   {provider.headline}
                 </p>
+
+                <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-[var(--dash-muted,var(--text-secondary))]">
+                  <span className="inline-flex items-center gap-1">
+                    <MapPin className="h-3.5 w-3.5 shrink-0" strokeWidth={1.75} />
+                    <span>
+                      {provider.locality}, {provider.city}
+                    </span>
+                  </span>
+                  <span>·</span>
+                  <span>{isDriver ? "Personal Driver" : "Home Maid"}</span>
+                  <span>·</span>
+                  <span>
+                    {provider.isAvailable ? "Available now" : "Currently paused"}
+                  </span>
+                </div>
               </div>
             </div>
 
@@ -222,73 +244,55 @@ async function ProviderDetailContent({
             </div>
           </div>
 
-          <div className="grid grid-cols-1 gap-3 rounded-2xl border border-border bg-canvas p-4 sm:grid-cols-3">
-            <div className="space-y-0.5">
-              <p className="text-xs font-bold text-muted-foreground">Expected rate</p>
-              <p className="font-semibold text-xl font-extrabold text-ink">
-                ₹{provider.rateAmount.toLocaleString("en-IN")}{" "}
-                <span className="font-sans text-sm font-semibold text-muted-foreground">
-                  {RATE_UNIT_LABELS[provider.rateUnit]}
-                </span>
-              </p>
+          <div className="flex flex-wrap items-baseline justify-between gap-4 rounded-2xl bg-[var(--dash-bg,var(--canvas))] px-5 py-4">
+            <div className="flex flex-wrap items-baseline gap-2">
+              <span className="font-display text-[30px] leading-none font-extrabold tracking-[-0.03em] text-[var(--dash-ink,var(--ink))] tabular-nums">
+                ₹{provider.rateAmount.toLocaleString("en-IN")}
+              </span>
+              <span className="text-sm font-medium text-[var(--dash-muted,var(--text-secondary))]">
+                {unitLabel} · {provider.experienceYears}{" "}
+                {provider.experienceYears === 1 ? "year" : "years"} experience
+              </span>
             </div>
 
-            <div className="space-y-0.5">
-              <p className="text-xs font-bold text-muted-foreground">Experience</p>
-              <p className="flex items-center gap-1.5 font-semibold text-xl font-extrabold text-ink">
-                <Briefcase className="h-4 w-4 text-ink" strokeWidth={2} />
-                <span>
-                  {provider.experienceYears}{" "}
-                  {provider.experienceYears === 1 ? "year" : "years"}
-                </span>
-              </p>
-            </div>
-
-            <div className="space-y-0.5">
-              <p className="text-xs font-bold text-muted-foreground">Location</p>
-              <p className="flex items-start gap-1.5 font-semibold text-xl font-extrabold text-ink">
-                <MapPin className="mt-1 h-4 w-4 shrink-0 text-ink" strokeWidth={2} />
-                <span className="break-words">
-                  {provider.locality}, {provider.city}
-                </span>
-              </p>
-            </div>
+            <span className="inline-flex items-center gap-1.5 text-xs font-medium text-[var(--dash-ink,var(--ink))] tabular-nums">
+              <Clock className="h-3.5 w-3.5 text-[var(--dash-muted,var(--text-secondary))]" strokeWidth={1.75} />
+              <span>
+                {provider.availableFrom} – {provider.availableTo}
+              </span>
+            </span>
           </div>
         </CardHeader>
 
-        <CardContent className="space-y-6 pt-6">
+        <CardContent className="space-y-6 p-6 sm:p-8">
           <div className="space-y-2">
-            <h2 className="font-semibold text-lg font-bold text-ink">About</h2>
-            <p className="text-sm font-medium leading-relaxed text-muted-foreground whitespace-pre-line sm:text-base">
+            <h2 className="text-base font-semibold text-[var(--dash-ink,var(--ink))]">
+              About
+            </h2>
+            <p className="text-sm leading-relaxed text-[var(--dash-muted,var(--text-secondary))] whitespace-pre-line">
               {provider.bio}
             </p>
           </div>
 
-          <div className="grid grid-cols-1 gap-6 border-t border-border pt-6 md:grid-cols-2">
+          <div className="grid grid-cols-1 gap-6 border-t border-[var(--dash-border,var(--border))] pt-6 md:grid-cols-2">
             <div className="space-y-3">
-              <div className="flex items-center gap-2 font-semibold text-sm font-bold text-ink">
-                <Calendar className="h-4 w-4 text-ink" strokeWidth={2} />
+              <div className="flex items-center gap-2 text-sm font-semibold text-[var(--dash-ink,var(--ink))]">
+                <Calendar className="h-4 w-4" strokeWidth={1.75} />
                 <span>Weekly availability</span>
               </div>
               <AvailabilityDays availableDays={provider.availableDays} />
-              <p className="inline-flex items-center gap-1.5 text-sm font-semibold text-ink">
-                <Clock className="h-4 w-4 text-ink" strokeWidth={2} />
-                <span>
-                  {provider.availableFrom} to {provider.availableTo}
-                </span>
-              </p>
             </div>
 
             <div className="space-y-3">
-              <div className="flex items-center gap-2 font-semibold text-sm font-bold text-ink">
-                <Languages className="h-4 w-4 text-ink" strokeWidth={2} />
+              <div className="flex items-center gap-2 text-sm font-semibold text-[var(--dash-ink,var(--ink))]">
+                <Languages className="h-4 w-4" strokeWidth={1.75} />
                 <span>Languages spoken</span>
               </div>
               <div className="flex flex-wrap gap-2">
                 {provider.languages.map((lang) => (
                   <span
                     key={lang}
-                    className="rounded-full border border-border bg-canvas px-2.5 py-1 text-xs font-bold text-ink"
+                    className="rounded-full border border-[var(--dash-border,var(--border))] bg-[var(--dash-surface,var(--card))] px-3.5 py-1.5 text-[13px] font-medium text-[var(--dash-ink,var(--ink))]"
                   >
                     {lang}
                   </span>
@@ -297,27 +301,27 @@ async function ProviderDetailContent({
             </div>
           </div>
 
-          <div className="border-t border-border pt-6">
+          <div className="border-t border-[var(--dash-border,var(--border))] pt-6">
             {isDriver ? (
-              <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
+              <div className="grid grid-cols-1 gap-5 sm:grid-cols-3">
                 <div className="space-y-1.5">
-                  <p className="text-xs font-bold text-muted-foreground">
+                  <p className="text-xs font-medium text-[var(--dash-muted,var(--text-secondary))]">
                     License type
                   </p>
-                  <p className="text-sm font-bold text-ink">
+                  <p className="text-sm font-semibold text-[var(--dash-ink,var(--ink))]">
                     {provider.licenseType ?? "Not specified"}
                   </p>
                 </div>
 
-                <div className="space-y-1.5">
-                  <p className="text-xs font-bold text-muted-foreground">
+                <div className="space-y-2">
+                  <p className="text-xs font-medium text-[var(--dash-muted,var(--text-secondary))]">
                     Vehicle types
                   </p>
                   <div className="flex flex-wrap gap-1.5">
                     {provider.vehicleTypes.map((v) => (
                       <span
                         key={v}
-                        className="rounded-full border border-border bg-lime px-2.5 py-1 text-xs font-bold text-ink"
+                        className="rounded-full border border-[var(--dash-border,var(--border))] bg-[var(--dash-surface,var(--card))] px-3 py-1 text-[13px] font-medium text-[var(--dash-ink,var(--ink))]"
                       >
                         {v}
                       </span>
@@ -325,15 +329,15 @@ async function ProviderDetailContent({
                   </div>
                 </div>
 
-                <div className="space-y-1.5">
-                  <p className="text-xs font-bold text-muted-foreground">
+                <div className="space-y-2">
+                  <p className="text-xs font-medium text-[var(--dash-muted,var(--text-secondary))]">
                     Transmission
                   </p>
                   <div className="flex flex-wrap gap-1.5">
                     {provider.transmission.map((t) => (
                       <span
                         key={t}
-                        className="rounded-full border border-border bg-white px-2.5 py-1 text-xs font-bold text-ink"
+                        className="rounded-full border border-[var(--dash-border,var(--border))] bg-[var(--dash-surface,var(--card))] px-3 py-1 text-[13px] font-medium text-[var(--dash-ink,var(--ink))]"
                       >
                         {t}
                       </span>
@@ -342,16 +346,16 @@ async function ProviderDetailContent({
                 </div>
               </div>
             ) : (
-              <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-                <div className="space-y-1.5">
-                  <p className="text-xs font-bold text-muted-foreground">
+              <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
+                <div className="space-y-2">
+                  <p className="text-xs font-medium text-[var(--dash-muted,var(--text-secondary))]">
                     Services offered
                   </p>
-                  <div className="flex flex-wrap gap-1.5">
+                  <div className="flex flex-wrap gap-2">
                     {provider.services.map((s) => (
                       <span
                         key={s}
-                        className="rounded-full border border-border bg-lime px-2.5 py-1 text-xs font-bold text-white"
+                        className="rounded-full border border-[var(--dash-border,var(--border))] bg-[var(--dash-surface,var(--card))] px-3.5 py-1.5 text-[13px] font-medium text-[var(--dash-ink,var(--ink))]"
                       >
                         {s}
                       </span>
@@ -360,10 +364,10 @@ async function ProviderDetailContent({
                 </div>
 
                 <div className="space-y-1.5">
-                  <p className="text-xs font-bold text-muted-foreground">
+                  <p className="text-xs font-medium text-[var(--dash-muted,var(--text-secondary))]">
                     Stay preference
                   </p>
-                  <p className="text-sm font-bold text-ink">
+                  <p className="text-sm font-semibold text-[var(--dash-ink,var(--ink))]">
                     {provider.liveIn
                       ? "Open to live-in arrangement"
                       : "Daily visits only"}
@@ -373,8 +377,8 @@ async function ProviderDetailContent({
             )}
           </div>
 
-          <div className="flex items-start gap-3 rounded-2xl border border-border bg-canvas px-4 py-3 text-sm font-medium text-ink">
-            <Lock className="mt-0.5 h-4 w-4 shrink-0 text-ink" strokeWidth={2} />
+          <div className="flex items-start gap-3 rounded-2xl bg-[var(--dash-bg,var(--canvas))] px-4 py-3 text-xs font-medium text-[var(--dash-muted,var(--text-secondary))]">
+            <Lock className="mt-0.5 h-4 w-4 shrink-0 text-[var(--dash-ink,var(--ink))]" strokeWidth={1.75} />
             <p>
               Phone number and email are kept private and shared only after a
               booking request is accepted.
@@ -384,8 +388,8 @@ async function ProviderDetailContent({
       </Card>
 
       {/* Ratings & Reviews */}
-      <section className="space-y-5">
-        <h2 className="font-semibold text-2xl font-extrabold text-ink">
+      <section className="space-y-4">
+        <h2 className="text-base font-semibold text-[var(--dash-ink,var(--ink))]">
           Reviews &amp; ratings
         </h2>
 
@@ -396,7 +400,7 @@ async function ProviderDetailContent({
         />
 
         {reviewsData.items.length === 0 ? (
-          <Card className="p-6 text-sm font-medium text-muted-foreground">
+          <Card className="p-6 text-sm text-[var(--dash-muted,var(--text-secondary))]">
             No reviews posted yet for this provider.
           </Card>
         ) : (
@@ -412,13 +416,13 @@ async function ProviderDetailContent({
                     href={`/providers/${provider.id}?reviewsPage=${
                       reviewsData.page - 1
                     }`}
-                    className="inline-flex h-9 items-center gap-1 rounded-2xl border border-border bg-white px-3 text-xs font-bold text-ink hover:bg-lime"
+                    className="inline-flex h-9 items-center gap-1 rounded-full border border-[var(--dash-border,var(--border))] bg-[var(--dash-surface,var(--card))] px-3.5 text-xs font-semibold text-[var(--dash-ink,var(--ink))] hover:border-[var(--dash-border-strong,var(--border-strong))]"
                   >
                     <ChevronLeft className="h-4 w-4" strokeWidth={2} />
                     <span>Prev</span>
                   </Link>
                 )}
-                <span className="text-xs font-bold text-muted-foreground">
+                <span className="text-xs font-medium text-[var(--dash-muted,var(--text-secondary))] tabular-nums">
                   Page {reviewsData.page} of {reviewsData.totalPages}
                 </span>
                 {reviewsData.page < reviewsData.totalPages && (
@@ -426,7 +430,7 @@ async function ProviderDetailContent({
                     href={`/providers/${provider.id}?reviewsPage=${
                       reviewsData.page + 1
                     }`}
-                    className="inline-flex h-9 items-center gap-1 rounded-2xl border border-border bg-white px-3 text-xs font-bold text-ink hover:bg-lime"
+                    className="inline-flex h-9 items-center gap-1 rounded-full border border-[var(--dash-border,var(--border))] bg-[var(--dash-surface,var(--card))] px-3.5 text-xs font-semibold text-[var(--dash-ink,var(--ink))] hover:border-[var(--dash-border-strong,var(--border-strong))]"
                   >
                     <span>Next</span>
                     <ChevronRight className="h-4 w-4" strokeWidth={2} />

@@ -4,6 +4,7 @@ import { prisma } from "@/lib/prisma";
 import { DashboardShell } from "@/components/layout/dashboard-shell";
 import { Footer } from "@/components/layout/footer";
 import { Navbar } from "@/components/layout/navbar";
+import { DelayedLoader } from "@/components/ui/delayed-loader";
 
 async function ProvidersLayoutContent({
   children,
@@ -57,17 +58,7 @@ export default function ProvidersLayout({
   children: React.ReactNode;
 }) {
   return (
-    <Suspense
-      fallback={
-        <div className="flex min-h-screen flex-col bg-canvas">
-          <Navbar />
-          <main className="mx-auto w-full max-w-[1200px] flex-1 px-4 pb-10 pt-24 sm:px-6 lg:px-8">
-            {children}
-          </main>
-          <Footer />
-        </div>
-      }
-    >
+    <Suspense fallback={<DelayedLoader variant="workspace" />}>
       <ProvidersLayoutContent>{children}</ProvidersLayoutContent>
     </Suspense>
   );

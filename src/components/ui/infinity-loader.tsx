@@ -1,4 +1,3 @@
-import type { CSSProperties } from "react";
 import { cn } from "@/lib/utils";
 
 interface InfinityLoaderProps {
@@ -58,9 +57,9 @@ export function InfinityLoader({
             strokeOpacity={0.65}
             strokeWidth={strokeWidth + 1.5}
             strokeLinecap="round"
+            strokeDasharray="18 82"
             fill="none"
-            className="hx-trail"
-            style={{ "--l": 18 } as CSSProperties}
+            className="hx-trail-18"
           />
         )}
 
@@ -72,9 +71,9 @@ export function InfinityLoader({
           strokeOpacity={0.3}
           strokeWidth={strokeWidth}
           strokeLinecap="round"
+          strokeDasharray="36 64"
           fill="none"
-          className="hx-trail"
-          style={{ "--l": 36 } as CSSProperties}
+          className="hx-trail-36"
         />
         <path
           d={FIGURE_8_PATH}
@@ -83,9 +82,9 @@ export function InfinityLoader({
           strokeOpacity={0.65}
           strokeWidth={strokeWidth}
           strokeLinecap="round"
+          strokeDasharray="22 78"
           fill="none"
-          className="hx-trail"
-          style={{ "--l": 22 } as CSSProperties}
+          className="hx-trail-22"
         />
         <path
           d={FIGURE_8_PATH}
@@ -94,9 +93,9 @@ export function InfinityLoader({
           strokeOpacity={1}
           strokeWidth={strokeWidth}
           strokeLinecap="round"
+          strokeDasharray="10 90"
           fill="none"
-          className="hx-trail"
-          style={{ "--l": 10 } as CSSProperties}
+          className="hx-trail-10"
         />
       </svg>
       <span className="sr-only">Loading</span>

@@ -313,19 +313,35 @@ h1, h2, h3, h4, .font-heading {
   outline-offset: 2px;
 }
 
-/* Infinity-trail SVG loader */
-.hx-trail {
-  stroke-dasharray: var(--l) calc(100 - var(--l));
-  animation: hx-trail-loop 1.6s linear infinite;
+/* Infinity-trail SVG loader (explicit keyframes for LightningCSS/Turbopack compatibility) */
+.hx-trail-10 {
+  animation: hx-trail-loop-10 1.6s linear infinite;
+}
+.hx-trail-18 {
+  animation: hx-trail-loop-18 1.6s linear infinite;
+}
+.hx-trail-22 {
+  animation: hx-trail-loop-22 1.6s linear infinite;
+}
+.hx-trail-36 {
+  animation: hx-trail-loop-36 1.6s linear infinite;
 }
 
-@keyframes hx-trail-loop {
-  from {
-    stroke-dashoffset: var(--l);
-  }
-  to {
-    stroke-dashoffset: calc(var(--l) - 100);
-  }
+@keyframes hx-trail-loop-10 {
+  from { stroke-dashoffset: 10; }
+  to   { stroke-dashoffset: -90; }
+}
+@keyframes hx-trail-loop-18 {
+  from { stroke-dashoffset: 18; }
+  to   { stroke-dashoffset: -82; }
+}
+@keyframes hx-trail-loop-22 {
+  from { stroke-dashoffset: 22; }
+  to   { stroke-dashoffset: -78; }
+}
+@keyframes hx-trail-loop-36 {
+  from { stroke-dashoffset: 36; }
+  to   { stroke-dashoffset: -64; }
 }
 
 @keyframes hx-float-subtle {
@@ -342,7 +358,10 @@ h1, h2, h3, h4, .font-heading {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .hx-trail {
+  .hx-trail-10,
+  .hx-trail-18,
+  .hx-trail-22,
+  .hx-trail-36 {
     animation-duration: 4s;
   }
   .hx-float-subtle {
